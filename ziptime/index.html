@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZipTime (Zip-5M-v0.1): 5.2M Pure-Synthetic Time Series Foundation Model | Zipeng Wu</title>
   <meta name="description" content="ZipTime (Zip-5M-v0.1) is a compact 5.2M-parameter zero-shot probabilistic time series foundation model by Zipeng Wu (University of Birmingham), pretrained with 100% pure-synthetic data and zero real-world data leakage.">
-  <meta name="keywords" content="ZipTime, Zip-5M-v0.1, Zip-5M, time series foundation model, zero-shot forecasting, pure-synthetic pretraining, Chronos Benchmark II, GIFT-Eval, fev-bench, Energy-Arena, Zipeng Wu">
+  <meta name="keywords" content="ZipTime, Zip-5M-v0.1, Zip-5M, time series foundation model, zero-shot forecasting, pure-synthetic pretraining, Chronos Benchmark II, GIFT-Eval, fev-bench, TS-Arena, Energy-Arena, Zipeng Wu">
   <meta name="author" content="Zipeng Wu">
   <link rel="canonical" href="https://zipengwu.me/ziptime/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -100,6 +100,8 @@
       <p><strong>Zip-5M-v0.1</strong> (hosted in the <a href="https://github.com/ZipengWu365/ZipTime">ZipengWu365/ZipTime</a> GitHub repository) is an ongoing time-series foundation model line developed at the University of Birmingham. Pretrained from scratch with <strong>zero real-world time series</strong> (zero data leakage by construction) using UKRI/AIRR Isambard-AI compute allocations, it targets the speed-and-accuracy Pareto frontier for compact forecasting models.</p>
       <div class="link-row">
         <a href="https://github.com/ZipengWu365/ZipTime">Official GitHub repository (ZipTime)</a>
+        <a href="https://ts-arena.live/models/6797">TS-Arena live: Zip-5M-v0.1 (#6797)</a>
+        <a href="https://ts-arena.live/models/6798">TS-Arena live: Zip-5M-v0.1-Online (#6798)</a>
         <a href="/research.html#compression">Related research direction</a>
         <a href="/awards.html">Isambard-AI compute grants</a>
         <a href="mailto:zxw365@student.bham.ac.uk">Request preview API key</a>
@@ -148,6 +150,11 @@
               <td><strong>SQL Win Rate 64.26%</strong> (#13 / 33 overall, #1 pure-synthetic).</td>
             </tr>
             <tr>
+              <td><strong>TS-Arena (Live Prospective, Ongoing)</strong></td>
+              <td>16 daily tracks (9 settled, provisional &middot; 1 of 4 weeks, as of 2026-12-07 13:15 UTC)</td>
+              <td>Live tracking on <a href="https://ts-arena.live/models/6797"><code>Zip-5M-v0.1</code> (#6797)</a> &amp; <a href="https://ts-arena.live/models/6798"><code>Zip-5M-v0.1-Online</code> (#6798, Open Track)</a>. Early single-challenge provisional highlights: <strong>SMARD DA Price 24h</strong> Open <strong>#2</strong> Point &amp; Prob (<code>66.5 / 88.7</code>), <strong>Gridstatus Load 24h</strong> All/Open Prob <strong>#3</strong> (<code>102.5 / 128.0</code>), <strong>SMARD Net Load 72h</strong> All Point <strong>#3&ndash;4</strong> / Open Point <strong>#2&ndash;3</strong> (<code>157.1 / 170.6</code>). Not yet listed in homepage Overall Ranking (full multi-track &amp; 4-week formal tables pending settlement).</td>
+            </tr>
+            <tr>
               <td><strong>EPF (5 European Day-Ahead Markets)</strong></td>
               <td>5 markets &times; 728 days</td>
               <td><strong>rMAE 0.480 / rCRPS 0.389</strong> (zero-shot known-future covariates).</td>
@@ -160,7 +167,7 @@
           </tbody>
         </table>
       </div>
-      <p>Full head-to-head tables, live Energy-Arena screenshots, and verification methodology are maintained in the <a href="https://github.com/ZipengWu365/ZipTime">ZipTime GitHub repository</a>.</p>
+      <p>Full head-to-head tables, live TS-Arena &amp; Energy-Arena snapshots, and verification methodology are maintained in the <a href="https://github.com/ZipengWu365/ZipTime">ZipTime GitHub repository</a>.</p>
     </section>
 
     <section class="section" aria-labelledby="connections">
