@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Time-Series &amp; AI Memory Research Software | Zipeng Wu</title>
-  <meta name="description" content="Explore Zipeng Wu&#x27;s open-source research software: DeTime for time-series decomposition, EchoTime for similarity, and TOMC Memory for compact conversation context.">
+  <title>ZipTime (Zip-5M-v0.1) &amp; Time-Series Research Software | Zipeng Wu</title>
+  <meta name="description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1) pure-synthetic foundation model, DeTime, EchoTime, and TOMC Memory.">
   <link rel="canonical" href="https://zipengwu.me/software.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261010-tomc">
-  <meta property="og:title" content="Time-Series &amp; AI Memory Research Software | Zipeng Wu">
-  <meta property="og:description" content="Explore Zipeng Wu&#x27;s open-source research software: DeTime for time-series decomposition, EchoTime for similarity, and TOMC Memory for compact conversation context.">
+  <meta property="og:title" content="ZipTime (Zip-5M-v0.1) &amp; Time-Series Research Software | Zipeng Wu">
+  <meta property="og:description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1), DeTime, EchoTime, and TOMC Memory.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zipengwu.me/software.html">
   <meta property="og:site_name" content="Zipeng Wu">
   <meta property="og:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta property="og:image:alt" content="Portrait of Zipeng Wu.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Time-Series &amp; AI Memory Research Software | Zipeng Wu">
-  <meta name="twitter:description" content="Explore Zipeng Wu&#x27;s open-source research software: DeTime for time-series decomposition, EchoTime for similarity, and TOMC Memory for compact conversation context.">
+  <meta name="twitter:title" content="ZipTime (Zip-5M-v0.1) &amp; Time-Series Research Software | Zipeng Wu">
+  <meta name="twitter:description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1), DeTime, EchoTime, and TOMC Memory.">
   <meta name="twitter:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta name="twitter:image:alt" content="Portrait of Zipeng Wu.">
   <link rel="stylesheet" href="/projects.css">
@@ -40,12 +40,17 @@
     </div>
   </header>
   <main id="content" class="page">
-    <nav class="project-nav" aria-label="Research projects"><a href="/software.html">All projects</a><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a><a href="/articles/">All articles</a></nav>
+    <nav class="project-nav" aria-label="Research projects"><a href="/software.html">All projects</a><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a><a href="/articles/">All articles</a></nav>
     <section class="section page-title">
       <h1>Research Software</h1>
     </section>
     <section class="section">
       <div class="software-list">
+        <article id="ziptime">
+          <h2><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a> <span class="software-date">December 2026</span></h2>
+          <p>Compact 5.2M-parameter zero-shot probabilistic time-series foundation model trained with 100% pure-synthetic pretraining (zero real-world training series). Currently served via a hosted preview inference API during zero-leakage benchmark verification, with open weights (<code>CC-BY-NC-4.0</code>) planned upon preprint release.</p>
+          <p><a href="/ziptime/">ZipTime (Zip-5M-v0.1) overview &amp; benchmarks</a> · <a href="https://github.com/ZipengWu365/ZipTime">Repository on GitHub</a></p>
+        </article>
         <article id="tomc">
           <h2><a href="/tomc/">TOMC Memory</a> <span class="software-date">October 2026</span></h2>
           <p>Task-Oriented Memory Compilation. Constructs compact representations of long conversational histories by combining task-oriented records with selected source text. CPU-based context preparation and explicitly saved task notes, available through an assistant plugin and Python API.</p>

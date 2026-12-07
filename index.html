@@ -5,19 +5,19 @@
   <meta name="google-site-verification" content="vSNRUxExNGMY7815BP5lTYjoaHPEG5DU4i8E3MWLbHw" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zipeng Wu | Time Series &amp; Temporal Representation</title>
-  <meta name="description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and sequence compression.">
+  <meta name="description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and foundation models including ZipTime (Zip-5M-v0.1).">
   <meta name="author" content="Zipeng Wu">
   <link rel="canonical" href="https://zipengwu.me/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Zipeng Wu | Time Series &amp; Temporal Representation">
-  <meta property="og:description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and sequence compression.">
+  <meta property="og:description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and foundation models including ZipTime (Zip-5M-v0.1).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zipengwu.me/">
   <meta property="og:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta property="og:image:alt" content="Portrait of Zipeng Wu.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Zipeng Wu | Time Series &amp; Temporal Representation">
-  <meta name="twitter:description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and sequence compression.">
+  <meta name="twitter:description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and foundation models including ZipTime (Zip-5M-v0.1).">
   <meta name="twitter:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta name="twitter:image:alt" content="Portrait of Zipeng Wu.">
   <meta name="theme-color" content="#17324d">
@@ -66,7 +66,7 @@
   </header>
 
   <main id="content" class="page">
-    <nav class="project-nav" aria-label="Research projects"><a href="/software.html">All projects</a><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a><a href="/articles/">All articles</a></nav>
+    <nav class="project-nav" aria-label="Research projects"><a href="/software.html">All projects</a><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a><a href="/articles/">All articles</a></nav>
     <article class="post">
       <header class="post-header">
         <h1>Zipeng Wu</h1>
@@ -88,7 +88,7 @@
       <section class="section">
         <h2>About me</h2>
         <p>I am a PhD researcher in Applied Mathematics at the <a href="https://www.birmingham.ac.uk/">University of Birmingham</a>. My research focuses on <strong>temporal representation</strong>: how to represent temporal structure and use it to compare time series, predict future values, and classify sequences.</p>
-        <p>I study time series under non-stationarity, with work on decomposition, similarity, and retrieval-augmented forecasting. My current interests also include symbolic representation and temporal tokenization for foundation and world models, including action histories, VLA trajectories, and model rollouts.</p>
+        <p>I study time series under non-stationarity, with work on decomposition, similarity, and retrieval-augmented forecasting. My current interests also include compact pure-synthetic time series foundation models (<a href="/ziptime/"><strong>ZipTime / Zip-5M-v0.1</strong></a>, <a href="https://github.com/ZipengWu365/ZipTime">GitHub</a>), symbolic representation, and temporal tokenization for foundation and world models.</p>
         <p>I develop <a href="/detime/"><strong>DeTime: time-series decomposition in Python</strong></a>, an open-source toolkit for extracting trend, seasonal or oscillatory components, and residuals through a shared Python and command-line interface. The package is available as <a href="https://pypi.org/project/detime-toolkit/">detime-toolkit on PyPI</a>.</p>
         <p>I am also interested in <strong>sequence compression and symbolic representation</strong>: how compact representations retain information needed for a task. My recent work on <a href="/tomc/">TOMC Memory</a> explores this question for long conversational histories, drawing inspiration from time-series representations.</p>
       </section>
@@ -121,6 +121,10 @@
         <h2>Recent work &amp; news</h2>
         <table class="news-table">
           <tbody>
+            <tr id="ziptime-v01">
+              <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
+              <td>Released benchmark verification hub for <a href="/ziptime/"><strong>ZipTime (Zip-5M-v0.1)</strong></a>, an ongoing 5.2M-parameter zero-shot probabilistic time-series foundation model trained with 100% pure-synthetic pretraining (zero real-world training series). Live-verified across Chronos Benchmark II (MASE 0.7650 #1), GIFT-Eval, fev-bench, CREF, TS-Arena, EPF, and live Energy-Arena. <a href="https://github.com/ZipengWu365/ZipTime">Official GitHub</a> · <a href="/ziptime/">Project overview</a>.</td>
+            </tr>
             <tr id="aaai-2027-timeecho">
               <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
               <td>Co-authored paper <strong>TimeEcho: A Training-Free Retrieval Framework for Time Series Forecasting</strong> accepted to <strong>AAAI 2027</strong> (The 41st Annual AAAI Conference on Artificial Intelligence), CORE/ICORE A*. <a href="publications.html#timeecho-aaai2027">Publication entry</a>.</td>
