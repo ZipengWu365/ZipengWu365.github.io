@@ -1013,6 +1013,7 @@ a.training-tag:hover { text-decoration: underline; }
   </table>
 </div>
 <p class="method-note">Only fev-bench is an official, merged leaderboard result. These rows use the latest ZipTime checkpoint (December 2026), scored with each benchmark’s published tasks in our own runs, so they can differ slightly from the official scoring scripts.</p>
+<p class="method-note">Head-to-head with NVIDIA Kumo-Forecast (v1.2 350M and v1.0 341M, NVIDIA's released weights) on the same 198 tasks (TIME-98 + FEV-100): ZipTime won 198 of 198 tasks on probabilistic accuracy and 97.0–98.5% on MASE. This is a project evaluation run with the v0.1 release checkpoint; Kumo-Forecast produces point forecasts, so the MASE win rate is the like-for-like comparison.</p>
 </section>
 <section id="more-benchmarks"><h3>Additional evaluations</h3><p>These project-reported results use different tasks, metrics, and baselines. The linked repository documents the evaluation scope for each benchmark.</p>
 <h4>Chronos Benchmark II</h4>
