@@ -744,6 +744,14 @@ main { flex:1; }
 .compare-example { margin-top:.7rem; }
 .compare-example .terminal { max-width:52rem; margin-top:1rem; }
 @media(max-width:960px){ .tips-grid{grid-template-columns:minmax(0,1fr)} }
+
+.forecast-options { margin-top:2.4rem; padding-top:1.55rem; border-top:1px solid var(--line); }
+.forecast-options h3 { font-size:1.5rem; margin:0 0 .6rem; letter-spacing:-.03em; }
+.forecast-options p,.api-calibration p { max-width:55rem; margin:.3rem 0 .95rem; }
+.forecast-options details,.api-calibration { border-top:1px solid var(--line); }
+.forecast-options summary,.api-calibration summary { padding:.92rem 0; color:var(--accent-dark); font-weight:650; cursor:pointer; }
+.forecast-options .terminal { max-width:52rem; margin:1rem 0; }
+#access .api-calibration p code { overflow-wrap:anywhere; }
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/access/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -786,7 +794,7 @@ main { flex:1; }
         </div>
         <p class="requirements">Python 3.9+ &nbsp; · &nbsp; Standard library &nbsp; · &nbsp; No API key</p>
         <h3>Using your own data</h3>
-        <p>Your CSV, column names and output files stay local. With <code>--send</code>, the client sends selected values, forecast settings and an optional start time to Hugging Face. Use public, non-sensitive data only.</p>
+        <p>Your CSV, column names and output files stay local. With <code>--send</code>, the client sends selected values, settings and an optional start time to Hugging Face. If you enable calibration, it also sends your stream ID and encrypted state. Use public, non-sensitive data only.</p>
         <a class="tips-link" href="#tips">How to choose variables and test them →</a>
       </div>
       <div class="terminal">
@@ -801,6 +809,22 @@ main { flex:1; }
         </div>
         <div class="output-note">Saves <code>forecast.csv</code> with 21 quantiles and <code>forecast.svg</code> with both charts.</div>
       </div>
+    </div>
+    <div class="forecast-options">
+      <h3>Choose a forecast mode</h3>
+      <p>Use <code>--mode fast</code> for a faster forecast. The default is <code>standard</code>. The two modes can give different answers. Test both on hours where you already know the outcome.</p>
+      <details>
+        <summary>Compare both modes on three past days</summary>
+        <p>Download <a href="./ziptime_rolling.csv" download="ziptime_rolling.csv">14 days of synthetic hourly demand</a>. The client checks the data locally. Append <code>--send</code> to make six requests. Each pair sees the same seven days of history and forecasts the next 24 hours. Check the error against the same hour last week.</p>
+        <div class="terminal"><div class="command"><div><strong>Check the comparison locally</strong><button data-copy="compare-days">Copy</button></div><pre><code id="compare-days">python3 ziptime_client.py ziptime_rolling.csv --time timestamp --targets demand --history 168 --horizon 24 --compare 3</code></pre></div></div>
+        <p><code>--compare</code> accepts 1–12 cutoffs and observed rows only. Targets and past covariates are supported. Earlier outcomes can enter the history of later calls. For a two-day reporting delay, try <code>--history 120 --horizon 72 --score-from 49 --compare 7</code> to score the final 24 hours of each forecast. The weekly baseline appears when enough history is available.</p>
+      </details>
+      <details>
+        <summary>Update prediction intervals as observations arrive</summary>
+        <p>Use a separate state file for each series group, mode and horizon. Start with the <a href="./ziptime_rolling.csv" download="ziptime_rolling.csv">hourly demand CSV</a>. Add <code>--send</code> after checking the command.</p>
+        <div class="terminal"><div class="command"><div><strong>Start a local calibration file</strong><button data-copy="state-start">Copy</button></div><pre><code id="state-start">python3 ziptime_client.py ziptime_rolling.csv --time timestamp --targets demand --horizon 24 --mode fast --state demand.json --out day1</code></pre></div></div>
+        <p>Append newly observed hourly values to your CSV. Repeat with the same state file and a new output name such as <code>--out day2</code>. Run one update at a time. After two complete, non-overlapping windows the intervals may adjust. The median and model weights stay fixed for a given input. Keep the state file private. Start with a new filename to reset.</p>
+      </details>
     </div>
   </section>
   <section id="code-agent" class="access-panel" aria-labelledby="code-agent-tab">
@@ -841,7 +865,12 @@ Prefer the local ziptime_client.py. If needed, get it from https://zipengwu.me/z
 
 Run the approved forecast with --send or POST JSON to https://zipeng365-ziptime.hf.space/v1/forecast with a 180-second timeout. Use "history" as a vector of N numbers for one target or a matrix with one row per target. Set "horizon" to H and "quantiles" to "all". Optional "past_covariates" and "known_future_covariates" are matrices with one row per feature, of lengths N and N+H respectively. Set "start" to the first retained UTC hour as YYYY-MM-DDTHH:MM:SS when known. It defaults to 2026-01-01T00:00:00. Omit unused fields. Send one request at a time. Stop and report errors or HTTP 429. If you cannot run Python, give me exact commands and state what remains untested.
 
-5. Verify usefulness and deliver
+5. Choose a mode and keep feedback separate
+Use --mode fast (JSON "mode": "fast") to reproduce the fast forecast, or --mode standard for the original default. If I specify a mode, keep it fixed. Otherwise, when public observed data and permission allow, compare both on equal past cutoffs. For hourly demand, try fast early. Never assume one mode wins for every target. For a timestamped CSV of observed rows with targets and optional past-only columns, --compare 3 --history 168 --horizon 24 makes six calls with --send and reports P50 MAE, P10–P90 coverage and a weekly baseline. Adjust these lengths to the actual task. For a 48-hour gap and 24 delivery hours, use --history 120 --horizon 72 --score-from 49. The comparison command only scores past windows. Run the chosen mode separately for the actual forecast. With known future variables, construct each cutoff manually using only schedules or forecast vintages available then.
+
+For recurring interval calibration, offer --state with one private local filename per series group, target order, mode and horizon. Use --time, advance the history by complete hours with all new observations, and use a fresh --out name each time. This sends a random stream ID and encrypted state with explicitly authorized calls. Never print, share or commit state. Keep backtests separate. Calibration requires 2 or more forecast hours and at most 1344 target-hours. After two completed, non-overlapping windows, intervals may adjust. The median and model weights are unchanged by this feature.
+
+6. Verify usefulness and deliver
 When enough historical outcomes are available, propose a small comparison as part of the plan. If authorized, test the same horizon at several past cutoffs. At each cutoff use identical targets, history lengths, timestamps and evaluation windows for all candidates. Compare target history alone, one added feature at a time and a seasonal baseline such as the same hour last week. Keep holdout outcomes out of each request. For the delivered hours only, compare P50 mean absolute error per target. If intervals matter, also report P10–P90 coverage and width. Prefer the simpler setup if gains are inconsistent. Reserve a later untouched period for a final check when possible. Without actuals, label suggestions untested and make no accuracy claims.
 
 Check HTTP status and output shape for every target and step. Expect 21 finite, nondecreasing quantiles at P01, P05 through P95 in steps of five, and P99. Save a CSV and a plot per target or a combined figure with history, P50 and P10–P90. Avoid overwriting files. Report paths, assumptions, excluded variables, sources, results and any limitations.</pre></div>
@@ -851,6 +880,7 @@ Check HTTP status and output shape for every target and step. Expect 21 finite, 
     <h2>Forecast API</h2>
     <p class="endpoint"><strong>POST</strong> <code>https://zipeng365-ziptime.hf.space/v1/forecast</code></p>
     <p>Send JSON with one numeric vector for a single target or a matrix with one row per target. Use the <code>requests</code> package for these Python examples. Use public, non-sensitive inputs only.</p>
+    <p>Set <code>"mode": "fast"</code> to try the faster forecast. Omit the field or choose <code>"standard"</code> for the original behavior. Both use the same model weights.</p>
     <a class="tips-link" href="#tips">Compare forecasts with and without a covariate →</a>
     <div class="api-code">
       <div class="terminal"><div class="command"><div><strong>One target</strong><button data-copy="single-code">Copy</button></div><pre><code id="single-code">import requests
@@ -889,6 +919,12 @@ print(forecast["p50"][0])  # Load medians
 print(forecast["p05"][1], forecast["p95"][1])</code></pre></div></div>
     </div>
     <p>The response follows the target layout. Each quantile contains one value per forecast hour and target. The defaults are P10, P50 and P90. Set <code>quantiles</code> to <code>"all"</code> for P01, P05 through P95 in steps of five and P99, or request a subset such as <code>[0.05, 0.5, 0.95]</code>. The default horizon is 64 hours.</p>
+    <details class="api-calibration">
+      <summary>Optional interval calibration for recurring forecasts</summary>
+      <p>Generate a random ID once per series group with <code>secrets.token_hex(16)</code>. Include <code>"start"</code> and <code>"calibration": {"stream": "&lt;id&gt;"}</code>. Keep the returned <code>calibration.token</code> locally. On the next call, send <code>"calibration": {"stream": "&lt;id&gt;", "token": "&lt;latest token&gt;"}</code> with the updated hourly history. Check the HTTP status before replacing your local state.</p>
+      <p>Keep target order, covariates, mode and horizon fixed. Advance the cutoff in whole hours and include every newly observed value. The token carries encrypted forecasts and observations for up to eight completed windows and one pending window. Treat it as private. Requests without calibration remain independent.</p>
+      <p>The reply reports <code>settled</code> completed windows retained, <code>observed</code> hours of the pending window and <code>adjusted</code> flags in target order. Intervals can change once two windows have settled. Calibration leaves P50 unchanged. Use at least two forecast hours and up to 1,344 target-hours (targets × horizon) for calibration. The total JSON request limit is 4 MiB.</p>
+    </details>
   </section>
   <section id="example" class="access-panel" aria-labelledby="example-tab">
   <noscript>Enable JavaScript to try the built-in examples.</noscript>

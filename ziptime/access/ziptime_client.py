@@ -9,6 +9,10 @@ Code agent prompt: https://zipengwu.me/ziptime/access/code-agent-prompt.txt
 """
 import argparse
 import csv
+import hashlib
+import os
+import secrets
+import tempfile
 from datetime import datetime, timedelta, timezone
 from html import escape
 import json
@@ -52,6 +56,10 @@ same past forecast windows. Keep withheld outcomes local for scoring.
     p.add_argument("--start", help="UTC timestamp of the first CSV data row, e.g. 2026-01-01T00:00:00")
     p.add_argument("--history", type=int, help="use the last N observations (default up to 8192)")
     p.add_argument("--horizon", type=int, default=64, help="hours to forecast, 1–8192 (default 64)")
+    p.add_argument("--mode", choices=("standard", "fast"), default="standard", help="inference mode (default standard)")
+    p.add_argument("--state", type=Path, help="local state file for optional rolling interval calibration. Use one per series group")
+    p.add_argument("--compare", type=int, choices=range(1, 13), metavar="K", help="score both modes at K past cutoffs (1–12) instead of forecasting")
+    p.add_argument("--score-from", type=int, default=1, help="first forecast step to score with --compare (1-based)")
     p.add_argument("--out", default="forecast", help="output prefix for .csv and .svg (default forecast)")
     p.add_argument("--send", action="store_true", help="send selected public data and save forecasts")
     args = p.parse_args()
@@ -111,6 +119,15 @@ def prepare(args):
     count = min(8192, n) if args.history is None else args.history
     if count > n:
         raise ValueError(f"Requested history exceeds the {n} available hours.")
+    if getattr(args, "compare", None):
+        step = h-args.score_from+1
+        if not 1 <= step <= h:
+            raise ValueError("Choose --score-from within the forecast horizon.")
+        extra = h + (args.compare-1)*step
+        count = min(8192, n-extra) if args.history is None else args.history
+        if count < 1 or count+extra > n:
+            raise ValueError("Need observed rows for history, gap and all held-out hours.")
+        count += extra
     columns = [[] for _ in names]
     for i, row in enumerate(rows):
         for j, (name, value) in enumerate(zip(names, row)):
@@ -125,6 +142,8 @@ def prepare(args):
 
     a, b = len(targets), len(targets) + len(past)
     body = dict(history=columns[:a], horizon=h, quantiles="all")
+    if getattr(args, "mode", "standard") == "fast":
+        body["mode"] = "fast"
     if past:
         body["past_covariates"] = columns[a:b]
     if known:
@@ -135,6 +154,8 @@ def prepare(args):
             raise ValueError("Selected history starts after 2259.")
         body["start"] = first.isoformat()
     print(f"Targets {targets} | Past {past} | Known {known}")
+    if getattr(args, "compare", None):
+        return body
     print(f"History {count} of {n} hours | Forecast {h} hours | All 21 quantiles")
     for key in ("history", "past_covariates", "known_future_covariates"):
         if key in body:
@@ -169,7 +190,120 @@ def forecast(body):
         for lo, hi in zip(result[a], result[b]):
             if any(x > y for x, y in zip(lo, hi)):
                 raise ValueError(f"Crossing quantiles at {a} and {b}.")
+    if "calibration" in body:
+        state = result.get("calibration")
+        if (not isinstance(state, dict) or not isinstance(state.get("token"), str)
+                or type(state.get("settled")) is not int or not isinstance(state.get("adjusted"), list)
+                or len(state["adjusted"]) != m or any(type(x) is not bool for x in state["adjusted"])):
+            raise ValueError("Missing or invalid calibration reply. State unchanged.")
     return result
+
+
+def compare(args, data):
+    """Use equal rolling contexts. Only observed values at the cutoff enter each request."""
+    if args.state or args.mode != "standard" or args.known or "start" not in data:
+        raise ValueError("For --compare use --time or --start, targets and optional --past. Omit --known, --state and --mode.")
+    h, skip = args.horizon, args.score_from - 1
+    if not 0 <= skip < h:
+        raise ValueError("Use --score-from between 1 and the horizon.")
+    stride = h - skip
+    n = len(data["history"][0]) - h - (args.compare-1)*stride
+    if n < 1:
+        raise ValueError("Allow more observed history for the requested windows.")
+    start = datetime.fromisoformat(data["start"])
+    print(f"Compare {args.compare} windows with {n} history hours per call, scoring steps {skip+1}–{h}.")
+    print(f"Planned calls: {2*args.compare}. Each excludes its own withheld targets. Earlier outcomes may enter later histories.")
+    if not args.send:
+        print("Local check passed. No data sent. Add --send to compare on public data.")
+        return
+    names = ["standard", "fast"]
+    if n >= 168 or (h <= 168 and n+skip >= 168):
+        names.append("week")
+    else:
+        print("Weekly baseline unavailable. Include at least 168 hours before the first scored hour.")
+    sums = {k: [0.] * len(args.targets) for k in names}
+    counts = {k: [0] * len(args.targets) for k in names}
+    for i in range(args.compare):
+        a = i*stride
+        b = a+n
+        payload = dict(history=[x[a:b] for x in data["history"]], horizon=h, quantiles="all",
+                       start=(start+a*HOUR).isoformat())
+        if args.past:
+            payload["past_covariates"] = [x[a:b] for x in data["past_covariates"]]
+        for mode in names:
+            values = forecast(dict(payload, mode=mode)) if mode != "week" else None
+            for j, x in enumerate(data["history"]):
+                for t in range(skip, h):
+                    # Repeat the last available week when a horizon exceeds 168 hours.
+                    pred = values["p50"][j][t] if values else x[b+t-168*(t//168+1)]
+                    sums[mode][j] += abs(x[b+t]-pred)
+                    if values and values["p10"][j][t] <= x[b+t] <= values["p90"][j][t]:
+                        counts[mode][j] += 1
+    total = stride*args.compare
+    for j, name in enumerate(args.targets):
+        print(f"{name} | {total} scored hours | Lower MAE is better")
+        for mode in names:
+            coverage = f"  P10–P90 coverage {counts[mode][j]/total:.1%}" if mode != "week" else ""
+            print(f"  {mode:8} MAE {sums[mode][j]/total:.6g}{coverage}")
+    print("These scores describe the chosen windows. Check on later dates before choosing a mode.")
+
+
+def state_options(args, body):
+    path = args.state
+    if not path:
+        return
+    if "start" not in body or args.horizon < 2 or args.horizon*len(args.targets) > 1344:
+        raise ValueError("Use --time or --start, at least 2 forecast hours and up to 1344 target-hours with --state.")
+    if path.is_symlink() or not path.parent.is_dir() or path.resolve() in (
+        args.csv.resolve(), Path(args.out+".csv").resolve(), Path(args.out+".svg").resolve()
+    ):
+        raise ValueError("Choose a separate local state file in an existing folder.")
+    shape = [args.targets, args.past, args.known, args.horizon, args.mode]
+    schema = hashlib.sha256(json.dumps(shape, ensure_ascii=True).encode()).hexdigest()
+    args.state_schema = schema
+    args.previous = None
+    if path.exists():
+        if not path.is_file() or path.stat().st_size > 1650000:
+            raise ValueError("Expected a small ZipTime state file.")
+        args.previous = path.read_bytes()
+        previous = json.loads(args.previous)
+        if (not isinstance(previous, dict) or previous.get("schema") != schema
+                or previous.get("format") != "ziptime-interval-v1"
+                or not isinstance(previous.get("stream"), str) or not isinstance(previous.get("cutoff"), str)
+                or not re.fullmatch("[a-f0-9]{32}", previous["stream"])
+                or not isinstance(previous.get("token"), str)
+                or not re.fullmatch("[a-zA-Z0-9+/]{38,1600000}={0,2}", previous["token"])):
+            raise ValueError("Invalid state or changed series, mode or horizon. Choose another state file.")
+        if body_origin(body) <= utc(previous.get("cutoff", ""), "state"):
+            raise ValueError("The data must advance beyond the previous forecast cutoff.")
+        body["calibration"] = {k:previous[k] for k in ("stream", "token")}
+    else:
+        body["calibration"] = {"stream": secrets.token_hex(16)}
+    print("Interval calibration enabled. A random stream ID and any encrypted state are included with --send.")
+
+
+def body_origin(body):
+    return datetime.fromisoformat(body["start"]) + len(body["history"][0])*HOUR
+
+
+def save_state(args, body, state):
+    path = args.state
+    output = dict(format="ziptime-interval-v1", schema=args.state_schema, cutoff=body_origin(body).isoformat(),
+                  stream=body["calibration"]["stream"], token=state["token"])
+    with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8") as f:
+        tmp = Path(f.name)
+        json.dump(output, f)
+    try:
+        if args.previous is None:
+            os.link(tmp, path)
+        elif path.is_symlink() or path.read_bytes() != args.previous:
+            raise ValueError("State changed during this forecast. Use one process per stream.")
+        else:
+            os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    changed = [name for name, flag in zip(args.targets, state["adjusted"]) if flag]
+    print(f"Saved {path}. Completed windows retained: {state['settled']}. Adjusted intervals: {changed}. P50 unchanged.")
 
 
 def chart(targets, body, result):
@@ -211,7 +345,15 @@ def chart(targets, body, result):
 def main():
     args = options()
     body = prepare(args)
-    print(f"Destination {API}. Only numeric arrays, forecast settings and optional start are sent.")
+    print(f"Destination {API}. Sends selected numeric values, settings and optional start time with --send.")
+    if args.compare:
+        return compare(args, body)
+    if args.score_from != 1:
+        raise ValueError("--score-from requires --compare.")
+    print("Mode", args.mode)
+    state_options(args, body)
+    if len(json.dumps(body, allow_nan=False, separators=(",", ":")).encode()) > 4 * 1024 * 1024:
+        raise ValueError("Request exceeds 4 MiB. Reduce history or column count.")
     if not args.send:
         print("Local check passed. No data sent. Add --send to forecast public data.")
         return
@@ -233,12 +375,21 @@ def main():
     with plot.open("x", encoding="utf-8") as f:
         f.write(svg)
     print(f"Saved {table} and {plot}.")
+    if args.state:
+        save_state(args, body, result["calibration"])
 
 
 if __name__ == "__main__":
     try:
         main()
     except HTTPError as e:
+        if e.code == 400:
+            try:
+                hint = json.loads(e.read(1024)).get("error", "")
+                if isinstance(hint, str) and hint and hint.isprintable():
+                    sys.exit(f"ZipTime rejected this request. {hint}")
+            except (ValueError, OSError, AttributeError):
+                pass
         sys.exit(f"ZipTime returned HTTP {e.code}. Check data limits or retry later.")
     except (OSError, ValueError, OverflowError, csv.Error) as e:
         sys.exit(f"Forecast stopped. {e}")
