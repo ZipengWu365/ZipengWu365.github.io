@@ -588,6 +588,15 @@ a.training-tag:hover { text-decoration: underline; }
 #pg-drop:hover, #pg-drop.drag { background:var(--lavender); border-color:var(--accent); }
 #pg-file-label { overflow-wrap:anywhere; max-width:100%; }
 #pg-field select { width:100%; margin-top:.3rem; }
+#pg-column-note, #pg-roles small { margin-top:.4rem; }
+#pg-roles { margin-top:.6rem; }
+#pg-roles summary { color:var(--accent-dark); font-weight:650; font-size:.86rem; }
+#pg-role-list { display:grid; gap:.35rem; margin:.5rem 0; max-height:12rem; overflow-y:auto; padding:.25rem; }
+#pg-role-list label { display:grid; grid-template-columns:minmax(0,1fr) minmax(8.3rem,48%); gap:.6rem; align-items:center; font-size:.79rem; }
+#pg-role-list span, #pg-chartTitle { overflow-wrap:anywhere; }
+#playground #pg-role-list select { margin:0; min-height:32px; padding:.27rem .32rem; font-size:.8rem; }
+#pg-target-field { display:flex; gap:.6rem; align-items:center; margin-left:auto; max-width:100%; }
+#pg-target { width:min(16rem,45vw); }
 .pg-input small, #pg-message { display:block; font-weight:400; font-size:.77rem; line-height:1.45; color:var(--muted); }
 #pg-message[data-error] { color:#a12834; }
 #pg-paste summary,#api summary { font-weight:650; color:var(--accent-dark); font-size:.86rem; }
@@ -616,6 +625,14 @@ a.training-tag:hover { text-decoration: underline; }
 #pg-download { margin-left:auto; }
 #pg-score { margin-top:.75rem; padding:.5rem .7rem; border-radius:7px; background:var(--lavender); color:var(--accent-dark); font-size:.87rem; font-variant-numeric:tabular-nums; }
 #pg-desc { font-size:.78rem; }
+#pg-interval-note { font-size:.81rem; line-height:1.4; margin-top:.7rem; color:var(--muted); }
+#pg-interval-note:empty { display:none; }
+@media(min-width:901px){
+  /* Keep the chart and interval controls together while assigning many columns. */
+  .pg-desk:has(#pg-field:not([hidden]) #pg-roles[open]:not([hidden])) .pg-output {
+    position:sticky; top:5rem; align-self:start; min-height:min(44rem,calc(100vh - 7rem));
+  }
+}
 #api { margin-top:1.05rem; }
 #api summary { width:fit-content; }
 #api p { font-size:.88rem; max-width:90ch; margin-top:.7rem; color:var(--muted); }
@@ -657,6 +674,42 @@ a.training-tag:hover { text-decoration: underline; }
 .hero .hero-matchup { padding:1rem 1.15rem; margin:0 0 1.1rem; }
 .hero .hero-matchup-source { margin-top:.7rem; }
 #performance p + p { margin-top:.75rem; }
+
+#pg-guide-open { display:flex; align-items:center; gap:.45rem; background:var(--lavender); color:var(--accent-dark); border:1px solid transparent; border-radius:7px; padding:.3rem .65rem; font-size:.84rem; font-weight:700; }
+#pg-guide-open svg:last-child { margin-left:auto; }
+#pg-guide-open:hover, #pg-guide-close:hover { background:#e7dfff; }
+#pg-column-note { margin-top:.3rem; }
+#pg-guide { width:min(47rem,94vw); max-height:94vh; padding:1.15rem 1.55rem 1.35rem; background:var(--paper); border:1px solid var(--line); border-radius:16px; color:var(--ink); box-shadow:0 12px 60px #19192d33; overscroll-behavior:contain; line-height:1.45; }
+#pg-guide::backdrop { background:#19192d66; }
+#pg-guide-title { font-size:1.7rem; }
+#pg-guide-close { width:38px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--wash); color:var(--ink); }
+#pg-guide p { margin:.5rem 0 0; font-size:.87rem; }
+#pg-guide .pg-guide-note { color:var(--muted); font-size:.8rem; }
+#pg-guide .pg-guide-samples, #api .pg-client-links { display:flex; gap:.42rem 1rem; flex-wrap:wrap; align-items:center; margin-top:1rem; }
+#pg-guide h4 { font-size:1.02rem; letter-spacing:-.02em; }
+#pg-guide a { font-weight:650; font-size:.82rem; }
+#pg-guide .pg-mapping { overflow:auto; margin:.55rem 0 .75rem; border:1px solid #ded8ee; border-radius:9px; }
+#pg-guide table { min-width:32rem; font-size:.81rem; text-align:left; }
+#pg-guide :is(th,td) { text-align:left; padding:.28rem .72rem; white-space:nowrap; }
+#pg-guide thead th { background:var(--lavender); color:var(--accent-dark); }
+#pg-guide tbody tr:last-child > * { border-bottom:0; }
+#pg-guide .pg-prompt-head { margin-top:.95rem; padding-top:.85rem; border-top:1px solid var(--line); }
+#pg-guide #pg-prompt { width:100%; display:block; margin-top:.5rem; padding:.66rem .81rem; background:var(--wash); resize:vertical; font:.8rem/1.45 var(--sans); }
+#pg-guide #pg-copy-status { color:var(--accent-dark); font-weight:650; }
+#pg-copy-status:empty { display:none; }
+#api h3 { margin-top:1rem; font-size:1.45rem; }
+#api h4 { margin-top:1.35rem; font-size:1.1rem; }
+#api .pg-client-links { gap:.6rem; }
+#api #pg-client { background:var(--accent-dark); color:white; border-color:var(--accent-dark); }
+#api #pg-client:hover { background:#302280; }
+#api pre { max-width:100%; }
+#api pre:has(#pg-cli-example) { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-height:800px){
+  #pg-guide { padding-block:.8rem 1rem; }
+  #pg-guide .pg-guide-samples, #pg-guide .pg-prompt-head { margin-top:.6rem; }
+  #pg-guide .pg-prompt-head { padding-top:.55rem; }
+  #pg-guide :is(th,td) { padding-block:.2rem; }
+}
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -749,7 +802,7 @@ a.training-tag:hover { text-decoration: underline; }
 <section id="playground" aria-labelledby="pg-title" tabindex="-1">
   <header class="pg-head">
     <div><h2 id="pg-title">Forecast playground</h2>
-    <p>Use up to 8,192 hourly values and choose how many hours to forecast.</p></div>
+    <p>Forecast one or more hourly series with optional past and known future covariates.</p></div>
     <a href="#api" class="action">Python API <span aria-hidden="true">↓</span></a>
   </header>
   <noscript>Enable JavaScript to try Zip-5M or see the Python API below.</noscript>
@@ -760,8 +813,10 @@ a.training-tag:hover { text-decoration: underline; }
         <option value="0">Electricity demand</option>
         <option value="1">Retail orders</option>
         <option value="2">Daily cycle</option>
+        <option value="panel">Load &amp; solar · with covariates</option>
         <option value="custom">Your data</option>
       </select>
+      <small id="pg-panel-hint" hidden>Forecast electricity load and solar output together. The model sees past temperatures and a tariff schedule known in advance. Run the forecast, then switch targets above the chart.</small>
       <div class="pg-or">or use your own data</div>
       <button id="pg-drop" type="button">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
@@ -769,9 +824,23 @@ a.training-tag:hover { text-decoration: underline; }
         <small>Hourly rows, oldest first · Up to 5 MB</small>
       </button>
       <input id="pg-file" type="file" accept=".csv,.txt,.tsv,text/csv" hidden>
+      <button id="pg-guide-open" type="button" aria-haspopup="dialog" aria-controls="pg-guide">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/></svg>
+        CSV guide &amp; Codex prompt
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
       <div id="pg-field" hidden>
         <label for="pg-column" class="pg-label">Value column</label>
-        <select id="pg-column"></select>
+        <select id="pg-column" aria-describedby="pg-column-note"></select>
+        <small id="pg-column-note">Choose the first series to forecast. Rows must be hourly, oldest first.</small>
+        <details id="pg-roles" hidden>
+          <summary>Targets &amp; covariates</summary>
+          <small>Use up to 8 targets and covariates combined. Ignore unused columns.</small>
+          <div id="pg-role-list"></div>
+          <small>Choose <strong>Time (UTC)</strong> for one hourly ISO timestamp column. Without a time zone we assume UTC. Only the first selected timestamp is sent.</small>
+          <small><strong>Target</strong> adds another series to forecast. <strong>Past only</strong> provides historical observations.</small>
+          <small><strong>Known future</strong> needs history and one row per forecast hour. Use values known in advance, such as a 0/1 holiday flag. Leave targets and past-only cells blank in future rows.</small>
+        </details>
       </div>
       <details id="pg-paste">
         <summary>Paste values</summary>
@@ -790,13 +859,17 @@ a.training-tag:hover { text-decoration: underline; }
       <div class="pg-run">
         <p id="pg-message" role="status" aria-live="polite"></p>
         <button id="pg-send" type="submit" class="action contact-primary">Run forecast <span aria-hidden="true">→</span></button>
-        <small>Use public data only. Only the selected values go to the model. <button type="button" class="zt-privacy" data-usage-open>Usage stats &amp; opt-out</button></small>
+        <small>Use public data only. We send selected values, forecast settings and the optional start time. <button type="button" class="zt-privacy" data-usage-open>Usage stats &amp; opt-out</button></small>
       </div>
     </form>
     <div class="pg-output">
-      <div class="pg-row"><h3 id="pg-chartTitle">Electricity demand</h3><span id="pg-mode">Example forecast</span></div>
+      <div class="pg-row">
+        <h3 id="pg-chartTitle">Electricity demand</h3>
+        <label id="pg-target-field" class="pg-label" hidden>View target <select id="pg-target"></select></label>
+        <span id="pg-mode">Example forecast</span>
+      </div>
       <div class="pg-legend">
-        <span>History</span><span id="pg-median">Median</span><span id="pg-band">P10–P90</span>
+        <span>History</span><span id="pg-median">Median · P50</span><span id="pg-band">P10–P90</span>
         <span id="pg-actualKey" hidden>Actual</span><span id="pg-baseKey" hidden>Seasonal naive</span>
       </div>
       <div id="pg-plot">
@@ -806,6 +879,9 @@ a.training-tag:hover { text-decoration: underline; }
       </div>
       <div class="pg-row pg-controls">
         <label>Chart view <select id="pg-lookback" title="Changes the visible history only"><option value="auto">Auto</option><option value="all">Full history</option></select></label>
+        <label>Interval <select id="pg-interval" aria-describedby="pg-interval-note">
+          <option value="80">80%</option><option value="90">90%</option><option value="98">98%</option>
+        </select></label>
         <label id="pg-baselabel"><input type="checkbox" id="pg-baseline"> Seasonal naive</label>
         <button type="button" id="pg-reveal" class="action" aria-pressed="false">Reveal actuals</button>
         <button type="button" id="pg-download" class="action">
@@ -813,22 +889,106 @@ a.training-tag:hover { text-decoration: underline; }
         </button>
       </div>
       <p id="pg-score" hidden role="status"></p>
+      <p id="pg-interval-note"></p>
       <p class="method-note" id="pg-desc"></p>
     </div>
   </div>
-  <details id="api"><summary>Run the same forecast in Python</summary>
-    <p>Send 1–8,192 hourly values in chronological order. Set <code>horizon</code> to any integer from 1 to 8,192. If omitted, it defaults to 64. Each of the three arrays (P10, P50 and P90) contains exactly that many forecasts. This preview uses a fixed start of 1 January 2026 at 00:00 and ignores timestamps.</p>
-    <pre><code>import requests
+    <dialog id="pg-guide" aria-labelledby="pg-guide-title" aria-describedby="pg-guide-intro">
+    <header class="pg-row">
+      <h3 id="pg-guide-title">Prepare your data</h3>
+      <button type="button" id="pg-guide-close" aria-label="Close data guide" autofocus>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </header>
+    <p id="pg-guide-intro">Use one row per hour, oldest first. Paste numbers or choose a <strong>Value column</strong> from a CSV. For multiple targets, time or covariates, open <strong>Targets &amp; covariates</strong>. To try the example without a file, select <strong>Load &amp; solar</strong> under Time series.</p>
+    <div class="pg-guide-samples">
+      <h4>Synthetic examples</h4>
+      <a id="pg-sample-single" download="ziptime_single.csv">One target ↓</a>
+      <a id="pg-sample" download="ziptime_panel.csv">Two targets + covariates ↓</a>
+    </div>
+    <div class="pg-mapping">
+      <table aria-label="Column roles for the two-target example">
+        <thead><tr><th scope="col">Sample column</th><th scope="col">Choose</th><th scope="col">History · 168 h</th><th scope="col">Future · 24 h</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">load</th><td>Value column</td><td>Observed</td><td>Leave blank</td></tr>
+          <tr><th scope="row">solar</th><td>Target</td><td>Observed</td><td>Leave blank</td></tr>
+          <tr><th scope="row">temperature</th><td>Past only</td><td>Observed</td><td>Leave blank</td></tr>
+          <tr><th scope="row">tariff</th><td>Known future</td><td>Historical tariff</td><td>Published tariff</td></tr>
+          <tr><th scope="row">timestamp</th><td>Time (UTC)</td><td colspan="2">Optional · consecutive hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Known future</strong> columns need history plus one row per forecast hour. Use only values known in advance, such as tariffs or 0/1 weekend and holiday flags. Otherwise supply history only.</p>
+    <p><strong>Time (UTC)</strong> checks hourly spacing and sends the first retained time for calendar alignment. Use ISO timestamps. Without this column, the clock starts at 00:00 UTC on 1 Jan 2026.</p>
+    <p class="pg-guide-note">Use up to 8 numeric columns, each within ±100,000,000. History and forecast each span 1–8,192 hours. CSV limits are 5 MB, 100,000 rows and 256 columns.</p>
+    <div class="pg-row pg-prompt-head">
+      <h4><label for="pg-prompt">Run from Codex or another coding agent</label></h4>
+      <button type="button" class="action contact-primary" id="pg-copy-prompt">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+        Copy prompt
+      </button>
+    </div>
+    <p>Prepare data locally and forecast online. Use public, non-sensitive data only.</p>
+    <textarea id="pg-prompt" readonly spellcheck="false" rows="4">Use Zip-5M v0.1 to forecast my hourly time series. Prepare the data and save results locally. Inference runs on the public HTTPS endpoint below. No API key or model download is needed.
 
-history = [i % 24 for i in range(240)]
-response = requests.post(
-    "https://zipeng365-ziptime.hf.space/v1/forecast",
-    json={"history": history, "horizon": 36}, timeout=180
-)
+1. Inspect the local CSV schema. Ask me to resolve any ambiguity about the file, entity, timestamps, cutoff, forecast hours, targets and optional covariates. Use one or more aligned targets. Sort oldest first. Check for hourly gaps, duplicates, missing values, out-of-range numbers and timezone ambiguity. Stop and ask before changing frequency, filling gaps or trimming history.
+2. Choose N observed hours and H forecast hours, each 1 to 8192. Use at most 8 active numeric columns total. Every number must be finite and between -100000000 and 100000000. Targets and past-only covariates each need N observations. Each known future covariate needs N historical values followed by H values already available at the forecast cutoff. Exclude future outcomes, identifiers and unused columns. Keep any holdout data local.
+If calendar features are useful, confirm the timezone and region. Align the hourly grid in UTC. Derive 0/1 weekend or holiday flags locally in the relevant local timezone for all N+H hours. Use an authoritative holiday calendar available at the cutoff. Never guess holidays. Send each flag as a known future covariate.
+3. Prefer the local ziptime_client.py if available. Check its help and run a local dry run first. Otherwise write a local Python script using the API contract below. Show the selected columns, their roles, date ranges, shapes and remote destination. Before transmitting data, confirm that I authorize sending these public, non-sensitive inputs. Never send the source file, private data, column names or credentials.
+4. After approval, use the client's --send flag or POST JSON to https://zipeng365-ziptime.hf.space/v1/forecast with a 180-second timeout. Set "history" to a numeric vector of length N for one target or an array of length-N vectors, one per target. Set "horizon" to H and "quantiles" to "all". If used, "past_covariates" and "known_future_covariates" are arrays of vectors, one per feature, of length N and N+H respectively. Omit unused fields. If known, set "start" to the first retained UTC hour as YYYY-MM-DDTHH:MM:SS. The default is 2026-01-01T00:00:00.
+5. Check the HTTP status. Expect p01, p05, p10 through p95 in steps of 5, and p99. Each key mirrors the target layout with H forecast values per target. Check shapes, finite values and nondecreasing quantiles at every step. Report errors without inventing results. Save a CSV of all 21 quantiles and plots for each target showing history, P50 and P10–P90. Avoid overwriting existing files. Report output paths and summarize the forecast and uncertainty.</textarea>
+    <p id="pg-copy-status" role="status"></p>
+    <p class="pg-guide-note">The prompt contains no uploaded data. <a href="#api" id="pg-guide-api">Python client and API examples ↓</a></p>
+  </dialog>
+  <details id="api"><summary>Run the same forecast in Python</summary>
+    <h3>Call Zip-5M v0.1 from your computer</h3>
+    <p>The Python 3.9+ client checks your CSV locally using the standard library. Inference runs on the shared CPU service. Use public, non-sensitive data only. No API key or model download is required.</p>
+    <div class="pg-client-links">
+      <a id="pg-client" download="ziptime_client.py" class="action" href="data:text/plain;charset=utf-8;base64,IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJaaXAtNU0gdjAuMSBob3VybHkgQ1NWIGNsaWVudC4gUHl0aG9uIDMuOSssIHN0YW5kYXJkIGxpYnJhcnkgb25seS4KClJ1biB3aXRob3V0IC0tc2VuZCB0byBjaGVjayB0aGUgZmlsZSBsb2NhbGx5LiBBZGQgLS1zZW5kIGZvciBob3N0ZWQgaW5mZXJlbmNlCm9uIHB1YmxpYyBkYXRhLiBObyBtb2RlbCBkb3dubG9hZCwgYWNjb3VudCBvciBBUEkga2V5IGlzIG5lZWRlZC4KIiIiCmltcG9ydCBhcmdwYXJzZQppbXBvcnQgY3N2CmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRhdGV0aW1lLCB0aW1lZGVsdGEsIHRpbWV6b25lCmZyb20gaHRtbCBpbXBvcnQgZXNjYXBlCmltcG9ydCBqc29uCmltcG9ydCBtYXRoCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAppbXBvcnQgcmUKaW1wb3J0IHN5cwpmcm9tIHVybGxpYi5lcnJvciBpbXBvcnQgSFRUUEVycm9yCmZyb20gdXJsbGliLnJlcXVlc3QgaW1wb3J0IFJlcXVlc3QsIHVybG9wZW4KCkFQSSA9ICJodHRwczovL3ppcGVuZzM2NS16aXB0aW1lLmhmLnNwYWNlL3YxL2ZvcmVjYXN0IgpMRVZFTFMgPSBbZiJwe2k6MDJkfSIgZm9yIGkgaW4gKDEsICpyYW5nZSg1LCAxMDAsIDUpLCA5OSldCkhPVVIgPSB0aW1lZGVsdGEoaG91cnM9MSkKCgpkZWYgb3B0aW9ucygpOgogICAgcCA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKAogICAgICAgIGRlc2NyaXB0aW9uPV9fZG9jX18sIGFsbG93X2FiYnJldj1GYWxzZSwgZm9ybWF0dGVyX2NsYXNzPWFyZ3BhcnNlLlJhd0Rlc2NyaXB0aW9uSGVscEZvcm1hdHRlciwKICAgICAgICBlcGlsb2c9IiIiRXhhbXBsZXMKICBweXRob24zIHppcHRpbWVfY2xpZW50LnB5IHppcHRpbWVfc2luZ2xlLmNzdiAtLXRhcmdldHMgdmFsdWUgLS1ob3Jpem9uIDI0CiAgcHl0aG9uMyB6aXB0aW1lX2NsaWVudC5weSB6aXB0aW1lX3BhbmVsLmNzdiAtLXRhcmdldHMgbG9hZCxzb2xhciAtLXBhc3QgdGVtcGVyYXR1cmUgLS1rbm93biB0YXJpZmYgLS1ob3Jpem9uIDI0IC0tdGltZSB0aW1lc3RhbXAKClByb3ZpZGUgYSBVVEYtOCBDU1Ygd2l0aCBhIGhlYWRlciBhbmQgb25lIHJvdyBwZXIgaG91ciwgb2xkZXN0IGZpcnN0LgpVc2UgY29tbWEtc2VwYXJhdGVkIGNvbHVtbiBuYW1lcy4gRWFjaCBvZiB1cCB0byA4IHNlbGVjdGVkIGRhdGEgY29sdW1ucwpuZWVkcyBhIG51bWJlciBiZXR3ZWVuIC0xMDAwMDAwMDAgYW5kIDEwMDAwMDAwMCBmb3IgZXZlcnkgaGlzdG9yeSByb3cuCkZvciAtLWtub3duIGFwcGVuZCBleGFjdGx5IEggZnV0dXJlIHJvd3MuIEZpbGwgdGhlIGtub3duIGNvbHVtbnMgdXNpbmcKb25seSBpbmZvcm1hdGlvbiBhdmFpbGFibGUgYXQgZm9yZWNhc3QgdGltZS4gTGVhdmUgdGFyZ2V0cyBhbmQgcGFzdC1vbmx5CmNvbHVtbnMgZW1wdHkuIFdpdGhvdXQgLS1rbm93biBzdXBwbHkgaGlzdG9yaWNhbCByb3dzIG9ubHkuCiIiIikKICAgIHAuYWRkX2FyZ3VtZW50KCJjc3YiLCB0eXBlPVBhdGgsIGhlbHA9ImlucHV0IENTViIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS10YXJnZXRzIiwgYWN0aW9uPSJhcHBlbmQiLCByZXF1aXJlZD1UcnVlLCBoZWxwPSJjb2x1bW5zIHRvIGZvcmVjYXN0IikKICAgIHAuYWRkX2FyZ3VtZW50KCItLXBhc3QiLCBhY3Rpb249ImFwcGVuZCIsIGRlZmF1bHQ9W10sIGhlbHA9Imhpc3RvcmljYWwgY292YXJpYXRlcyIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS1rbm93biIsIGFjdGlvbj0iYXBwZW5kIiwgZGVmYXVsdD1bXSwgaGVscD0iY292YXJpYXRlcyB3aXRoIGhpc3RvcnkgYW5kIEggZnV0dXJlIHZhbHVlcyIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS10aW1lIiwgaGVscD0iY2hlY2sgSVNPIHRpbWVzdGFtcHMgZm9yIGNvbnNlY3V0aXZlIGhvdXJzIGFuZCBpbmZlciBzdGFydCAobmFpdmUgdGltZXMgYXJlIFVUQykiKQogICAgcC5hZGRfYXJndW1lbnQoIi0tc3RhcnQiLCBoZWxwPSJVVEMgdGltZXN0YW1wIG9mIHRoZSBmaXJzdCBDU1YgZGF0YSByb3csIGUuZy4gMjAyNi0wMS0wMVQwMDowMDowMCIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS1oaXN0b3J5IiwgdHlwZT1pbnQsIGhlbHA9InVzZSB0aGUgbGFzdCBOIG9ic2VydmF0aW9ucyAoZGVmYXVsdCB1cCB0byA4MTkyKSIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS1ob3Jpem9uIiwgdHlwZT1pbnQsIGRlZmF1bHQ9NjQsIGhlbHA9ImhvdXJzIHRvIGZvcmVjYXN0LCAx4oCTODE5MiAoZGVmYXVsdCA2NCkiKQogICAgcC5hZGRfYXJndW1lbnQoIi0tb3V0IiwgZGVmYXVsdD0iZm9yZWNhc3QiLCBoZWxwPSJvdXRwdXQgcHJlZml4IGZvciAuY3N2IGFuZCAuc3ZnIChkZWZhdWx0IGZvcmVjYXN0KSIpCiAgICBwLmFkZF9hcmd1bWVudCgiLS1zZW5kIiwgYWN0aW9uPSJzdG9yZV90cnVlIiwgaGVscD0ic2VuZCBzZWxlY3RlZCBwdWJsaWMgZGF0YSBhbmQgc2F2ZSBmb3JlY2FzdHMiKQogICAgYXJncyA9IHAucGFyc2VfYXJncygpCiAgICBmb3Igcm9sZSBpbiAoInRhcmdldHMiLCAicGFzdCIsICJrbm93biIpOgogICAgICAgIHNldGF0dHIoYXJncywgcm9sZSwgW3Muc3RyaXAoKSBmb3IgZ3JvdXAgaW4gZ2V0YXR0cihhcmdzLCByb2xlKSBmb3IgcyBpbiBncm91cC5zcGxpdCgiLCIpXSkKICAgIHJldHVybiBhcmdzCgoKZGVmIHV0Yyh2YWx1ZSwgd2hlcmUpOgogICAgaWYgbm90IHJlLmZ1bGxtYXRjaChyIlswLTldezR9LVswLTldezJ9LVswLTldezJ9W1QgXVswLTldezJ9OlswLTldezJ9KD86OlswLTldezJ9KT8oPzpafFsrLV1bMC05XXsyfTpbMC05XXsyfSk/IiwgdmFsdWUpOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJVc2UgSVNPIHRpbWVzdGFtcHMgc3VjaCBhcyAyMDI2LTAxLTAxVDAwOjAwOjAwWiBpbiB7d2hlcmV9LiIpCiAgICB0ID0gZGF0ZXRpbWUuZnJvbWlzb2Zvcm1hdCh2YWx1ZS5yZXBsYWNlKCJaIiwgIiswMDowMCIpKQogICAgaWYgdC50emluZm86CiAgICAgICAgdCA9IHQuYXN0aW1lem9uZSh0aW1lem9uZS51dGMpLnJlcGxhY2UodHppbmZvPU5vbmUpCiAgICBpZiBub3QgMTY4MCA8PSB0LnllYXIgPD0gMjI1OToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGYiWWVhciBvdXRzaWRlIDE2ODDigJMyMjU5IGluIHt3aGVyZX0uIikKICAgIHJldHVybiB0CgoKZGVmIHByZXBhcmUoYXJncyk6CiAgICB0YXJnZXRzLCBwYXN0LCBrbm93biA9IGFyZ3MudGFyZ2V0cywgYXJncy5wYXN0LCBhcmdzLmtub3duCiAgICBuYW1lcyA9IHRhcmdldHMgKyBwYXN0ICsga25vd24KICAgIGggPSBhcmdzLmhvcml6b24KICAgIGlmIG5vdCAxIDw9IGggPD0gODE5MiBvciAoYXJncy5oaXN0b3J5IGlzIG5vdCBOb25lIGFuZCBub3QgMSA8PSBhcmdzLmhpc3RvcnkgPD0gODE5Mik6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiSGlzdG9yeSBhbmQgaG9yaXpvbiBtdXN0IGJlIGludGVnZXJzIGZyb20gMSB0byA4MTkyLiIpCiAgICBpZiBsZW4obmFtZXMpID4gOCBvciBsZW4obmFtZXMpICE9IGxlbihzZXQobmFtZXMpKSBvciBhcmdzLnRpbWUgaW4gbmFtZXMgb3IgIiIgaW4gbmFtZXM6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiQ2hvb3NlIHVwIHRvIDggZGlmZmVyZW50IG51bWVyaWMgY29sdW1ucywgc2VwYXJhdGUgZnJvbSB0aGUgdGltZSBjb2x1bW4uIikKICAgIGlmIGFueShub3QgbmFtZS5pc3ByaW50YWJsZSgpIG9yIG5hbWVbMF0gaW4gIj0rLUAiIGZvciBuYW1lIGluIG5hbWVzKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJSZW5hbWUgY29sdW1ucyB3aXRoIGNvbnRyb2wgY2hhcmFjdGVycyBvciBsZWFkaW5nIHNwcmVhZHNoZWV0IG9wZXJhdG9ycy4iKQogICAgc3RhcnQgPSB1dGMoYXJncy5zdGFydCwgIi0tc3RhcnQiKSBpZiBhcmdzLnN0YXJ0IGlzIG5vdCBOb25lIGVsc2UgTm9uZQogICAgd2l0aCBhcmdzLmNzdi5vcGVuKGVuY29kaW5nPSJ1dGYtOC1zaWciLCBuZXdsaW5lPSIiKSBhcyBzdHJlYW06CiAgICAgICAgcmVhZGVyID0gY3N2LnJlYWRlcihzdHJlYW0sIHN0cmljdD1UcnVlKQogICAgICAgIGhlYWRlciA9IFt2LnN0cmlwKCkgZm9yIHYgaW4gbmV4dChyZWFkZXIsIFtdKV0KICAgICAgICBpZiBub3QgaGVhZGVyIG9yICIiIGluIGhlYWRlciBvciBsZW4oaGVhZGVyKSAhPSBsZW4oc2V0KGhlYWRlcikpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJUaGUgQ1NWIG5lZWRzIGEgaGVhZGVyIHdpdGggdW5pcXVlLCBub25lbXB0eSBuYW1lcy4iKQogICAgICAgIGZvciBuYW1lIGluIG5hbWVzICsgKFthcmdzLnRpbWVdIGlmIGFyZ3MudGltZSBpcyBub3QgTm9uZSBlbHNlIFtdKToKICAgICAgICAgICAgaWYgbmFtZSBub3QgaW4gaGVhZGVyOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihmIk1pc3NpbmcgY29sdW1uIHtuYW1lIXJ9LiIpCiAgICAgICAgaW5kaWNlcyA9IFtoZWFkZXIuaW5kZXgobmFtZSkgZm9yIG5hbWUgaW4gbmFtZXNdCiAgICAgICAgdGltZV9pbmRleCA9IGhlYWRlci5pbmRleChhcmdzLnRpbWUpIGlmIGFyZ3MudGltZSBlbHNlIE5vbmUKICAgICAgICByb3dzID0gW10KICAgICAgICBmb3IgaSwgcm93IGluIGVudW1lcmF0ZShyZWFkZXIpOgogICAgICAgICAgICBsYWJlbCA9IGYicm93IHtpICsgMn0iCiAgICAgICAgICAgIGlmIGxlbihyb3cpICE9IGxlbihoZWFkZXIpOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihmIldyb25nIGNvbHVtbiBjb3VudCBpbiB7bGFiZWx9LiIpCiAgICAgICAgICAgIGlmIHRpbWVfaW5kZXggaXMgbm90IE5vbmU6CiAgICAgICAgICAgICAgICBzdGFtcCA9IHV0Yyhyb3dbdGltZV9pbmRleF0uc3RyaXAoKSwgbGFiZWwpCiAgICAgICAgICAgICAgICBpZiBzdGFydCBpcyBOb25lOgogICAgICAgICAgICAgICAgICAgIHN0YXJ0ID0gc3RhbXAKICAgICAgICAgICAgICAgIGlmIHN0YW1wICE9IHN0YXJ0ICsgaSAqIEhPVVI6CiAgICAgICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihmIlVuZXhwZWN0ZWQgdGltZSBpbiB7bGFiZWx9LiBDaGVjayBzdGFydCwgb3JkZXIsIGR1cGxpY2F0ZXMgYW5kIGdhcHMuIikKICAgICAgICAgICAgcm93cy5hcHBlbmQoW3Jvd1tqXS5zdHJpcCgpIGZvciBqIGluIGluZGljZXNdKQoKICAgIG4gPSBsZW4ocm93cykgLSAoaCBpZiBrbm93biBlbHNlIDApCiAgICBpZiBuIDwgMToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJOZWVkIGhpc3RvcnkgYmVmb3JlIHRoZSBmb3JlY2FzdC4gV2l0aCAtLWtub3duIGFwcGVuZCBIIGZ1dHVyZSByb3dzLiIpCiAgICBjb3VudCA9IG1pbig4MTkyLCBuKSBpZiBhcmdzLmhpc3RvcnkgaXMgTm9uZSBlbHNlIGFyZ3MuaGlzdG9yeQogICAgaWYgY291bnQgPiBuOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJSZXF1ZXN0ZWQgaGlzdG9yeSBleGNlZWRzIHRoZSB7bn0gYXZhaWxhYmxlIGhvdXJzLiIpCiAgICBjb2x1bW5zID0gW1tdIGZvciBfIGluIG5hbWVzXQogICAgZm9yIGksIHJvdyBpbiBlbnVtZXJhdGUocm93cyk6CiAgICAgICAgZm9yIGosIChuYW1lLCB2YWx1ZSkgaW4gZW51bWVyYXRlKHppcChuYW1lcywgcm93KSk6CiAgICAgICAgICAgIGlmIGkgPj0gbiBhbmQgaiA8IGxlbih0YXJnZXRzKSArIGxlbihwYXN0KToKICAgICAgICAgICAgICAgIGlmIHZhbHVlOgogICAgICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJMZWF2ZSBmdXR1cmUge25hbWUhcn0gYmxhbmsgaW4gcm93IHtpICsgMn0uIENoZWNrIC0taG9yaXpvbi4iKQogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgaWYgbm90IHJlLmZ1bGxtYXRjaChyIlsrLV0/KD86WzAtOV0rKD86XC5bMC05XSopP3xcLlswLTldKykoPzpbZUVdWystXT9bMC05XSspPyIsIHZhbHVlKSBvciBhYnMoZmxvYXQodmFsdWUpKSA+IDFlODoKICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJNaXNzaW5nLCBpbnZhbGlkIG9yIG91dC1vZi1yYW5nZSBudW1iZXIgaW4ge25hbWUhcn0sIHJvdyB7aSArIDJ9LiIpCiAgICAgICAgICAgIGlmIGkgPj0gbiAtIGNvdW50OgogICAgICAgICAgICAgICAgY29sdW1uc1tqXS5hcHBlbmQoZmxvYXQodmFsdWUpKQoKICAgIGEsIGIgPSBsZW4odGFyZ2V0cyksIGxlbih0YXJnZXRzKSArIGxlbihwYXN0KQogICAgYm9keSA9IGRpY3QoaGlzdG9yeT1jb2x1bW5zWzphXSwgaG9yaXpvbj1oLCBxdWFudGlsZXM9ImFsbCIpCiAgICBpZiBwYXN0OgogICAgICAgIGJvZHlbInBhc3RfY292YXJpYXRlcyJdID0gY29sdW1uc1thOmJdCiAgICBpZiBrbm93bjoKICAgICAgICBib2R5WyJrbm93bl9mdXR1cmVfY292YXJpYXRlcyJdID0gY29sdW1uc1tiOl0KICAgIGlmIHN0YXJ0OgogICAgICAgIGZpcnN0ID0gc3RhcnQgKyAobiAtIGNvdW50KSAqIEhPVVIKICAgICAgICBpZiBmaXJzdC55ZWFyID4gMjI1OToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiU2VsZWN0ZWQgaGlzdG9yeSBzdGFydHMgYWZ0ZXIgMjI1OS4iKQogICAgICAgIGJvZHlbInN0YXJ0Il0gPSBmaXJzdC5pc29mb3JtYXQoKQogICAgcHJpbnQoZiJUYXJnZXRzIHt0YXJnZXRzfSB8IFBhc3Qge3Bhc3R9IHwgS25vd24ge2tub3dufSIpCiAgICBwcmludChmIkhpc3Rvcnkge2NvdW50fSBvZiB7bn0gaG91cnMgfCBGb3JlY2FzdCB7aH0gaG91cnMgfCBBbGwgMjEgcXVhbnRpbGVzIikKICAgIGZvciBrZXkgaW4gKCJoaXN0b3J5IiwgInBhc3RfY292YXJpYXRlcyIsICJrbm93bl9mdXR1cmVfY292YXJpYXRlcyIpOgogICAgICAgIGlmIGtleSBpbiBib2R5OgogICAgICAgICAgICBwcmludChmIntrZXl9IFt7bGVuKGJvZHlba2V5XSl9IMOXIHtsZW4oYm9keVtrZXldWzBdKX1dIikKICAgIGlmIHN0YXJ0OgogICAgICAgIG9yaWdpbiA9IGZpcnN0ICsgY291bnQgKiBIT1VSCiAgICAgICAgcHJpbnQoZiJIaXN0b3J5IFVUQyB7Zmlyc3QuaXNvZm9ybWF0KCl9IHRvIHsob3JpZ2luIC0gSE9VUikuaXNvZm9ybWF0KCl9IikKICAgICAgICBwcmludChmIkZvcmVjYXN0IFVUQyB7b3JpZ2luLmlzb2Zvcm1hdCgpfSB0byB7KG9yaWdpbiArIChoIC0gMSkgKiBIT1VSKS5pc29mb3JtYXQoKX0iKQogICAgZWxzZToKICAgICAgICBwcmludCgiTm8gdGltZXN0YW1wcyBwcm92aWRlZC4gVGhlIEFQSSBhc3N1bWVzIGEgMjAyNi0wMS0wMVQwMDowMDowMCBVVEMgc3RhcnQuIikKICAgIHJldHVybiBib2R5CgoKZGVmIGZvcmVjYXN0KGJvZHkpOgogICAgcmF3ID0ganNvbi5kdW1wcyhib2R5LCBhbGxvd19uYW49RmFsc2UsIHNlcGFyYXRvcnM9KCIsIiwgIjoiKSkuZW5jb2RlKCkKICAgIGlmIGxlbihyYXcpID4gNCAqIDEwMjQgKiAxMDI0OgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlJlcXVlc3QgZXhjZWVkcyA0IE1pQi4gUmVkdWNlIGhpc3Rvcnkgb3IgY29sdW1uIGNvdW50LiIpCiAgICByZXEgPSBSZXF1ZXN0KEFQSSwgZGF0YT1yYXcsIGhlYWRlcnM9eyJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiJ9KQogICAgd2l0aCB1cmxvcGVuKHJlcSwgdGltZW91dD0xODApIGFzIHJlc3BvbnNlOgogICAgICAgIHJlc3VsdCA9IGpzb24ubG9hZChyZXNwb25zZSkKICAgIG0sIGggPSBsZW4oYm9keVsiaGlzdG9yeSJdKSwgYm9keVsiaG9yaXpvbiJdCiAgICBmb3IgayBpbiBMRVZFTFM6CiAgICAgICAgcSA9IHJlc3VsdC5nZXQoaykgaWYgaXNpbnN0YW5jZShyZXN1bHQsIGRpY3QpIGVsc2UgTm9uZQogICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKHEsIGxpc3QpIG9yIGxlbihxKSAhPSBtOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGYiVW5leHBlY3RlZCB0YXJnZXQgY291bnQgZm9yIHtrfS4iKQogICAgICAgIGZvciBzZXJpZXMgaW4gcToKICAgICAgICAgICAgaWYgbm90IGlzaW5zdGFuY2Uoc2VyaWVzLCBsaXN0KSBvciBsZW4oc2VyaWVzKSAhPSBoIG9yIG5vdCBhbGwoCiAgICAgICAgICAgICAgICB0eXBlKHgpIGluIChpbnQsIGZsb2F0KSBhbmQgbWF0aC5pc2Zpbml0ZSh4KSBmb3IgeCBpbiBzZXJpZXMKICAgICAgICAgICAgKToKICAgICAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoZiJJbnZhbGlkIHNlcmllcyBmb3Ige2t9LiIpCiAgICBmb3IgYSwgYiBpbiB6aXAoTEVWRUxTLCBMRVZFTFNbMTpdKToKICAgICAgICBmb3IgbG8sIGhpIGluIHppcChyZXN1bHRbYV0sIHJlc3VsdFtiXSk6CiAgICAgICAgICAgIGlmIGFueSh4ID4geSBmb3IgeCwgeSBpbiB6aXAobG8sIGhpKSk6CiAgICAgICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGYiQ3Jvc3NpbmcgcXVhbnRpbGVzIGF0IHthfSBhbmQge2J9LiIpCiAgICByZXR1cm4gcmVzdWx0CgoKZGVmIGNoYXJ0KHRhcmdldHMsIGJvZHksIHJlc3VsdCk6CiAgICBoID0gYm9keVsiaG9yaXpvbiJdCiAgICBzdmcgPSBbZic8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDk2MCB7NTQgKyAyMjQgKiBsZW4odGFyZ2V0cyl9IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzI0MjMzOCI+JywKICAgICAgICAgICAnPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz4nLAogICAgICAgICAgICc8dGV4dCB4PSIyNCIgeT0iMzAiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIj5aaXAtNU0gdjAuMTwvdGV4dD4nLAogICAgICAgICAgICc8dGV4dCB4PSIyMzAiIHk9IjMwIj5IaXN0b3J5PC90ZXh0Pjx0ZXh0IHg9IjMzNSIgeT0iMzAiIGZpbGw9IiM1MTQyYmQiPlA1MCBmb3JlY2FzdDwvdGV4dD4nLAogICAgICAgICAgICc8cmVjdCB4PSI0NjgiIHk9IjE5IiB3aWR0aD0iMjAiIGhlaWdodD0iMTEiIGZpbGw9IiNkY2Q2ZmYiLz48dGV4dCB4PSI0OTYiIHk9IjMwIj5QMTDigJNQOTAgaW50ZXJ2YWw8L3RleHQ+J10KICAgIGZvciBpLCBuYW1lIGluIGVudW1lcmF0ZSh0YXJnZXRzKToKICAgICAgICBwYXN0ID0gYm9keVsiaGlzdG9yeSJdW2ldWy1taW4oMTY4LCBtYXgoMjQsIGggKiAyKSk6XQogICAgICAgIGxvLCBtaWQsIGhpID0gW3Jlc3VsdFtrXVtpXSBmb3IgayBpbiAoInAxMCIsICJwNTAiLCAicDkwIildCiAgICAgICAgbG93LCBoaWdoID0gbWluKG1pbihwYXN0KSwgbWluKGxvKSksIG1heChtYXgocGFzdCksIG1heChoaSkpCiAgICAgICAgc3BhbiA9IGhpZ2ggLSBsb3cgb3IgMQogICAgICAgIG4gPSBsZW4ocGFzdCkKCiAgICAgICAgZGVmIHgoc3RlcCk6CiAgICAgICAgICAgIHJldHVybiAxMjAgKyAoc3RlcCArIG4gLSAxKSAqIDgwMCAvIChuIC0gMSArIGgpCgogICAgICAgIGRlZiBwb2ludHModmFsdWVzLCBmaXJzdCk6CiAgICAgICAgICAgIHJldHVybiAiICIuam9pbihmInt4KHN0ZXApOi4yZn0sezE3NyAtIDEzMyAqICh2LWxvdykvc3BhbjouMmZ9IiBmb3Igc3RlcCwgdiBpbiBlbnVtZXJhdGUodmFsdWVzLCBmaXJzdCkpCgogICAgICAgIHRvcCA9IHBvaW50cyhoaSwgMSkKICAgICAgICBib3R0b20gPSAiICIuam9pbihyZXZlcnNlZChwb2ludHMobG8sIDEpLnNwbGl0KCkpKQogICAgICAgIHN2Zy5leHRlbmQoW2YnPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCB7NTQgKyAyMjQgKiBpfSkiPicsCiAgICAgICAgICAgICAgICAgICAgZic8dGV4dCB4PSIyNCIgeT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIj57ZXNjYXBlKG5hbWUpfTwvdGV4dD4nLAogICAgICAgICAgICAgICAgICAgIGYnPHRleHQgeD0iMTA4IiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSI0OSI+e2hpZ2g6LjVnfTwvdGV4dD4nLAogICAgICAgICAgICAgICAgICAgIGYnPHRleHQgeD0iMTA4IiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIxODEiPntsb3c6LjVnfTwvdGV4dD4nLAogICAgICAgICAgICAgICAgICAgICc8cGF0aCBkPSJNMTIwIDQ0SDkyMCBNMTIwIDE3N0g5MjAiIHN0cm9rZT0iI2U1ZTRlZSIvPicsCiAgICAgICAgICAgICAgICAgICAgZic8cGF0aCBkPSJNe3goMCk6LjJmfSAzMlYxODMiIHN0cm9rZT0iIzkxOGVhZiIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+JywKICAgICAgICAgICAgICAgICAgICBmJzxwb2x5Z29uIHBvaW50cz0ie3RvcH0ge2JvdHRvbX0iIGZpbGw9IiNkY2Q2ZmYiIHN0cm9rZT0iI2RjZDZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+JywKICAgICAgICAgICAgICAgICAgICBmJzxwb2x5bGluZSBwb2ludHM9Intwb2ludHMocGFzdCwgMS1uKX0iIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MjMzOCIgc3Ryb2tlLXdpZHRoPSIyIi8+JywKICAgICAgICAgICAgICAgICAgICBmJzxwb2x5bGluZSBwb2ludHM9Intwb2ludHMoW3Bhc3RbLTFdXSArIG1pZCwgMCl9IiBmaWxsPSJub25lIiBzdHJva2U9IiM1MTQyYmQiIHN0cm9rZS13aWR0aD0iMiIvPicsCiAgICAgICAgICAgICAgICAgICAgZic8dGV4dCB4PSIxMjAiIHk9IjIwNCI+TGFzdCB7bn0gb2JzZXJ2YXRpb25zPC90ZXh0PicsCiAgICAgICAgICAgICAgICAgICAgZic8dGV4dCB4PSI5MjAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjIwNCI+K3tofSBoPC90ZXh0PjwvZz4nXSkKICAgIHJldHVybiAiXG4iLmpvaW4oc3ZnICsgWyI8L3N2Zz4iXSkKCgpkZWYgbWFpbigpOgogICAgYXJncyA9IG9wdGlvbnMoKQogICAgYm9keSA9IHByZXBhcmUoYXJncykKICAgIHByaW50KGYiRGVzdGluYXRpb24ge0FQSX0uIE9ubHkgbnVtZXJpYyBhcnJheXMsIGZvcmVjYXN0IHNldHRpbmdzIGFuZCBvcHRpb25hbCBzdGFydCBhcmUgc2VudC4iKQogICAgaWYgbm90IGFyZ3Muc2VuZDoKICAgICAgICBwcmludCgiTG9jYWwgY2hlY2sgcGFzc2VkLiBObyBkYXRhIHNlbnQuIEFkZCAtLXNlbmQgdG8gZm9yZWNhc3QgcHVibGljIGRhdGEuIikKICAgICAgICByZXR1cm4KICAgIHRhYmxlLCBwbG90ID0gUGF0aChhcmdzLm91dCArICIuY3N2IiksIFBhdGgoYXJncy5vdXQgKyAiLnN2ZyIpCiAgICBpZiBhbnkocC5leGlzdHMoKSBvciBwLmlzX3N5bWxpbmsoKSBmb3IgcCBpbiAodGFibGUsIHBsb3QpKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJPdXRwdXQgYWxyZWFkeSBleGlzdHMuIENob29zZSBhbm90aGVyIHByZWZpeCB3aXRoIC0tb3V0LiIpCiAgICBpZiBub3QgdGFibGUucGFyZW50LmlzX2RpcigpOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIkNob29zZSBhbiBleGlzdGluZyBkaXJlY3RvcnkgZm9yIC0tb3V0LiIpCiAgICByZXN1bHQgPSBmb3JlY2FzdChib2R5KQogICAgc3ZnID0gY2hhcnQoYXJncy50YXJnZXRzLCBib2R5LCByZXN1bHQpCiAgICBvcmlnaW4gPSBkYXRldGltZS5mcm9taXNvZm9ybWF0KGJvZHlbInN0YXJ0Il0pICsgbGVuKGJvZHlbImhpc3RvcnkiXVswXSkgKiBIT1VSIGlmICJzdGFydCIgaW4gYm9keSBlbHNlIE5vbmUKICAgIHdpdGggdGFibGUub3BlbigieCIsIGVuY29kaW5nPSJ1dGYtOCIsIG5ld2xpbmU9IiIpIGFzIGY6CiAgICAgICAgd3JpdGVyID0gY3N2LndyaXRlcihmKQogICAgICAgIHdyaXRlci53cml0ZXJvdyhbInRhcmdldCIsICJzdGVwIiwgInRpbWVzdGFtcF91dGMiLCAqTEVWRUxTXSkKICAgICAgICBmb3IgaSwgdGFyZ2V0IGluIGVudW1lcmF0ZShhcmdzLnRhcmdldHMpOgogICAgICAgICAgICBmb3IgaiBpbiByYW5nZShhcmdzLmhvcml6b24pOgogICAgICAgICAgICAgICAgdGltZXN0YW1wID0gKG9yaWdpbiArIGogKiBIT1VSKS5pc29mb3JtYXQoKSArICJaIiBpZiBvcmlnaW4gZWxzZSAiIgogICAgICAgICAgICAgICAgd3JpdGVyLndyaXRlcm93KFt0YXJnZXQsIGogKyAxLCB0aW1lc3RhbXAsICoocmVzdWx0W2tdW2ldW2pdIGZvciBrIGluIExFVkVMUyldKQogICAgd2l0aCBwbG90Lm9wZW4oIngiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUoc3ZnKQogICAgcHJpbnQoZiJTYXZlZCB7dGFibGV9IGFuZCB7cGxvdH0uIikKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgdHJ5OgogICAgICAgIG1haW4oKQogICAgZXhjZXB0IEhUVFBFcnJvciBhcyBlOgogICAgICAgIHN5cy5leGl0KGYiWmlwVGltZSByZXR1cm5lZCBIVFRQIHtlLmNvZGV9LiBDaGVjayBkYXRhIGxpbWl0cyBvciByZXRyeSBsYXRlci4iKQogICAgZXhjZXB0IChPU0Vycm9yLCBWYWx1ZUVycm9yLCBPdmVyZmxvd0Vycm9yLCBjc3YuRXJyb3IpIGFzIGU6CiAgICAgICAgc3lzLmV4aXQoZiJGb3JlY2FzdCBzdG9wcGVkLiB7ZX0iKQo=">Download Python client</a>
+      <a id="pg-client-sample" class="action" download="ziptime_panel.csv">Download sample CSV</a>
+      <button type="button" class="action" id="pg-client-guide" aria-haspopup="dialog" aria-controls="pg-guide">CSV guide &amp; Codex prompt</button>
+    </div>
+    <p>In the folder containing both downloads, run this local check. Review the selected inputs and repeat the command with <code>--send</code> at the end to save <code>forecast.csv</code> and <code>forecast.svg</code>.</p>
+    <pre><code id="pg-cli-example">python3 ziptime_client.py ziptime_panel.csv --targets load,solar --past temperature --known tariff --horizon 24 --time timestamp</code></pre>
+    <h4>One target</h4>
+    <p>For direct API calls, install <code>requests</code>. Send JSON with <code>history</code> ordered oldest first. The optional <code>horizon</code> defaults to 64 hours. The response includes P10, the median P50 and P90 by default.</p>
+    <pre><code id="pg-python-single">import requests
+
+url = "https://zipeng365-ziptime.hf.space/v1/forecast"
+payload = {"history": [10 + i % 24 for i in range(168)], "horizon": 24}
+response = requests.post(url, json=payload, timeout=180)
 response.raise_for_status()
-print(response.json()["p50"])</code></pre>
-    <p>Use only public, non-sensitive data. This shared CPU preview is rate limited. The first request after inactivity may take longer.</p>
+forecast = response.json()
+print(forecast["p50"])  # 24 hourly medians</code></pre>
+    <h4>Multiple targets and optional covariates</h4>
+    <p>Use one array per target or feature. For <strong>N</strong> historical hours and <strong>H</strong> forecast hours, each target and past-only feature has N values. A known future feature has N + H values. Include only values available at the forecast cutoff. You can omit either or both covariate fields.</p>
+    <pre><code id="pg-python-panel">import requests
+
+url = "https://zipeng365-ziptime.hf.space/v1/forecast"
+n, h = 168, 24
+load = [40 + i % 24 for i in range(n)]
+solar = [max(0, 6 - abs(i % 24 - 12)) for i in range(n)]
+temperature = [12 + i % 8 for i in range(n)]
+tariff = [0.35 if 17 &lt;= i % 24 &lt; 21 else 0.15 for i in range(n + h)]
+payload = {
+    "history": [load, solar],
+    "horizon": h,
+    "past_covariates": [temperature],
+    "known_future_covariates": [tariff],
+    "start": "2026-01-01T00:00:00",
+    "quantiles": "all"
+}
+response = requests.post(url, json=payload, timeout=180)
+response.raise_for_status()
+forecast = response.json()
+print(forecast["p50"][0])  # Load medians
+print(forecast["p05"][1], forecast["p95"][1])  # Solar, central 90% interval</code></pre>
+    <p>Use 1–8,192 hours for each of N and H. Select up to 8 targets and covariates combined. Values must be finite and within ±100,000,000. Optional <code>start</code> gives the first retained UTC hour and defaults to <code>2026-01-01T00:00:00</code>.</p>
+    <p>For local calendar effects, derive a 0/1 flag for each hour using the relevant timezone and a published regional calendar. For example, <code>"known_future_covariates": [tariff, is_holiday]</code> uses two arrays of N + H values each.</p>
+    <p><code>quantiles</code> accepts <code>"all"</code> or a list such as <code>[0.05, 0.50, 0.95]</code>. The 21 available levels are 0.01, 0.05 through 0.95 in steps of 0.05, and 0.99. Keys range from <code>p01</code> to <code>p99</code>. A flat history returns H values per key. A matrix returns one H-value array per target, in input order.</p>
+    <p>The first request after inactivity can take longer. If the service returns HTTP 429, wait before retrying.</p>
   </details>
+
 </section>
 <article class="report" id="report" aria-label="Zip-5M evaluation and model report">
 <section id="leaderboard"><h3>fev-bench leaderboard</h3>
@@ -1209,7 +1369,7 @@ print(response.json()["p50"])</code></pre>
 <tr><td>TS-Arena archive</td><td>March 2026, 28 rounds</td><td>SQL Win Rate 69.22%, MASE Win Rate 60.42% (#12 of 33)</td></tr>
 <tr><td>Electricity price forecasting</td><td>5 European markets</td><td>rMAE 0.477, rCRPS 0.382 vs. Seasonal Naive (168)</td></tr>
 </tbody></table></div><p><a href="https://github.com/ZipengWu365/ZipTime/blob/33e8566ee8188da7958c13717e96086d5855bfb0/README.md">Public benchmark record</a></p></section>
-<section id="model"><h3>Model and outputs</h3><p>Zip-5M-v0.1 is a lightweight time series foundation model with 5.2 million parameters. It was pretrained entirely on synthetic time series. It supports zero-shot forecasting with univariate and multivariate targets, past covariates, and known-future covariates.</p><p>The <a href="#playground">online playground</a> returns the 10th, 50th and 90th percentiles. During inference, Zip-5M can use earlier forecast errors within the supplied history to calibrate its predictions. The model weights stay fixed, and each request starts fresh.</p></section>
+<section id="model"><h3>Model and outputs</h3><p>Zip-5M-v0.1 is a lightweight time series foundation model with 5.2 million parameters. It was pretrained entirely on synthetic time series. It supports zero-shot forecasting with univariate and multivariate targets, past covariates, and known-future covariates.</p><p>The <a href="#playground">online playground</a> supports multiple hourly targets, historical covariates and inputs known ahead of time, including calendar features. The median forecast is P50. Choose an 80%, 90% or 98% interval, or request all 21 quantiles through the <a href="#api">Python API</a>. The model can calibrate predictions using earlier errors within the supplied history. Its weights stay fixed and each request starts fresh.</p></section>
 <section id="latency"><h3>Local inference latency</h3>
 <p><strong>Playground workload · 66 ms median on CPU.</strong> On 12 December 2026, we measured 50 consecutive forecasts after warm-up on an x86-64 CPU with two threads. Each call used 512 hourly observations from one series to predict the next 64 hours. The median was 65.98 ms and the 95th percentile was 67.06 ms. These measurements exclude network and HTTP time. The first forecast took 1.75 seconds.</p>
 <h4>Local HTTP tests with covariates</h4>
@@ -1424,6 +1584,19 @@ const valid = (a,h) => a && vector(a.history,a.history?.length) && ['p10','p50',
   a.p50.every((v,i)=>v>=a.p10[i] && v<=a.p90[i]);
 const examples = ({"examples":[{"id":"load","title":"Electricity demand","unit":"MW","source":"Synthetic hourly example (ZipTime)","start":"2026-01-01 00:00:00","frequency":"1H","season":24,"history":[37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.38,37.08,36.12,36.06,36.06,36.14,37.71,38.43,39.26,41.52,41.94,43.22,44.35,44.97,47.06,46.89,47.3,48.04,49.66,50.0,46.23,44.29,42.84,39.02,34.43,33.14,34.18,33.96,33.32,33.27,34.42,35.72,36.56,38.16,39.21,42.14,42.32,42.56,42.54,44.05,43.61,44.82,47.56,46.27,45.5,41.83,38.41,35.36,34.7,33.55,33.37,33.29,33.77,34.66,34.51,35.28,37.58,38.7,40.26,42.75,42.04,43.52,44.0,44.3,45.25,45.53,46.44,47.64,44.9,41.27,38.73,35.54,39.45,38.02,36.95,37.09,36.86,37.09,38.29,40.55,40.74,41.05,43.15,44.64,44.95,46.21,46.99,47.39,47.42,48.88,50.26,51.78,48.66,44.78,41.27,41.42,38.57,38.24,37.88,37.35,37.42,37.95,38.57,40.44,41.04,41.44,45.12,43.7,45.83,46.27,48.23,46.78,47.77,48.69,50.03,50.36,48.81,45.0,42.71,40.44,38.65,38.75,39.17,36.82,37.08,37.22,37.66,39.98,40.49,41.75,42.68,44.88,45.68,46.46,47.38,47.5,48.16,50.22,51.09,51.21,48.37,44.99,42.02,41.03,39.58,39.5,37.99,38.85,37.43,38.14,40.3,40.56,41.36,42.11,42.53,46.11,45.24,47.5,49.05,47.14,47.45,49.22,50.53,51.4,49.29,43.72,42.45,40.51,39.64,38.7,38.39,38.3,38.19,37.8,38.48,40.58,41.04,43.28,44.22,43.94,45.78,46.74,48.05,48.37,48.45,49.87,51.77,51.28,48.91,44.8,43.39,40.36,36.48,36.12,33.84,34.33,34.24,35.95,35.99,37.35,38.43,41.02,41.99,42.01,43.15,43.77,44.42,46.36,45.25,46.51,48.03,48.62,47.29,42.72,41.02,38.44,36.55,34.84,34.87,35.17,35.52,35.28,36.93,38.17,38.38,40.65,42.06,42.21,43.92,44.37,44.65,46.56,46.22,47.22,49.26,47.87,47.82,42.51,39.98,38.26,40.25,38.04,38.59,38.69,39.0,39.52,40.76,40.63,42.99,43.9,44.51,45.15,47.14,48.35,47.63,49.72,48.9,50.99,52.12,51.87,49.56,45.48,43.01,41.74,40.67,39.51,38.78,38.6,38.41,39.01,39.35,40.61,41.89,42.31,44.02,46.75,45.81,47.41,48.54,48.59,50.09,51.33,51.41,52.28,48.81,46.46,42.07,40.72,39.99,38.49,40.03,39.04,39.07,39.73,40.76,39.86,43.3,43.92,45.93,46.99,47.87,48.65,48.53,50.03,48.84,50.2,51.88,53.2,49.37,46.46,43.0,42.23,40.89,40.23,38.22,39.29,39.66,40.0,41.09,40.01,42.38,44.98,44.47,47.47,48.03,48.04,48.49,49.96,50.1,51.44,53.88,52.3,49.94,46.58,44.32,42.2,40.53,38.52,39.85,40.31,38.89,39.96,42.07,43.04,43.84,43.92,45.59,46.37,47.79,49.57,48.72,49.69,50.3,51.43,53.71,53.37,51.28,46.39,44.98,41.86,37.27,37.4,36.72,37.6,35.94,37.64,37.59,38.84,40.82,40.89,42.4,43.73,45.34,45.91,46.72,46.18,48.77,48.9,50.65,50.34,48.04,45.87,41.27,40.17,38.68,36.63,36.62,36.96,38.43,37.95,37.76,39.25,40.36,41.2,44.77,43.85,44.74,46.26,47.18,46.78,47.66,49.11,50.76,50.93,48.6,45.04,40.32,39.72,41.88,40.43,40.91,39.0,39.88,39.63,41.07,40.88,43.31,44.21,46.92,46.59,50.11,49.85,49.6,49.36,50.7,52.27,53.44,53.44,50.84,48.14,44.13,42.87,41.64,40.67,39.95,40.55,40.37,41.13,41.04,42.88,43.8,44.46,47.34,48.22,49.46,48.88,50.11,50.94,51.94,52.29,53.2,53.99,52.65,47.66,43.59,43.14,40.69,40.63,40.29,39.88,38.64,39.95,42.81,43.65,44.9,45.12,46.57,47.92,48.23,49.97,50.14,50.32,51.65,51.6,53.5,53.52,50.86,47.93,45.77,44.24,40.83,41.35,40.9,40.84,40.66,42.07,43.37,42.71],"naive":[44.9,45.12,46.57,47.92,48.23,49.97,50.14,50.32,51.65,51.6,53.5,53.52,50.86,47.93,45.77,44.24,40.83,41.35,40.9,40.84,40.66,42.07,43.37,42.71,44.9,45.12,46.57,47.92,48.23,49.97,50.14,50.32,51.65,51.6,53.5,53.52,50.86,47.93,45.77,44.24,40.83,41.35,40.9,40.84,40.66,42.07,43.37,42.71,44.9,45.12,46.57,47.92,48.23,49.97,50.14,50.32,51.65,51.6,53.5,53.52,50.86,47.93,45.77,44.24],"actual":[44.47,45.09,47.36,47.68,48.36,50.99,50.85,50.96,50.82,52.1,54.69,53.49,52.4,47.78,44.96,43.14,43.23,41.95,39.87,41.81,40.34,41.95,42.27,44.27,44.28,44.87,47.33,48.63,49.01,50.29,51.28,51.43,51.92,52.58,55.1,53.86,53.63,48.43,45.55,43.69,38.58,37.82,37.68,38.42,38.67,39.15,39.08,41.15,42.26,43.01,44.73,45.33,46.59,47.41,49.57,48.6,50.09,50.67,51.41,51.36,49.34,45.27,43.32,41.2],"p10":[43.54218292236328,44.64894104003906,45.79523468017578,46.97214126586914,48.199859619140625,49.117584228515625,49.676979064941406,50.12439727783203,50.32843017578125,51.50688552856445,52.75315475463867,52.9217643737793,50.27070999145508,46.685550689697266,44.20285415649414,42.43306350708008,40.61470031738281,39.69536590576172,39.416893005371094,39.3016357421875,39.328468322753906,39.833351135253906,40.83673858642578,41.70164108276367,43.193565368652344,44.336666107177734,45.73762893676758,46.57603073120117,48.17770767211914,49.03378677368164,49.62677764892578,50.10602569580078,50.50996398925781,51.616172790527344,52.904205322265625,52.95654296875,50.4234504699707,47.03004455566406,44.42346954345703,42.49699401855469,38.177947998046875,37.277530670166016,36.751644134521484,36.95509719848633,36.680694580078125,37.47997283935547,38.238380432128906,39.242042541503906,40.82744598388672,42.06581497192383,43.32252502441406,44.20832443237305,45.678565979003906,46.39678955078125,46.99554443359375,47.55607604980469,47.97972106933594,48.8193473815918,50.048553466796875,50.21368408203125,48.82169723510742,45.49283981323242,42.63003158569336,40.95262145996094],"p50":[44.443729400634766,45.6086311340332,46.803871154785156,48.07488250732422,49.13444900512695,50.06753158569336,50.66084671020508,51.16072463989258,51.31424331665039,52.50667953491211,53.76789855957031,53.97422790527344,51.51708984375,47.84846496582031,45.36833953857422,43.647613525390625,42.001102447509766,41.09064483642578,40.795169830322266,40.675655364990234,40.71976852416992,41.209197998046875,42.180118560791016,43.05410385131836,44.457908630371094,45.57548141479492,46.97600555419922,47.86159133911133,49.31544494628906,50.18361282348633,50.793495178222656,51.30447769165039,51.65362548828125,52.77186965942383,54.07263946533203,54.16745376586914,51.84165954589844,48.33992385864258,45.73440170288086,43.853248596191406,40.00591278076172,39.15468978881836,38.58549880981445,38.75135803222656,38.44976043701172,39.26978302001953,39.9464111328125,40.929542541503906,42.367183685302734,43.587921142578125,44.812984466552734,45.73295974731445,47.02335739135742,47.75371551513672,48.37261962890625,48.98129653930664,49.429019927978516,50.3233757019043,51.60239028930664,51.801700592041016,50.615509033203125,47.128578186035156,44.246131896972656,42.57740020751953],"p90":[45.34071350097656,46.55481719970703,47.81839370727539,49.205421447753906,50.07494354248047,51.00203323364258,51.62240982055664,52.18452835083008,52.311614990234375,53.49712371826172,54.78153991699219,55.02753448486328,52.78654479980469,49.04059982299805,46.52842330932617,44.85795593261719,43.38119888305664,42.480037689208984,42.16802978515625,42.026309967041016,42.06874465942383,42.540428161621094,43.497711181640625,44.392356872558594,45.679420471191406,46.77168273925781,48.204246520996094,49.15024185180664,50.45698165893555,51.3216438293457,51.95039367675781,52.50941467285156,52.81320571899414,53.921531677246094,55.245826721191406,55.38664245605469,53.28560256958008,49.717166900634766,47.07874298095703,45.2467041015625,41.84505844116211,41.068260192871094,40.442657470703125,40.53104019165039,40.23886489868164,41.034828186035156,41.617855072021484,42.58423614501953,43.895729064941406,45.078163146972656,46.30351257324219,47.276756286621094,48.40480422973633,49.12016296386719,49.76907730102539,50.45487976074219,50.91646957397461,51.839351654052734,53.18644332885742,53.427101135253906,52.43510818481445,48.872467041015625,45.963233947753906,44.34269714355469]},{"id":"retail","title":"Retail orders","unit":"orders","source":"Synthetic hourly example (ZipTime)","start":"2026-01-01 00:00:00","frequency":"1H","season":24,"history":[4,4,3,0,1,4,5,9,12,11,18,21,21,27,20,24,12,12,28,22,15,12,8,5,4,4,2,2,3,2,3,4,7,13,13,23,25,28,31,18,20,12,18,19,24,11,6,1,0,3,3,5,2,1,1,6,6,12,17,23,23,31,33,23,23,14,30,22,14,8,8,5,5,1,2,1,1,1,1,6,10,11,22,22,22,46,27,22,15,24,27,15,12,8,4,3,0,1,4,4,4,4,3,6,4,8,9,19,24,25,16,20,13,13,16,16,16,16,8,4,4,1,1,3,1,7,7,2,9,13,13,18,25,30,21,19,10,19,27,13,12,9,9,6,5,3,2,2,2,2,5,3,10,8,14,22,25,24,26,19,18,18,25,32,23,16,3,12,6,7,4,3,4,4,4,4,5,6,14,19,27,26,24,16,18,19,20,12,21,9,12,4,3,0,1,4,2,4,4,8,9,11,11,28,20,24,21,8,20,14,19,20,20,16,2,6,1,3,3,3,4,1,3,8,4,13,15,17,29,30,32,17,14,20,17,24,21,11,8,1,3,3,4,5,3,4,1,3,5,18,13,24,31,30,33,25,16,25,20,23,19,7,5,5,1,3,2,2,2,3,6,5,7,11,18,19,21,20,19,23,19,17,23,22,13,11,5,3,3,4,5,2,4,2,3,6,8,8,12,25,29,36,23,20,14,22,14,27,10,12,3,4,3,2,1,4,2,4,2,6,9,13,22,21,24,28,17,12,15,17,16,25,14,11,4,2,1,4,2,3,4,3,2,6,11,8,16,22,30,23,17,21,23,15,20,26,18,8,6,1,3,3,6,3,1,2,5,2,10,8,12,21,23,23,18,15,20,20,18,27,14,15,7,5,2,1,1,5,4,4,2,3,12,16,18,25,31,31,20,22,26,20,19,16,12,5,5,6,1,0,3,2,3,2,4,5,9,20,16,26,29,28,24,29,27,14,14,18,11,8,5,3,3,2,3,1,1,1,3,3,11,13,20,12,27,17,26,17,17,16,22,30,23,5,4,2,2,2,9,2,7,4,5,6,7,11,11,24,13,23,19,15,18,10,26,15,20,8,4,6,4,5,7,1,5,4,12,6,9,10,18,22,21,28,15,16,18,19,19,19,18,11,9,3,3,1,4,5,1,4,3,4],"naive":[9,10,18,22,21,28,15,16,18,19,19,19,18,11,9,3,3,1,4,5,1,4,3,4,9,10,18,22,21,28,15,16,18,19,19,19,18,11,9,3,3,1,4,5,1,4,3,4,9,10,18,22,21,28,15,16,18,19,19,19,18,11,9,3],"actual":[7,8,19,24,26,24,20,22,16,14,15,23,16,4,4,3,2,4,3,3,4,4,1,8,3,14,13,17,26,27,30,17,18,23,17,17,22,13,6,2,2,3,4,4,3,6,5,7,12,19,21,19,17,28,42,21,20,23,32,16,19,8,1,1],"p10":[4.4667768478393555,7.164429187774658,11.118327140808105,15.72313117980957,18.04118537902832,18.600910186767578,15.796064376831055,12.99284553527832,12.582259178161621,12.53944206237793,13.956579208374023,14.73204231262207,11.431774139404297,6.608962535858154,3.285081624984741,1.7042940855026245,0.908449113368988,0.833545982837677,1.0937089920043945,1.0462098121643066,0.9552386999130249,1.2492619752883911,1.8949238061904907,2.8953166007995605,5.055021286010742,7.668801784515381,11.577231407165527,16.4456787109375,18.275983810424805,18.656606674194336,15.649325370788574,12.743402481079102,12.696866989135742,12.629480361938477,14.129777908325195,14.809913635253906,11.852079391479492,6.664600849151611,3.1714510917663574,1.7019299268722534,0.7279974818229675,0.7288901805877686,1.0586763620376587,1.250458836555481,0.9537226557731628,1.0850926637649536,1.6123865842819214,2.80183744430542,4.389009952545166,7.991605758666992,11.690131187438965,15.785599708557129,18.68254852294922,19.92059326171875,17.866405487060547,13.603731155395508,14.309463500976562,13.424999237060547,13.927655220031738,13.974987983703613,10.278203964233398,5.814681529998779,3.132185697555542,1.8516199588775635],"p50":[7.5561041831970215,10.554798126220703,14.955652236938477,20.135095596313477,23.321409225463867,24.01302719116211,20.964006423950195,17.897876739501953,17.40166664123535,17.48750877380371,19.048934936523438,19.951467514038086,15.78588581085205,10.174702644348145,6.21080207824707,4.0900373458862305,2.8645260334014893,2.7934281826019287,3.0897295475006104,2.9413437843322754,2.944566488265991,3.2966065406799316,4.024835109710693,5.189604759216309,8.42358684539795,11.316435813903809,15.536673545837402,20.90202522277832,23.691425323486328,24.27349853515625,20.94498634338379,17.747543334960938,17.491769790649414,17.5728702545166,19.17815399169922,19.990039825439453,16.16537857055664,10.163350105285645,6.004727840423584,4.0802507400512695,2.6439437866210938,2.6481692790985107,3.0046353340148926,3.1483912467956543,2.939000368118286,3.0806894302368164,3.716729164123535,5.195274353027344,7.896807670593262,11.800494194030762,15.653677940368652,20.150442123413086,24.38174819946289,25.767257690429688,23.502357482910156,19.02189826965332,19.733869552612305,18.680631637573242,18.991046905517578,18.868005752563477,14.248696327209473,9.039911270141602,5.862072944641113,4.183841228485107],"p90":[11.249842643737793,14.386621475219727,19.198081970214844,24.782920837402344,29.191505432128906,29.87992286682129,26.707386016845703,23.371231079101562,22.828556060791016,22.986364364624023,24.681415557861328,25.607702255249023,21.00288200378418,14.717460632324219,10.106481552124023,7.547425746917725,5.497010707855225,5.433544635772705,5.789794445037842,5.527475357055664,5.608819484710693,5.980111598968506,6.758028030395508,8.210456848144531,12.295543670654297,15.355449676513672,19.860389709472656,25.581052780151367,29.699552536010742,30.383420944213867,26.856727600097656,23.362918853759766,22.898386001586914,23.063138961791992,24.795379638671875,25.642253875732422,21.296810150146484,14.602890968322754,9.754072189331055,7.465856075286865,5.243749141693115,5.217144966125488,5.563554286956787,5.638027191162109,5.554526329040527,5.682377815246582,6.404850482940674,8.304734230041504,12.014426231384277,16.082687377929688,20.033349990844727,24.825979232788086,30.55268669128418,31.861677169799805,29.53608512878418,24.896135330200195,25.887006759643555,24.72499656677246,24.89373016357422,24.560829162597656,19.15030860900879,13.209470748901367,9.548412322998047,7.577263832092285]},{"id":"periodic","title":"Daily cycle","unit":"MW","source":"Synthetic hourly example (ZipTime)","start":"2026-01-01 00:00:00","frequency":"1H","season":24,"history":[37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12],"naive":[40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96],"actual":[40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96,37.68,36.75,35.85,36.07,36.07,37.12,37.62,39.12,40.41,40.78,42.13,43.23,44.56,46.08,45.03,45.87,46.62,48.88,50.28,49.58,47.32,43.36,41.5,39.96],"p10":[40.21803665161133,40.56056594848633,41.88634490966797,43.04537582397461,44.18180847167969,45.82603073120117,44.7452392578125,45.41152572631836,46.20520782470703,48.41151809692383,49.97016906738281,49.15849685668945,47.009700775146484,43.13279342651367,41.26167297363281,39.7800178527832,37.41147994995117,36.44186782836914,35.51564025878906,35.61809158325195,35.69611740112305,36.72786331176758,37.335662841796875,38.70802307128906,40.12120819091797,40.4626579284668,41.746551513671875,42.9390869140625,44.137611389160156,45.77779006958008,44.7206916809082,45.362300872802734,46.15773391723633,48.3620491027832,49.9279899597168,49.157005310058594,46.94948959350586,43.119895935058594,41.241119384765625,39.76116180419922,37.44205856323242,36.480342864990234,35.5451774597168,35.67477035522461,35.67988967895508,36.68302536010742,37.28953552246094,38.661376953125,39.943359375,40.3196907043457,41.551700592041016,42.708377838134766,44.01821517944336,45.54946517944336,44.67306137084961,45.24607849121094,45.93967056274414,48.02983474731445,49.60110855102539,48.888675689697266,46.83077621459961,43.081329345703125,41.215301513671875,39.76376724243164],"p50":[40.38664245605469,40.769989013671875,42.09571075439453,43.233455657958984,44.499366760253906,46.062252044677734,45.0587272644043,45.79509735107422,46.57506561279297,48.7968864440918,50.26033401489258,49.583621978759766,47.38967514038086,43.48316955566406,41.570594787597656,40.056427001953125,37.755340576171875,36.78409194946289,35.877044677734375,36.042266845703125,36.063072204589844,37.0821647644043,37.617088317871094,39.06303405761719,40.38814926147461,40.771934509277344,42.07826232910156,43.21246337890625,44.50879669189453,46.070091247558594,45.07526397705078,45.81509017944336,46.579654693603516,48.79110336303711,50.25728225708008,49.600101470947266,47.39881134033203,43.5075798034668,41.5831298828125,40.071964263916016,37.791507720947266,36.82365417480469,35.9078369140625,36.073272705078125,36.078025817871094,37.08690643310547,37.62798309326172,39.06675338745117,40.35454177856445,40.75502395629883,42.02843475341797,43.1706428527832,44.489505767822266,46.0125732421875,45.08253479003906,45.791343688964844,46.48245620727539,48.6168327331543,50.195838928222656,49.504302978515625,47.40455627441406,43.53228759765625,41.599449157714844,40.125545501708984],"p90":[40.5970344543457,40.97628402709961,42.330474853515625,43.54393768310547,44.719940185546875,46.41341781616211,45.344303131103516,46.03531265258789,46.82748794555664,49.085845947265625,50.694091796875,49.90097427368164,47.807334899902344,43.832523345947266,41.953704833984375,40.507911682128906,38.134063720703125,37.18134307861328,36.2329216003418,36.343406677246094,36.37102508544922,37.42094039916992,37.988712310791016,39.38686752319336,40.758583068847656,41.10226058959961,42.3795051574707,43.60765075683594,44.83913040161133,46.53125762939453,45.47293472290039,46.1271858215332,46.90019989013672,49.154937744140625,50.76597595214844,50.01494216918945,47.86090087890625,43.9150276184082,42.02661895751953,40.583194732666016,38.3249397277832,37.393821716308594,36.44091033935547,36.571102142333984,36.5230712890625,37.55516815185547,38.12504959106445,39.528297424316406,40.72949981689453,41.105224609375,42.33074188232422,43.531402587890625,44.838775634765625,46.42502212524414,45.55503845214844,46.140010833740234,46.819915771484375,48.98257064819336,50.61536407470703,49.91220474243164,47.92474365234375,44.03978729248047,42.155311584472656,40.7368278503418]}]}.examples).filter(a=>valid(a,a.actual?.length)&&vector(a.actual,a.p50.length)&&vector(a.naive,a.p50.length));
 let current, request, fileData, sourceData, revision=0;
+let targets=[], covariates={}, liveResults=false;
+const standardKeys=['p10','p50','p90'];
+const allKeys=['p01',...Array.from({length:19},(_,i)=>'p'+String(5*(i+1)).padStart(2,'0')),'p99'];
+const bands={80:['p10','p90'],90:['p05','p95'],98:['p01','p99']};
+// The downloadable panel and the no-upload demo use the same synthetic week.
+const demo={
+  hours:168,
+  stamp:i=>new Date(Date.UTC(2026,0,1,i)).toISOString().slice(0,19),
+  tariff:i=>i%24>=17&&i%24<21?0.35:0.15
+};
+demo.load=Array.from({length:demo.hours},(_,i)=>40+i%24);
+demo.solar=demo.load.map((_,i)=>Math.max(0,6-Math.abs(i%24-12)));
+demo.temperature=demo.load.map((_,i)=>12+i%8);
 const num = v => Number(v.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5});
 const colors={history:'#19192d',p50:'#5243bf',actual:'#087855',naive:'#b15415'};
 const revealed = () => el('reveal').getAttribute('aria-pressed') === 'true';
@@ -1432,6 +1605,15 @@ const mae = name => current.actual.reduce((acc,v,i)=>acc+Math.abs(v-current[name
 function drawChart() {
   if(!current) return;
   const ready=!!current.p50;
+  const interval=el('interval').value;
+  const [lo,hi]=bands[interval];
+  const low=current[lo], high=current[hi];
+  const band=lo.toUpperCase()+'–'+hi.toUpperCase();
+  el('band').textContent=band;
+  el('interval-note').textContent=ready
+    ? 'The line shows the median. The shaded band spans the central '+interval+'% of the forecast distribution ('+band+').'
+      +(current.p01?' CSV includes all 21 quantiles'+(targets.length>1?' for every target':'')+'.':'')
+    : 'Run forecast to see the median and the '+band+' interval.'+(interval!=='80'?' The CSV will include all 21 quantiles.':'');
   const {width:W,height:H}=el('chart').getBoundingClientRect();
   if(!W) return;
   const h=current.horizon;
@@ -1440,10 +1622,12 @@ function drawChart() {
   const n=view==='all'?length:Math.min(length,view==='auto'?(ready?Math.max(8,2*h):length):Number(view));
   const hist=current.history.slice(-n);
   const shortNote=length<24?' Short histories may miss seasonal patterns.':'';
-  const notes=current.example?'Synthetic hourly series.':'Hourly steps from 1 Jan 2026, 00:00. Timestamps ignored.';
+  const notes=current.example?'Synthetic hourly series.':covariates.start
+    ? 'History starts '+covariates.start.replace('T',' ')+' UTC.'
+    : 'Default start 1 Jan 2026, 00:00 UTC. Select Time (UTC) for calendar alignment.';
   const comparison=current.naive?' Seasonal naive repeats the last 24 hours.':'';
   el('desc').textContent='Showing '+n+' of '+length+' history points · '+h+' forecast '+(h===1?'step':'steps')+'. '+notes+comparison+shortNote;
-  const values=[...hist,...(current.p10||[]),...(current.p90||[])];
+  const values=[...hist,...(low||[]),...(high||[])];
   const showBase=current.naive && el('baseline').checked;
   const showTruth=current.actual && revealed();
   el('actualKey').hidden=!showTruth;
@@ -1476,11 +1660,11 @@ function drawChart() {
   if(n>2&&cut-left>200) svg+=label('−'+Math.floor(n/2),x(-Math.floor(n/2)),bot+20);
   if(h>1&&right-cut>160) svg+=label('+'+Math.floor(h/2),x(Math.floor(h/2)),bot+20);
   const point=(i,v,key)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.3" fill="'+colors[key]+'"/>';
-  if(ready)svg+='<polygon fill="#b9a7ff" fill-opacity=".62" points="'+line(current.p10)+' '+line(current.p90).split(' ').reverse().join(' ')+'"/>';
+  if(ready)svg+='<polygon fill="#b9a7ff" fill-opacity=".62" points="'+line(low)+' '+line(high).split(' ').reverse().join(' ')+'"/>';
   svg+=curve('history',line(hist,1-n));
   if(n===1)svg+=point(0,hist[0],'history');
   if(ready && h===1){
-    svg+='<line x1="'+right+'" x2="'+right+'" y1="'+y(current.p10[0])+'" y2="'+y(current.p90[0])+'" stroke="#b9a7ff" stroke-width="7"/>';
+    svg+='<line x1="'+right+'" x2="'+right+'" y1="'+y(low[0])+'" y2="'+y(high[0])+'" stroke="#b9a7ff" stroke-width="7"/>';
     svg+=point(1,current.p50[0],'p50');
     if(showTruth)svg+=point(1,current.actual[0],'actual');
     if(showBase)svg+=point(1,current.naive[0],'naive');
@@ -1496,7 +1680,7 @@ function drawChart() {
     cursor=i;
     const t=el('tip');
     t.textContent=i<=0?'Step '+i+'\nHistory '+num(hist[n-1+i]):'Step +'+i+'\nMedian '+num(current.p50[i-1])+
-      '\nP10    '+num(current.p10[i-1])+'\nP90    '+num(current.p90[i-1])+
+      '\n'+lo.toUpperCase()+'    '+num(low[i-1])+'\n'+hi.toUpperCase()+'    '+num(high[i-1])+
       (showTruth?'\nActual '+num(current.actual[i-1]):'')+(showBase?'\nNaive  '+num(current.naive[i-1]):'');
     t.hidden=false;
     t.style.left=Math.max(0,x(i)>W/2?x(i)-t.offsetWidth-10:Math.min(W-t.offsetWidth,x(i)+10))+'px';
@@ -1527,7 +1711,16 @@ function cancel() {
   request=null;
   el('send').textContent='Run forecast →';
 }
-function display(result,live=false) {
+function showTargets(items,live=false){
+  targets=items;
+  liveResults=live;
+  const select=el('target'), previous=select.value;
+  select.replaceChildren(...items.map((t,i)=>new Option(t.title,String(i))));
+  if(previous && Number(previous)<targets.length)select.value=previous;
+  el('target-field').hidden=items.length<2;
+  display(items[Number(select.value)]||null);
+}
+function display(result) {
   current=result;
   const ready=!!result?.p50;
   el('empty').hidden=!!result;
@@ -1543,9 +1736,10 @@ function display(result,live=false) {
   el('chart').style.visibility=result?'visible':'hidden';
   el('tip').hidden=true;
   el('chartTitle').textContent=result ? result.title+(result.unit?' · '+result.unit:'') : 'Your series';
-  el('mode').textContent=live?'Live CPU forecast':ready?'Example forecast':'Input preview';
-  el('mode').classList.toggle('live',live);
+  el('mode').textContent=liveResults?'Live CPU forecast':ready?'Example forecast':'Input preview';
+  el('mode').classList.toggle('live',liveResults);
   el('desc').textContent='';
+  el('interval-note').textContent='';
   for(const id of ['median','band','download'])el(id).hidden=!ready;
   el('baseline').checked=false;
   el('baselabel').hidden=!ready||!result?.naive;
@@ -1553,11 +1747,17 @@ function display(result,live=false) {
   for(const id of ['actualKey','baseKey','score'])el(id).hidden=true;
   el('reveal').setAttribute('aria-pressed','false');
   el('reveal').textContent='Reveal actuals';
-  el('send').disabled=!result;
+  el('send').disabled=!result||!!request;
   drawChart();
 }
+el('target').onchange=()=>display(targets[Number(el('target').value)]);
+el('interval').onchange=()=>{
+  if(current?.p01){drawChart();return}
+  updatePreview();
+};
 function selectSeries(){
   cancel();
+  el('panel-hint').hidden=el('series').value!=='panel';
   el('field').hidden=true;
   el('file-label').textContent='Drop a CSV or browse';
   el('paste').open=false;
@@ -1566,13 +1766,18 @@ function selectSeries(){
     el('paste').open=true;
     return showPaste();
   }
+  if(el('series').value==='panel'){
+    el('horizon').value='24';
+    return preview(demo.load,'Electricity load',demo);
+  }
   const selected=examples[Number(el('series').value)];
   preview(selected.history,selected.title,selected);
 }
 const numeric=t=>/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(t) && Math.abs(Number(t))<=1e8;
-function preview(values,title,example=null){
+function preview(values,title,example=null,csv=null){
   const max=Math.min(MAX_LENGTH,values.length);
-  sourceData=max?{values,title,example}:null;
+  sourceData=max?{values,title,example,csv}:null;
+  el('target').value='';
   const input=el('context');
   input.disabled=!max;
   input.max=String(max||MAX_LENGTH);
@@ -1580,44 +1785,113 @@ function preview(values,title,example=null){
   el('context-limit').textContent=max?'1–'+max.toLocaleString('en-US')+' available':'Up to 8,192';
   updatePreview();
 }
+function invalidInput(text){
+  showTargets([]);
+  message(text,true);
+}
+function parseTime(text){
+  const m=/^(\d{4}-\d\d-\d\d)[T ]([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.0+)?)?(Z|[+-]\d\d:[0-5]\d)?$/i.exec(text);
+  if(!m)return NaN;
+  const wall=m[1]+'T'+m[2]+':'+m[3]+':'+(m[4]||'00');
+  const local=Date.parse(wall+'Z');
+  // Reject rollover, e.g. February 30, before applying the input offset.
+  if(!Number.isFinite(local)||new Date(local).toISOString().slice(0,19)!==wall)return NaN;
+  const ms=Date.parse(wall+(m[5]||'Z'));
+  const year=new Date(ms).getUTCFullYear();
+  return year>=1680&&year<=2259&&Math.abs(ms-local)<=14*3600000?ms:NaN;
+}
+function alignClock(csv,index,first){
+  if(csv.clock?.index!==index){
+    let start;
+    for(let i=0;i<csv.rows.length;i++){
+      const ms=parseTime(csv.rows[i][index]);
+      if(!Number.isFinite(ms))return 'Invalid time at data row '+(i+1)+'. Use ISO dates like 2026-01-01T00:00:00Z, years 1680–2259.';
+      if(i===0)start=ms;
+      if(ms!==start+i*3600000)return 'Check data row '+(i+1)+'. Times must be exactly one hour apart, oldest first, with no gaps or duplicates.';
+    }
+    csv.clock={index,start};
+  }
+  covariates.start=new Date(csv.clock.start+first*3600000).toISOString().slice(0,19);
+}
+function readColumns(csv,n,h,items){
+  const {roles,rows,future}=csv;
+  const times=roles.filter(r=>r.value==='time');
+  if(times.length>1)return 'Choose only one Time (UTC) column.';
+  const used=roles.filter(r=>r.value!=='ignore'&&r.value!=='time');
+  if(used.length>7)return 'Select at most 8 columns including the first target.';
+  const hasKnown=used.some(r=>r.value==='known');
+  if(future&&!hasKnown)return 'There are '+future+' rows with an empty target at the end. Choose a Known future column or remove those rows.';
+  if(hasKnown&&future!==h)return 'Known future needs '+h+' extra rows with blank targets. Found '+future+'. Match the forecast length to those rows.';
+  const boundary=rows.length-future;
+  if(times.length){
+    const issue=alignClock(csv,Number(times[0].dataset.column),boundary-n);
+    if(issue)return issue;
+  }
+  for(const role of used){
+    const j=Number(role.dataset.column);
+    const end=role.value==='known'?rows.length:boundary;
+    const values=rows.slice(boundary-n,end).map(row=>row[j]);
+    if(!values.every(numeric))return 'Check column '+(j+1)+' for missing or invalid numbers. Values must be within ±100,000,000.';
+    if(end===boundary&&rows.slice(boundary).some(row=>row[j]!=='')){
+      return 'Leave future rows empty for targets and past-only covariates. Check column '+(j+1)+'.';
+    }
+    if(role.value==='target'){
+      items.push({history:values.map(Number),title:csv.names[j],horizon:h,example:false});
+    } else {
+      const field=role.value==='known'?'known_future_covariates':'past_covariates';
+      (covariates[field]??=[]).push(values.map(Number));
+    }
+  }
+}
 function updatePreview(){
   cancel();
+  covariates={};
   if(!sourceData){
-    display(null);
+    showTargets([]);
     return message('Choose a series or paste hourly numbers.');
   }
-  const {values,title,example}=sourceData;
+  const {values,title,example,csv}=sourceData;
   const n=el('context').valueAsNumber, h=el('horizon').valueAsNumber;
   const max=Math.min(values.length,MAX_LENGTH);
   if(!Number.isInteger(n)||n<1||n>max){
-    display(null);
-    return message('Enter a history length from 1 to '+max.toLocaleString('en-US')+'.',true);
+    return invalidInput('Enter a history length from 1 to '+max.toLocaleString('en-US')+'.');
   }
   if(!Number.isInteger(h)||h<1||h>MAX_LENGTH){
-    display(null);
-    return message('Enter a forecast length from 1 to 8,192.',true);
+    return invalidInput('Enter a forecast length from 1 to 8,192.');
   }
   const recent=values.slice(-n);
   if(!recent.every(numeric)){
-    display(null);
-    return message('Check the selected rows for gaps or values outside ±100,000,000.',true);
+    return invalidInput('Check the selected rows for gaps or values outside ±100,000,000.');
   }
   const result={history:recent.map(Number),title,horizon:h,example:!!example};
-  if(example){
+  const items=[result];
+  if(csv){
+    const issue=readColumns(csv,n,h,items);
+    if(issue)return invalidInput(issue);
+  }
+  if(example===demo){
+    const first=demo.hours-n;
+    items.push({history:demo.solar.slice(first),title:'Solar output',horizon:h,example:true});
+    covariates.start=demo.stamp(first);
+    covariates.past_covariates=[demo.temperature.slice(first)];
+    covariates.known_future_covariates=[Array.from({length:n+h},(_,i)=>demo.tariff(first+i))];
+  }else if(example){
     result.unit=example.unit;
     if(h<=example.actual.length)result.actual=example.actual.slice(0,h);
     if(n>=24)result.naive=Array.from({length:h},(_,i)=>recent[n-24+i%24]);
-    if(n===example.history.length&&h===example.p50.length){
-      for(const k of ['p10','p50','p90'])result[k]=example[k];
+    if(n===example.history.length&&h===example.p50.length&&el('interval').value==='80'){
+      for(const k of standardKeys)result[k]=example[k];
     }
   }
-  display(result);
+  showTargets(items);
   const info=n===values.length?(n===1?'Using one value.':'Using all '+n+' values.'):'Using the last '+n+' of '+values.length.toLocaleString('en-US')+' values.';
-  message(info+(example&&h>example.actual.length?' Actuals are available for up to '+example.actual.length+' hours.':''));
+  const details=items.length>1||covariates.past_covariates||covariates.known_future_covariates?' '+items.length+' target'+(items.length===1?'':'s')+' · '+(covariates.past_covariates?.length||0)+' past · '+(covariates.known_future_covariates?.length||0)+' known future.':'';
+  message(info+details+(example?.actual&&h>example.actual.length?' Actuals are available for up to '+example.actual.length+' hours.':''));
 }
 el('context').oninput=el('horizon').oninput=updatePreview;
 function showPaste(){
   cancel();
+  el('panel-hint').hidden=true;
   fileData=null;
   el('field').hidden=true;
   el('file-label').textContent='Drop a CSV or browse';
@@ -1627,7 +1901,7 @@ function showPaste(){
 }
 // Quoted delimiters and doubled quotes are supported. Reject malformed records and gaps.
 function parseCSV(text) {
-  const raw=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trimEnd();
+  const raw=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'');
   if(!raw)throw Error('The file is empty.');
   const first=raw.split('\n',1)[0];
   const delimiter=first.includes('\t')?'\t':first.includes(';')?';':',';
@@ -1654,16 +1928,53 @@ function parseCSV(text) {
   if(quoted)throw Error('Unclosed quotation mark in this file.');
   const hasHeader=rows.length>1 && rows[0].every(v=>!numeric(v)) && rows[0].some(v=>/^[a-zA-Z_\u0080-\uffff]/.test(v) && !/^(?:nan|null|na|inf|infinity)$/i.test(v));
   const columns=hasHeader?rows.shift():rows[0].map((_,i)=>'Column '+(i+1));
-  return {columns,rows};
+  if(rows.length>100000)throw Error('Use at most 100,000 data rows.');
+  const labels=columns.map((name,i)=>name.slice(0,60)||'Column '+(i+1));
+  const names=labels.map((name,i)=>labels.indexOf(name)===labels.lastIndexOf(name)?name:name+' ['+(i+1)+']');
+  return {names,rows};
+}
+function buildRoles(names){
+  const slots=[];
+  const controls=names.map((name,i)=>{
+    const label=document.createElement('label');
+    const caption=document.createElement('span');
+    caption.textContent=(i+1)+' · '+name;
+    const select=document.createElement('select');
+    select.id='pg-role-'+i;
+    select.dataset.column=String(i);
+    select.replaceChildren(new Option('Ignore','ignore'),new Option('Time (UTC)','time'),new Option('Target','target'),
+      new Option('Past only','past'),new Option('Known future','known'));
+    select.onchange=updatePreview;
+    label.append(caption,select);
+    slots.push(label);
+    return select;
+  });
+  el('role-list').replaceChildren(...slots);
+  return controls;
 }
 function showColumn(){
   cancel();
   if(!fileData)return;
   const index=Number(el('column').value);
+  el('roles').hidden=fileData.names.length===1||el('column').value==='';
   if(el('column').value===''){
     preview([]);message('Choose the column you want to forecast.');return;
   }
-  preview(fileData.rows.map(row=>row[index]),'Your series');
+  fileData.roles.forEach((role,i)=>{
+    role.parentElement.hidden=i===index;
+    if(i===index)role.value='ignore';
+  });
+  const values=fileData.rows.map(row=>row[index]);
+  while(values.length&&values.at(-1)==='')values.pop();
+  if(!values.length){
+    preview([]);message('Select a target column with historical values.',true);return;
+  }
+  fileData.future=fileData.rows.length-values.length;
+  if(fileData.future){
+    el('roles').open=true;
+    el('horizon').value=String(fileData.future);
+  }
+  preview(values,fileData.names[index],null,fileData);
 }
 function showFile(){
   el('file-label').textContent=fileData.name;
@@ -1673,6 +1984,7 @@ function showFile(){
 async function loadFile(file) {
   if(!file)return;
   cancel();
+  el('panel-hint').hidden=true;
   fileData=null;
   el('series').value='custom';
   el('field').hidden=true;
@@ -1686,8 +1998,11 @@ async function loadFile(file) {
     const text=await file.text();
     if(id!==revision)return;
     fileData={...parseCSV(text),name:file.name};
-    const choices=fileData.columns.map((name,i)=>new Option((i+1)+' · '+(name||'Untitled').slice(0,60),String(i)));
-    const candidates=fileData.columns.map((_,i)=>i).filter(i=>fileData.rows.slice(-MAX_LENGTH).every(row=>numeric(row[i])));
+    fileData.roles=buildRoles(fileData.names);
+    el('roles').open=false;
+    const choices=fileData.names.map((name,i)=>new Option((i+1)+' · '+name,String(i)));
+    const recent=fileData.rows.slice(-MAX_LENGTH);
+    const candidates=fileData.names.map((_,i)=>i).filter(i=>recent.some(row=>numeric(row[i])));
     const column=el('column');
     column.replaceChildren(new Option('Select a column',''),...choices);
     if(candidates.length===1)column.value=String(candidates[0]);
@@ -1711,6 +2026,11 @@ el('form').onsubmit=async e=>{
   e.preventDefault();
   if(request||!current)return;
   const source=current;
+  const batch=targets;
+  const multi=batch.length>1;
+  const payload={history:multi?batch.map(t=>t.history):source.history,horizon:source.horizon,...covariates};
+  const full=multi||!!payload.past_covariates||!!payload.known_future_covariates||el('interval').value!=='80'||!!source.p01;
+  if(full)payload.quantiles='all';
   stats.event('run');
   if(!source.example)stats.event('custom_run');
   const task=request=new AbortController();
@@ -1721,19 +2041,29 @@ el('form').onsubmit=async e=>{
   try{
     const res=await fetch('https://zipeng365-ziptime.hf.space/v1/forecast',{
       method:'POST',signal:task.signal,credentials:'omit',referrerPolicy:'no-referrer',
-      headers:{'Content-Type':'application/json'},body:JSON.stringify({history:source.history,horizon:source.horizon})
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
     });
     if(task!==request)return;
     if(res.status===429){stats.event('failed');return message('The preview is busy. Retry in a few seconds.',true)}
     if(!res.ok)throw Error();
-    const {p10,p50,p90}=await res.json();
-    const result={...source,p10,p50,p90};
-    if(!valid(result,source.horizon))throw Error();
+    const data=await res.json();
     if(task!==request)return;
-    display(result,true);
+    const keys=full?allKeys:standardKeys;
+    const results=batch.map((t,i)=>{
+      const result={...t};
+      let prev;
+      for(const key of keys){
+        const values=multi?data[key]?.[i]:data[key];
+        if((multi&&data[key]?.length!==batch.length)||!vector(values,source.horizon)
+          ||(prev&&values.some((v,j)=>v<prev[j])))throw Error('Invalid quantile response');
+        result[key]=prev=values;
+      }
+      return result;
+    });
+    showTargets(results,true);
     stats.event('success');
     if(!source.example)stats.event('custom_success');
-    message('Used '+source.history.length+' h to forecast the next '+source.horizon+' h.');
+    message('Used '+source.history.length+' h to forecast the next '+source.horizon+' h.'+(multi?' View each target above the chart.':''));
   }catch{
     if(task===request)stats.event('failed');
     if(task===request)message('No new forecast returned. Please try again in a moment.',true);
@@ -1753,12 +2083,20 @@ el('form').onsubmit=async e=>{
     drawChart();
   };
   el('download').onclick=()=>{
-    const keys=['p10','p50','p90'];
+    const keys=[...(current.p01?allKeys:standardKeys)];
     if(current.naive)keys.push('naive');
     if(current.actual&&revealed())keys.push('actual');
-    const csv=['step,history,'+keys.join(','),
-      ...current.history.map((v,i)=>[i+1-current.history.length,v,...keys.map(()=>'')].join(',')),
-      ...current.p50.map((_,i)=>[i+1,'',...keys.map(k=>current[k][i])].join(','))].join('\r\n');
+    const multi=targets.length>1;
+    const lines=[(multi?'target,':'')+'step,history,'+keys.join(',')];
+    for(const t of targets){
+      // Quote user headers and neutralize formulas before opening in spreadsheet software.
+      const name=t.title.replace(/[\x00-\x1f\x7f]/g,' ').trim().replace(/"/g,'""');
+      const prefix=multi?'"'+(/^[=+@-]/.test(name)?"'":'')+name+'",':'';
+      const blanks=','.repeat(keys.length);
+      t.history.forEach((v,i)=>lines.push(prefix+(i+1-t.history.length)+','+v+blanks));
+      t.p50.forEach((_,i)=>lines.push(prefix+(i+1)+',,'+keys.map(k=>t[k][i]).join(',')));
+    }
+    const csv=lines.join('\r\n');
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
     a.download='Zip-5M-v0.1-'+(current.actual?'example-'+el('series').value:'forecast')+'.csv';
@@ -1766,6 +2104,42 @@ el('form').onsubmit=async e=>{
     stats.event('download');
     setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   };
+
+// The prompt is static. Neither the sample nor the clipboard reads from the upload form.
+(() => {
+  const guide=el('guide'), prompt=el('prompt'), status=el('copy-status');
+  function openGuide(){
+    status.textContent='';
+    guide.showModal();
+    guide.scrollTop=prompt.scrollTop=0;
+  }
+  el('guide-open').onclick=el('client-guide').onclick=openGuide;
+  el('guide-close').onclick=()=>guide.close();
+  el('guide-api').onclick=()=>{
+    guide.close();
+    document.getElementById('api').open=true;
+  };
+  el('copy-prompt').onclick=async ()=>{
+    try{
+      await navigator.clipboard.writeText(prompt.value);
+      status.textContent='Copied. Paste the prompt into Codex or another coding agent.';
+    }catch{
+      prompt.focus();
+      prompt.select();
+      status.textContent='Prompt selected. Press Ctrl+C or ⌘C to copy it.';
+    }
+  };
+
+  const single=['value'], panel=['timestamp,load,solar,temperature,tariff'];
+  for(let i=0;i<demo.hours+24;i++){
+    if(i<demo.hours)single.push(demo.load[i]);
+    const observed=i<demo.hours?[demo.load[i],demo.solar[i],demo.temperature[i]]:['','',''];
+    panel.push([demo.stamp(i),...observed,demo.tariff(i)].join(','));
+  }
+  const csv=rows=>'data:text/csv;charset=utf-8,'+encodeURIComponent(rows.join('\r\n')+'\r\n');
+  el('sample-single').href=csv(single);
+  el('sample').href=el('client-sample').href=csv(panel);
+})();
 
 new ResizeObserver(drawChart).observe(el('plot'));
 el('series').value='0';
