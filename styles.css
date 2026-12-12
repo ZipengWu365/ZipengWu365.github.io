@@ -198,8 +198,7 @@ p {
 
 .link-row a,
 .footer-links a,
-.more-link,
-.cv-button {
+.more-link {
   font-weight: 500;
 }
 
@@ -495,16 +494,6 @@ p {
   .project-flow {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.cv-button {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.25rem;
-  border: 1px solid var(--link);
-  padding: 0.45rem 0.65rem;
 }
 
 .connect-body {
