@@ -3,6 +3,9 @@
 
 Run without --send to check the file locally. Add --send for hosted inference
 on public data. No model download, account or API key is needed.
+
+Input selection guide: https://zipengwu.me/ziptime/access/#tips
+Code agent prompt: https://zipengwu.me/ziptime/access/code-agent-prompt.txt
 """
 import argparse
 import csv
@@ -34,6 +37,12 @@ needs a number between -100000000 and 100000000 for every history row.
 For --known append exactly H future rows. Fill the known columns using
 only information available at forecast time. Leave targets and past-only
 columns empty. Without --known supply historical rows only.
+
+Choose variables by their availability at the forecast cutoff. Try
+temperature observations as --past and published opening hours or
+holiday flags as --known. Exclude future measurements and later revisions.
+Compare one added feature at a time against target history alone on the
+same past forecast windows. Keep withheld outcomes local for scoring.
 """)
     p.add_argument("csv", type=Path, help="input CSV")
     p.add_argument("--targets", action="append", required=True, help="columns to forecast")

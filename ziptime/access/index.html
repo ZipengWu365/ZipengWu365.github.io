@@ -720,6 +720,30 @@ main { flex:1; }
 .data-guide th,.data-guide td { text-align:left; }
 .sr-only { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
 @media(max-width:940px){ .guide-split,.api-code{grid-template-columns:minmax(0,1fr)} .modes{gap:.25rem 1rem} }
+.tips-link,.prompt-text-link { display:inline-block; margin-top:.72rem; font-size:.93rem; font-weight:620; }
+#access .prompt-text-link { margin-top:0; font-weight:500; }
+#access .tips-intro h2 { margin-bottom:.55rem; }
+.tips-intro p,.tips-check p { max-width:92ch; }
+.tips-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.8rem,4.8vw,5rem); margin:1.85rem 0 2.3rem; align-items:start; }
+#tips h3 { margin:0 0 .65rem; font-size:1.47rem; letter-spacing:-.028em; }
+#tips p,.feature-steps { font-size:.97rem; }
+.feature-steps { list-style:none; margin:1.3rem 0 0; padding:0; counter-reset:step; }
+.feature-steps li { position:relative; padding-left:2.25rem; color:var(--muted); counter-increment:step; }
+.feature-steps li + li { margin-top:1rem; }
+.feature-steps li::before { content:counter(step); position:absolute; top:0; left:0; width:1.58rem; line-height:1.58rem; color:var(--accent-dark); background:var(--lavender); text-align:center; border-radius:50%; font-weight:720; font-size:.85rem; }
+.feature-steps strong { color:var(--ink); }
+.recipe { min-width:0; background:var(--wash); padding:1.45rem 1.65rem; border-radius:13px; border:1px solid var(--line); }
+#access .recipe h3 { margin-bottom:.28rem; }
+.recipe details { border-top:1px solid #e1deef; }
+.recipe details:first-of-type { margin-top:1rem; }
+#tips summary { color:var(--accent-dark); font-weight:650; padding:.7rem 0; }
+#tips summary:hover { text-decoration:underline; text-underline-offset:.2rem; }
+.recipe details code { display:block; font-size:.82rem; overflow-wrap:anywhere; padding:.55rem 0 1rem; color:var(--ink); }
+.recipe small { display:block; padding-top:.8rem; color:var(--muted); border-top:1px solid #e1deef; }
+.tips-check { border-top:1px solid var(--line); padding-top:2rem; }
+.compare-example { margin-top:.7rem; }
+.compare-example .terminal { max-width:52rem; margin-top:1rem; }
+@media(max-width:960px){ .tips-grid{grid-template-columns:minmax(0,1fr)} }
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/access/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -749,6 +773,7 @@ main { flex:1; }
     <button role="tab" id="code-agent-tab" aria-controls="code-agent"><svg viewBox="0 0 24 24"><path d="M4 17v4l4-3h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v9q0 1 1 2ZM7 9h10M7 13h6"/></svg>Code Agent Prompt</button>
     <button role="tab" id="api-tab" aria-controls="api"><svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></svg>API reference</button>
     <button role="tab" id="example-tab" aria-controls="example"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8"/></svg>Live examples</button>
+    <button role="tab" id="tips-tab" aria-controls="tips"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>Forecasting tips</button>
   </div>
   <section id="python" class="access-panel" aria-labelledby="python-tab">
     <div class="guide-split">
@@ -762,6 +787,7 @@ main { flex:1; }
         <p class="requirements">Python 3.9+ &nbsp; · &nbsp; Standard library &nbsp; · &nbsp; No API key</p>
         <h3>Using your own data</h3>
         <p>Your CSV, column names and output files stay local. With <code>--send</code>, the client sends selected values, forecast settings and an optional start time to Hugging Face. Use public, non-sensitive data only.</p>
+        <a class="tips-link" href="#tips">How to choose variables and test them →</a>
       </div>
       <div class="terminal">
         <div class="terminal-head"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Terminal <span>Run in the folder with both files</span></div>
@@ -781,30 +807,51 @@ main { flex:1; }
     <div class="guide-split">
       <div class="instructions">
         <h2>Use your code agent</h2>
-        <p>Open your data folder in a code agent that can run Python. Paste the prompt and name your CSV, target columns, time zone and forecast horizon.</p>
+        <p>Open your data folder in a code agent that can run Python. Tell it what to forecast and how far ahead. The prompt guides it to find candidate variables, check when each became available and test their value.</p>
         <div class="files"><button data-copy="prompt" class="action contact-primary">Copy prompt</button><a href="./ziptime_client.py" download="ziptime_client.py" class="action">Python client ↓</a></div>
+        <a class="prompt-text-link" href="./code-agent-prompt.txt">Open the plain-text prompt</a>
         <h3>Review the inputs first</h3>
-        <p>The prompt asks the agent to check your data locally and confirm the exact columns and date range with you before calling the hosted API. Share only public, non-sensitive values.</p>
+        <p>Review the selected columns, forecast dates and proposed calls. Authorize only public, non-sensitive inputs. Your agent needs local file access and permission to call the hosted API.</p>
+        <a class="tips-link" href="#tips">See examples of variable selection →</a>
       </div>
-      <div class="prompt-box"><strong>Code Agent Prompt</strong><pre id="prompt" tabindex="0">Use Zip-5M v0.1 to forecast my hourly time series. Prepare the data and save results locally. Inference runs on the public HTTPS endpoint below. No API key or model download is needed. If you cannot access the local files or run Python, give me the commands to run and wait for the output.
+      <div class="prompt-box"><strong>Code Agent Prompt</strong><pre id="prompt" tabindex="0">Use Zip-5M v0.1 to forecast my hourly series. Find useful inputs, check when each one became available, and run the forecast once authorized. Prepare the data and save results on my computer. Inference uses the hosted API. No weights or API key are needed.
 
-1. Inspect the local CSV schema. Ask me to resolve any ambiguity about the file, entity, timestamps, cutoff, forecast hours, targets and optional covariates. Use one or more aligned targets. Sort oldest first. Check for hourly gaps, duplicates, missing values, out-of-range numbers and timezone ambiguity. Stop and ask before changing frequency, filling gaps or trimming history.
+1. Establish the task
+Inspect the schema and a small sample of the files I provided for this task. Identify the entity, location, time zone, targets, last available observation, forecast cutoff and horizon H. Resolve these from my request and the data. Ask only about details that affect the result and remain unclear. If I ask for a demo without a file, use the public synthetic CSV at https://zipengwu.me/ziptime/access/ziptime_panel.csv with load and solar as targets, temperature as past only, tariff as known future, timestamp as UTC and H = 24.
 
-2. Choose N observed hours and H forecast hours, each 1 to 8192. Use at most 8 active numeric columns total. Every number must be finite and between -100000000 and 100000000. Targets and past-only covariates each need N observations. Each known future covariate needs N historical values followed by H values already available at the forecast cutoff. Exclude future outcomes, identifiers and unused columns. Keep any holdout data local.
+2. Find variables proactively
+Start with target history alone as the reference. Inspect the supplied columns, data dictionary and relevant tables in the authorized folder. Match by entity and hour. Look for a reason a variable might help at the requested horizon. Shortlist one or two distinct candidates and explain why. Avoid IDs, constant columns, duplicates, future outcomes, revised totals and features computed with future data. Use only past data when ranking candidates. If no candidate is reliable, proceed with target history alone.
 
-If calendar features are useful, confirm the timezone and region. Align the hourly grid in UTC. Derive 0/1 weekend or holiday flags locally in the relevant local timezone for all N+H hours. Use an authoritative holiday calendar available at the cutoff. Never guess holidays. Send each flag as a known future covariate.
+For electricity demand, try observed temperature and a tariff published before the cutoff. For solar output, check daylight and a local cloud forecast issued in time. For shop orders, look for opening hours and scheduled promotions. For traffic, check event schedules and earlier volume from nearby sensors. Treat a related series as another target only if I want its forecast too.
 
-3. Prefer the local ziptime_client.py if available. Read its usage with python3 ziptime_client.py --help and run a local check without --send first. Otherwise write a local Python script using the API contract below. Show the selected columns, their roles, date ranges, shapes and remote destination. Before transmitting data, confirm that I authorize sending these public, non-sensitive inputs. Never send the source file, private data, column names or credentials.
+If relevant inputs are missing, derive weekend or operating-day flags from a confirmed local time zone and schedule. When permitted, look up public sources such as official holiday calendars or archived weather forecasts for the correct location. Use only non-sensitive search terms. Never send my rows, identifiers, exact private locations or credentials to search services. Record the source, time zone, units, issue time and coverage. If access is unavailable or the timing is uncertain, omit that feature and continue. Do not invent values.
 
-4. After approval, use the client's --send flag or POST JSON to https://zipeng365-ziptime.hf.space/v1/forecast with a 180-second timeout. Set "history" to a numeric vector of length N for one target or an array of length-N vectors, one per target. Set "horizon" to H and "quantiles" to "all". If used, "past_covariates" and "known_future_covariates" are arrays of vectors, one per feature, of length N and N+H respectively. Omit unused fields. If known, set "start" to the first retained UTC hour as YYYY-MM-DDTHH:MM:SS. The default is 2026-01-01T00:00:00.
+3. Decide what was knowable
+For each candidate, distinguish the hour it describes from the time it became available. For a future feature, choose the latest version available by the cutoff that covers the full forecast window. For backtests, reconstruct each earlier cutoff using only versions then available. Never substitute later observations for earlier forecasts. A 24-hour lag is known for the next 24 hours only if every source value is already available.
 
-5. Check the HTTP status. Expect p01, p05, p10 through p95 in steps of 5, and p99. Each key mirrors the target layout with H forecast values per target. Check shapes, finite values and nondecreasing quantiles at every step. Report errors without inventing results. Save a CSV of all 21 quantiles and plots for each target showing history, P50 and P10–P90. Avoid overwriting existing files. Report output paths and summarize the forecast and uncertainty.</pre></div>
+Use one row per consecutive UTC hour, oldest first. Compute regional calendar flags in local time before aligning to UTC. Check missing hours, duplicates, units, time shifts, missing values and reporting delays. Ask before resampling, filling gaps or trimming the requested history. If the desired window starts after a gap, include the gap in the forecast horizon and keep only the requested steps. Verify coverage over the gap too. For instance, from the last observation at 18:00 UTC, forecast 29 steps and keep steps 6–29 for the next UTC calendar day.
+
+Use N history hours and H forecast hours, each 1–8192. At most 8 numeric columns combined, all finite within ±100000000. List each column, its role, availability evidence and reason for keeping or dropping it.
+- Target (--targets) and past-only (--past) each require N observations. Blank their future CSV cells. Keep actual future outcomes local.
+- Known future (--known) requires N historical values and H values available in advance. Append H future rows only if using --known. If coverage is incomplete, use past only when the N historical values are safe and complete, otherwise omit the column.
+- Time (--time) is optional and separate. Supply the actual first retained UTC hour when known.
+
+4. Act on the plan
+Prefer the local ziptime_client.py. If needed, get it from https://zipengwu.me/ziptime/access/ziptime_client.py and review it. Read python3 ziptime_client.py --help and run without --send first. If unavailable, write a local Python script using the contract below. Show the roles, date ranges, array shapes, number of calls and destination. Use only public, non-sensitive inputs. If I have already authorized these specific values and calls, proceed. Otherwise ask once before sending. Never transmit the CSV, column names, credentials or private data.
+
+Run the approved forecast with --send or POST JSON to https://zipeng365-ziptime.hf.space/v1/forecast with a 180-second timeout. Use "history" as a vector of N numbers for one target or a matrix with one row per target. Set "horizon" to H and "quantiles" to "all". Optional "past_covariates" and "known_future_covariates" are matrices with one row per feature, of lengths N and N+H respectively. Set "start" to the first retained UTC hour as YYYY-MM-DDTHH:MM:SS when known. It defaults to 2026-01-01T00:00:00. Omit unused fields. Send one request at a time. Stop and report errors or HTTP 429. If you cannot run Python, give me exact commands and state what remains untested.
+
+5. Verify usefulness and deliver
+When enough historical outcomes are available, propose a small comparison as part of the plan. If authorized, test the same horizon at several past cutoffs. At each cutoff use identical targets, history lengths, timestamps and evaluation windows for all candidates. Compare target history alone, one added feature at a time and a seasonal baseline such as the same hour last week. Keep holdout outcomes out of each request. For the delivered hours only, compare P50 mean absolute error per target. If intervals matter, also report P10–P90 coverage and width. Prefer the simpler setup if gains are inconsistent. Reserve a later untouched period for a final check when possible. Without actuals, label suggestions untested and make no accuracy claims.
+
+Check HTTP status and output shape for every target and step. Expect 21 finite, nondecreasing quantiles at P01, P05 through P95 in steps of five, and P99. Save a CSV and a plot per target or a combined figure with history, P50 and P10–P90. Avoid overwriting files. Report paths, assumptions, excluded variables, sources, results and any limitations.</pre></div>
     </div>
   </section>
   <section id="api" class="access-panel" aria-labelledby="api-tab">
     <h2>Forecast API</h2>
     <p class="endpoint"><strong>POST</strong> <code>https://zipeng365-ziptime.hf.space/v1/forecast</code></p>
     <p>Send JSON with one numeric vector for a single target or a matrix with one row per target. Use the <code>requests</code> package for these Python examples. Use public, non-sensitive inputs only.</p>
+    <a class="tips-link" href="#tips">Compare forecasts with and without a covariate →</a>
     <div class="api-code">
       <div class="terminal"><div class="command"><div><strong>One target</strong><button data-copy="single-code">Copy</button></div><pre><code id="single-code">import requests
 
@@ -903,6 +950,88 @@ print(forecast["p05"][1], forecast["p95"][1])</code></pre></div></div>
     </div>
   </div>
 </section>
+
+    <section id="tips" class="access-panel" aria-labelledby="tips-tab">
+    <div class="tips-intro">
+      <h2>Choose useful variables</h2>
+      <p>Start with target history alone. Add one variable at a time and check whether it reduces forecast error.</p>
+    </div>
+    <div class="tips-grid">
+      <div>
+        <h3>Decide what you knew at forecast time</h3>
+        <p>Imagine predicting tomorrow’s electricity demand at 18:00 today. A weather forecast published at 16:00 is eligible. A revision at 19:00 arrived too late. Tomorrow’s measured temperature becomes available only after the fact.</p>
+        <ol class="feature-steps">
+          <li><strong>Pick the target.</strong> If you need demand alone, use demand as the target. Add solar output as a second target only if you need both forecasts.</li>
+          <li><strong>Check the timestamps.</strong> Match site, units and time zone. A reading for 17:00 reported at 18:30 is still unavailable at 18:00.</li>
+          <li><strong>Check every hour.</strong> A known future feature needs the full history and forecast window. If only history is available, choose <code>--past</code>. Drop the column if that history is incomplete.</li>
+          <li><strong>Allow for gaps.</strong> If the last hourly value is at 18:00 UTC and you need tomorrow’s 24 UTC hours, predict 29 steps. Keep steps 6–29 and supply known inputs for all 29.</li>
+        </ol>
+      </div>
+      <div class="recipe" aria-labelledby="recipe-title">
+        <h3 id="recipe-title">Examples by task</h3>
+        <p>Expand a case to see what to try and what to leave out.</p>
+        <details open>
+          <summary>Electricity demand</summary>
+          <p>Use past temperature to describe recent heating or cooling needs. Try a published tariff to capture a scheduled price change. Check that it covers the same region and every hour ahead.</p>
+          <code>--targets load --past temperature --known tariff</code>
+        </details>
+        <details>
+          <summary>Solar generation</summary>
+          <p>Derive daylight from the site and date. For cloud cover, use an archived forecast for the site issued by the cutoff. If you only have observed cloud cover, keep it in history.</p>
+          <code>--targets solar --past cloud_observed --known daylight</code>
+        </details>
+        <details>
+          <summary>Shop orders</summary>
+          <p>Try published opening hours first. Then test a promotion calendar available to staff in advance. Exclude redeemed coupons and end-of-day sales totals for the day you predict.</p>
+          <code>--targets orders --known is_open,promotion</code>
+        </details>
+        <details>
+          <summary>Traffic volume</summary>
+          <p>Check whether counts at an upstream sensor lead the target. Use only readings already reported. Scheduled events can help explain peaks. Actual attendance is unknown beforehand.</p>
+          <code>--targets volume --past upstream --known event_flag</code>
+        </details>
+        <small>These flags illustrate column roles. Use your own CSV names and provide the time column and horizon separately.</small>
+      </div>
+    </div>
+    <div class="tips-check">
+      <h3>Test whether the extra column helps</h3>
+      <p>Move the cutoff back to a date with known outcomes. Hide the next 24 hours of targets. Forecast those hours with and without one extra variable, keeping the same history and start time. Repeat on several dates using only the information available on each date.</p>
+      <p>Compare the median forecast’s mean absolute error with both history alone and the same hour last week. Lower is better. For an 80% interval, check how often actuals fall between P10 and P90 and how wide that band is. If gains are inconsistent, keep the simpler setup.</p>
+      <details class="compare-example">
+        <summary>Try it in Python · opening hours and shop orders</summary>
+        <p>Run this example on your computer with <code>requests</code> installed. It makes two API calls using only synthetic inputs. Both see 14 days of orders. The second also sees the planned opening hours. The last day’s orders stay local for scoring. If opening hours raise the error on that day, keep history alone as your starting point. Test more days before deciding.</p>
+        <div class="terminal"><div class="command"><div><strong>Compare one held-out day</strong><button data-copy="compare-code">Copy</button></div><pre><code id="compare-code">"""Two forecasts on a synthetic shop schedule. Requires requests."""
+from statistics import mean
+import requests
+
+url = "https://zipeng365-ziptime.hf.space/v1/forecast"
+n, h = 14 * 24, 24
+# A published schedule. The shop closes early on weekends.
+def is_open(i):
+    closing = 16 if (i // 24) % 7 &gt;= 5 else 20
+    return int(9 &lt;= i % 24 &lt; closing)
+
+hours = [is_open(i) for i in range(n + h)]
+orders = [flag * (12 + i % 5) for i, flag in enumerate(hours)]
+history, actual = orders[:n], orders[n:]
+
+def mae(values):
+    assert len(values) == h
+    return mean(abs(a - b) for a, b in zip(actual, values))
+
+print("Same hour last week", mae(history[-168:-168+h]))
+for label, extra in [
+    ("History only", {}),
+    ("With opening hours", {"known_future_covariates": [hours]}),
+]:
+    payload = {"history": history, "horizon": h,
+               "start": "2026-01-05T00:00:00", **extra}
+    response = requests.post(url, json=payload, timeout=180)
+    response.raise_for_status()
+    print(label, mae(response.json()["p50"]))</code></pre></div></div>
+      </details>
+    </div>
+  </section>
 
   <section class="data-guide">
     <h2>Prepare your own data</h2>
@@ -1066,6 +1195,14 @@ const stats = (() => {
       next.focus();
       next.click();
     };
+  }
+  for(const link of document.querySelectorAll('.tips-link')){
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+      event.preventDefault();
+      get('tips-tab').click();
+      get('tips-tab').focus({preventScroll:true});
+    });
   }
   initial();
   addEventListener('hashchange',initial);
