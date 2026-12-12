@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zip-5M is a 5.2M-parameter time series foundation model pretrained entirely on synthetic data. Try probabilistic forecasting online with fast CPU inference.">
+<meta name="description" content="Zip-5M is a 5.2M-parameter time series foundation model pretrained on synthetic data alone. It scored #1 for both point and probabilistic forecasts on TS-Arena’s FINGRID 72h challenge (provisional, 10 Dec 2026).">
 <title>ZipTime | Zip-5M, a 5.2M-parameter time series foundation model</title>
 <!--
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
@@ -646,7 +646,13 @@ a.training-tag:hover { text-decoration: underline; }
 .hero .hero-copy h1 { font-size:clamp(3.4rem,6.2vw,8rem); line-height:1; }
 .hero .hero-copy .zt-tagline { display:block; font:690 clamp(1.6rem,2.55vw,3.6rem)/1.09 var(--display); letter-spacing:-.046em; color:var(--accent-dark); margin-top:.55rem; text-wrap:balance; }
 .hero .lead { text-wrap:pretty; }
-.hero .hero-try { margin:1.35rem 0; }
+.zt-result { display:flex; align-items:center; gap:clamp(.7rem,1.05vw,1.3rem); margin-top:1rem; font-size:.88rem; line-height:1.35; text-wrap:pretty; }
+.zt-place { color:var(--accent-dark); font:770 clamp(2.8rem,4.7vw,6rem)/1 var(--display); letter-spacing:-.075em; }
+.zt-challenge { font:740 clamp(1.05rem,1.4vw,1.7rem)/1.2 var(--display); letter-spacing:-.025em; color:var(--ink); text-decoration:none; }
+.zt-challenge:hover { text-decoration:underline; }
+.zt-challenge span, .zt-date a { color:var(--accent-dark); font-weight:700; }
+.zt-date { margin-top:.2rem; color:var(--muted); font-size:.8rem; }
+.hero .hero-try { margin:1.1rem 0; }
 .hero .hero-matchup { padding:1rem 1.15rem; margin:0 0 1.1rem; }
 .hero .hero-matchup-source { margin-top:.7rem; }
 .zt-forecast { min-width:0; align-self:center; border:1px solid #ded8ee; border-radius:14px; background:var(--paper); box-shadow:0 15px 42px #30226312; padding:clamp(1rem,2vw,2.5rem); }
@@ -673,7 +679,7 @@ a.training-tag:hover { text-decoration: underline; }
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ZipTime | Zip-5M, a 5.2M-parameter time series foundation model">
-<meta property="og:description" content="Zip-5M is a 5.2M-parameter time series foundation model pretrained entirely on synthetic data. Try probabilistic forecasting online with fast CPU inference.">
+<meta property="og:description" content="Zip-5M is a 5.2M-parameter time series foundation model pretrained on synthetic data alone. It scored #1 for both point and probabilistic forecasts on TS-Arena’s FINGRID 72h challenge (provisional, 10 Dec 2026).">
 <meta property="og:url" content="https://zipengwu.me/ziptime/">
 </head>
 <body>
@@ -692,7 +698,15 @@ a.training-tag:hover { text-decoration: underline; }
 <div class="hero-copy">
     <p class="version">Research preview · v0.1</p>
     <h1 id="title">Zip-5M <span class="zt-tagline">A lightweight time series<br>foundation model</span></h1>
-    <p class="lead">Zip-5M was pretrained entirely on synthetic time series. It runs on a CPU and gives you a median forecast and an uncertainty interval for each step.</p>
+    <p class="lead">Zip-5M was pretrained entirely on synthetic time series. It makes probabilistic forecasts on a CPU.</p>
+    <div class="zt-result">
+      <strong class="zt-place">#1</strong>
+      <div>
+        <a class="zt-challenge" href="https://ts-arena.live/challenges/14">TS-Arena · FINGRID 72h <span aria-hidden="true">↗</span></a>
+        <p>Highest Arena Score for both point and probabilistic forecasts</p>
+        <p class="zt-date"><time datetime="2026-12-10">10 Dec 2026</time> · Provisional · <a href="#live">View scores ↓</a></p>
+      </div>
+    </div>
     <div class="hero-try">
       <a class="action contact-primary" href="#playground">Try Zip-5M online <span aria-hidden="true">↓</span></a>
       <p class="schedule">Weights and technical report<br>planned for <a href="#release">January 2027</a>.</p>
@@ -852,7 +866,7 @@ print(response.json()["p50"])</code></pre>
 </section>
 <section id="live" class="live-opening" aria-labelledby="live-title">
 <h2 id="live-title">Live evaluations</h2>
-<p class="live-deck">Zip-5M submits forecasts before outcomes are known. The arenas score them as observations arrive.</p>
+<p class="live-deck">On 10 December 2026, Zip-5M earned the <strong>highest Arena Score across all tracks</strong> in TS-Arena’s FINGRID 72-hour challenge for both <a href="https://ts-arena.live/api/v1/models/6798/arena-scores?metric=probabilistic">probabilistic forecasts (83.0)</a> and <a href="https://ts-arena.live/api/v1/models/6798/arena-scores?metric=point">point forecasts (62.0)</a>. TS-Arena marked both scores provisional after three rounds.</p>
 <section class="front-arena" aria-labelledby="front-arena-title">
     <header class="front-arena-title">
       <div><p class="arena-platform">TS-Arena · FINGRID 72h · All Tracks</p><h2 id="front-arena-title">Top 20 by Arena Score</h2></div>
@@ -1219,7 +1233,7 @@ print(response.json()["p50"])</code></pre>
 </section>
 <section id="more-benchmarks"><h3>Additional evaluations</h3><p>These project-reported results use different tasks, metrics, and baselines. The linked repository documents the evaluation scope for each benchmark.</p>
 <h4>Chronos Benchmark II</h4>
-<p class="method-note">We evaluated the latest checkpoint on 27 zero-shot datasets. The table includes published results from the Chronos and TiRex projects.</p>
+<p class="method-note"><strong>Zip-5M placed #1 on both MASE and WQL</strong> in our seven-model comparison across 27 zero-shot datasets. The table includes published results from the Chronos and TiRex projects.</p>
 <div class="table-wrap performance-table" tabindex="0" role="region" aria-label="Chronos Benchmark II comparison">
 <table><caption>Normalized geometric mean vs. Seasonal Naive · Lower is better</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">MASE</th><th scope="col">WQL</th></tr></thead>
