@@ -637,6 +637,12 @@ a.training-tag:hover { text-decoration: underline; }
 .pg-input { gap:.52rem; }
 #pg-desc { min-height:2.65em; }
 #pg-chart { overflow:visible; }
+#playground .zt-privacy, .zt-privacy { min-height:0; border:0; background:none; padding:0; color:var(--muted); text-decoration:underline; text-underline-offset:.2rem; font-size:.77rem; }
+.zt-privacy:hover { color:var(--accent-dark); }
+#zt-usage { width:min(32rem,90vw); padding:1.55rem; border:1px solid var(--line); border-radius:14px; color:var(--ink); }
+#zt-usage::backdrop { background:#19192d66; }
+#zt-usage p { margin-top:.8rem; font-size:.9rem; color:var(--muted); }
+#zt-usage form { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; justify-content:space-between; }
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -680,7 +686,7 @@ a.training-tag:hover { text-decoration: underline; }
       <div><dt>Synthetic training data</dt><dd>100%</dd></div>
       <div><dt>CPU median <small>Local · 2 threads</small></dt><dd><a href="#latency">66 ms</a></dd></div>
     </dl>
-    <p class="hero-author">By <a href="#contact">Zipeng Wu</a> · University of Birmingham</p>
+    <p class="hero-author">By <a href="#contact">Zipeng Wu</a> · University of Birmingham · <button type="button" data-usage-open class="zt-privacy">Usage stats &amp; opt-out</button></p>
     <div class="opportunity">
       <a class="opportunity-note" href="#contact">
         <span class="note-tape" aria-hidden="true"></span>
@@ -769,7 +775,7 @@ a.training-tag:hover { text-decoration: underline; }
       <div class="pg-run">
         <p id="pg-message" role="status" aria-live="polite"></p>
         <button id="pg-send" type="submit" class="action contact-primary">Run forecast <span aria-hidden="true">→</span></button>
-        <small>Use public data only. Only your selected history is sent when you run the forecast.</small>
+        <small>Use public data only. Only the selected values go to the model. <button type="button" class="zt-privacy" data-usage-open>Usage stats &amp; opt-out</button></small>
       </div>
     </form>
     <div class="pg-output">
@@ -1223,6 +1229,15 @@ print(response.json()["p50"])</code></pre>
 <p>We plan to release the model weights and publish the preprint in January 2027. The exact date is still open.</p></section>
 </article>
 </main>
+<dialog id="zt-usage" aria-labelledby="zt-stats-title">
+  <h2 id="zt-stats-title">Usage statistics</h2>
+  <p>To improve ZipTime, we count visits, broad traffic sources, playground views, attempts, results and downloads. We count examples and custom forecasts separately.</p>
+  <p>This browser stores first-use and daily flags until you clear them or opt out. It sends counts without a visitor ID. Our statistics exclude file names, series values, forecasts and IP addresses.</p>
+  <p>We also use <a href="https://www.cloudflare.com/web-analytics/privacy-first/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> for site traffic. Your choice applies to ZipTime in this browser. Changes to Cloudflare tracking take effect on the next page load.</p>
+  <p>Usage statistics are <strong id="zt-state"></strong>.</p>
+  <p id="zt-storage" hidden>This browser blocks storage. Your choice only applies to the current page.</p>
+  <form method="dialog"><button type="button" class="action" id="zt-toggle"></button><button class="action contact-primary">Close</button></form>
+</dialog>
 <footer class="site-footer"><div class="wrap footer-inner">
   <a class="brand" href="#top"><span class="zip-mark" aria-hidden="true"><i></i><i></i><i></i></span>ZipTime</a>
   <p>Zipeng Wu · University of Birmingham</p>
@@ -1300,6 +1315,100 @@ noteMotion.addEventListener('click', () => {
 <script>
 (() => {
 'use strict';
+// Store only first-use flags. A browser never sends a stable identifier.
+const stats = (() => {
+  const pref='ziptime.stats.off', seen='ziptime.stats.flags.v1';
+  const privacy=!!navigator.globalPrivacyControl||navigator.doNotTrack==='1';
+  const dialog=document.getElementById('zt-usage');
+  const switcher=document.getElementById('zt-toggle');
+  function read(key){try{return localStorage.getItem(key)}catch{return null}}
+  let off=privacy||read(pref)==='1';
+  function controls(){
+    switcher.textContent=privacy?'Off by browser preference':off?'Enable usage statistics':'Turn off usage statistics';
+    switcher.disabled=privacy;
+    document.getElementById('zt-state').textContent=off?'Off':'On';
+  }
+  for(const b of document.querySelectorAll('[data-usage-open]')){
+    b.onclick=()=>{controls(); dialog.showModal()};
+  }
+  switcher.onclick=()=>{
+    off=!off;
+    try{
+      if(off){localStorage.setItem(pref,'1');localStorage.removeItem(seen)}
+      else localStorage.removeItem(pref);
+    }catch{
+      document.getElementById('zt-storage').hidden=false;
+    }
+    controls();
+  };
+  controls();
+  function source(){
+    let name='';
+    try{
+      const tag=new URL(location.href).searchParams.get('utm_source')?.toLowerCase();
+      name=tag||(document.referrer?new URL(document.referrer).hostname:'');
+    }catch{}
+    if(!name||name==='zipengwu.me')return 'direct';
+    if(/^(?:.*\.)?github(?:\.com)?$/.test(name))return 'github';
+    if(/^(?:.*\.)?(?:huggingface(?:\.co)?|hf\.space|hf)$/.test(name))return 'huggingface';
+    if(/^(?:.*\.)?google(?:\.com|\.co\.uk)?$/.test(name))return 'google';
+    if(/^(?:.*\.)?(?:linkedin(?:\.com)?|lnkd\.in)$/.test(name))return 'linkedin';
+    if(/^(?:.*\.)?(?:x|twitter|t\.co|x\.com|twitter\.com)$/.test(name))return 'x';
+    return 'other';
+  }
+  function flag(event){
+    try{
+      const day=new Date().toISOString().slice(0,10);
+      const data=JSON.parse(localStorage.getItem(seen)||'{}');
+      const ever=new Set(data.ever||[]);
+      const today=new Set(day===data.day?data.today:[]);
+      const result=!ever.has(event)?2:today.has(event)?0:1;
+      if(result!==0){
+        ever.add(event);today.add(event);
+        localStorage.setItem(seen,JSON.stringify({day,ever:[...ever],today:[...today]}));
+      }
+      return result;
+    }catch{return -1}
+  }
+  function record(event){
+    if(off||read(pref)==='1')return;
+    const payload={event,flag:flag(event)};
+    if(event==='page')payload.source=source();
+    if(navigator.webdriver)payload.test=true;
+    try{
+      fetch('https://zipeng365-ziptime.hf.space/v1/usage',{
+        method:'POST',body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',
+        keepalive:true,cache:'no-store',headers:{'Content-Type':'text/plain'}
+      }).catch(()=>{});
+    }catch{}
+  }
+  let visited=false,viewed=false;
+  function pageVisit(){
+    if(document.visibilityState!=='visible'||visited)return;
+    visited=true;
+    record('page');
+  }
+  function view(){
+    if(viewed||document.visibilityState!=='visible')return;
+    pageVisit();
+    viewed=true;
+    record('view');
+  }
+  function visible(){
+    pageVisit();
+    const box=document.querySelector('.pg-desk').getBoundingClientRect();
+    const shown=Math.min(innerHeight,box.bottom)-Math.max(0,box.top);
+    if(shown>=.5*Math.min(box.height,innerHeight))view();
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(visible,{threshold:[0,.25,.5,.75,1]});
+    observer.observe(document.querySelector('.pg-desk'));
+  }else window.addEventListener('scroll',visible,{passive:true});
+  document.addEventListener('visibilitychange',visible);
+  visible();
+  return {event(name){view();record(name)}};
+})();
+
 const el = id => document.getElementById('pg-'+id);
 const MAX_LENGTH=8192;
 const vector = (v,n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
@@ -1406,7 +1515,7 @@ function message(text, error=false) {
 }
 function cancel() {
   revision++;
-  request?.abort();
+  if(request){stats.event('cancelled');request.abort()}
   request=null;
   el('send').textContent='Run forecast →';
 }
@@ -1594,6 +1703,8 @@ el('form').onsubmit=async e=>{
   e.preventDefault();
   if(request||!current)return;
   const source=current;
+  stats.event('run');
+  if(!source.example)stats.event('custom_run');
   const task=request=new AbortController();
   const timer=setTimeout(()=>task.abort(),180000);
   el('send').disabled=true;
@@ -1605,24 +1716,28 @@ el('form').onsubmit=async e=>{
       headers:{'Content-Type':'application/json'},body:JSON.stringify({history:source.history,horizon:source.horizon})
     });
     if(task!==request)return;
-    if(res.status===429)return message('The preview is busy. Retry in a few seconds.',true);
+    if(res.status===429){stats.event('failed');return message('The preview is busy. Retry in a few seconds.',true)}
     if(!res.ok)throw Error();
     const {p10,p50,p90}=await res.json();
     const result={...source,p10,p50,p90};
     if(!valid(result,source.horizon))throw Error();
     if(task!==request)return;
     display(result,true);
+    stats.event('success');
+    if(!source.example)stats.event('custom_success');
     message('Used '+source.history.length+' h to forecast the next '+source.horizon+' h.');
   }catch{
+    if(task===request)stats.event('failed');
     if(task===request)message('No new forecast returned. Please try again in a moment.',true);
   }finally{
     clearTimeout(timer);
-    if(task===request){cancel();el('send').disabled=!current}
+    if(task===request){request=null;cancel();el('send').disabled=!current}
   }
 };
   el('lookback').onchange=el('baseline').onchange=drawChart;
   el('reveal').onclick=()=>{
     const show=!revealed();
+    if(show)stats.event('reveal');
     el('reveal').setAttribute('aria-pressed',String(show));
     el('reveal').textContent=show?'Hide actuals':'Reveal actuals';
     el('score').hidden=!show;
@@ -1640,6 +1755,7 @@ el('form').onsubmit=async e=>{
     a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
     a.download='Zip-5M-v0.1-'+(current.actual?'example-'+el('series').value:'forecast')+'.csv';
     a.click();
+    stats.event('download');
     setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   };
 
@@ -1656,7 +1772,17 @@ openAPI();
 })();
 </script>
 <!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cdfa42d10a3142a692e03911e2ae53ca"}'></script>
+<script>
+(() => {
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver)return;
+  try{if(localStorage.getItem('ziptime.stats.off')==='1')return}catch{}
+  const beacon=document.createElement('script');
+  beacon.type='module';
+  beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon',"{\"token\": \"cdfa42d10a3142a692e03911e2ae53ca\"}");
+  document.head.appendChild(beacon);
+})();
+</script>
 <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
