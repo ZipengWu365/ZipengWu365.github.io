@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Use Zip-5M v0.1 from Python or Codex. Download the client and samples, explore the API and try built-in forecasting examples.">
+<meta name="description" content="Use Zip-5M v0.1 with Python or your preferred code agent. Download the client and samples, explore the API and try built-in forecasting examples.">
 <title>Access the model | ZipTime</title>
 <!--
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
@@ -725,7 +725,7 @@ main { flex:1; }
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Access the model | ZipTime">
-<meta property="og:description" content="Use Zip-5M v0.1 from Python or Codex. Download the client and samples, explore the API and try built-in forecasting examples.">
+<meta property="og:description" content="Use Zip-5M v0.1 with Python or your preferred code agent. Download the client and samples, explore the API and try built-in forecasting examples.">
 <meta property="og:url" content="https://zipengwu.me/ziptime/access/">
 </head>
 <body>
@@ -746,7 +746,7 @@ main { flex:1; }
   </header>
   <div class="modes" role="tablist" aria-label="Ways to access Zip-5M">
     <button role="tab" id="python-tab" aria-controls="python" aria-selected="true"><svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Python client</button>
-    <button role="tab" id="codex-tab" aria-controls="codex"><svg viewBox="0 0 24 24"><path d="M4 17v4l4-3h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v9q0 1 1 2ZM7 9h10M7 13h6"/></svg>Codex prompt</button>
+    <button role="tab" id="code-agent-tab" aria-controls="code-agent"><svg viewBox="0 0 24 24"><path d="M4 17v4l4-3h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v9q0 1 1 2ZM7 9h10M7 13h6"/></svg>Code Agent Prompt</button>
     <button role="tab" id="api-tab" aria-controls="api"><svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M15 3 9 21"/></svg>API reference</button>
     <button role="tab" id="example-tab" aria-controls="example"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8"/></svg>Live examples</button>
   </div>
@@ -777,22 +777,27 @@ main { flex:1; }
       </div>
     </div>
   </section>
-  <section id="codex" class="access-panel" aria-labelledby="codex-tab">
+  <section id="code-agent" class="access-panel" aria-labelledby="code-agent-tab">
     <div class="guide-split">
       <div class="instructions">
-        <h2>Use your coding agent</h2>
-        <p>Open your data folder in Codex or another local coding agent. Paste the prompt and specify the CSV, target columns, time zone and forecast horizon.</p>
+        <h2>Use your code agent</h2>
+        <p>Open your data folder in a code agent that can run Python. Paste the prompt and name your CSV, target columns, time zone and forecast horizon.</p>
         <div class="files"><button data-copy="prompt" class="action contact-primary">Copy prompt</button><a href="./ziptime_client.py" download="ziptime_client.py" class="action">Python client ↓</a></div>
         <h3>Review the inputs first</h3>
         <p>The prompt asks the agent to check your data locally and confirm the exact columns and date range with you before calling the hosted API. Share only public, non-sensitive values.</p>
       </div>
-      <div class="prompt-box"><strong>Prompt for Codex</strong><pre id="prompt" tabindex="0">Use Zip-5M v0.1 to forecast my hourly time series. Prepare the data and save results locally. Inference runs on the public HTTPS endpoint below. No API key or model download is needed.
+      <div class="prompt-box"><strong>Code Agent Prompt</strong><pre id="prompt" tabindex="0">Use Zip-5M v0.1 to forecast my hourly time series. Prepare the data and save results locally. Inference runs on the public HTTPS endpoint below. No API key or model download is needed. If you cannot access the local files or run Python, give me the commands to run and wait for the output.
 
 1. Inspect the local CSV schema. Ask me to resolve any ambiguity about the file, entity, timestamps, cutoff, forecast hours, targets and optional covariates. Use one or more aligned targets. Sort oldest first. Check for hourly gaps, duplicates, missing values, out-of-range numbers and timezone ambiguity. Stop and ask before changing frequency, filling gaps or trimming history.
+
 2. Choose N observed hours and H forecast hours, each 1 to 8192. Use at most 8 active numeric columns total. Every number must be finite and between -100000000 and 100000000. Targets and past-only covariates each need N observations. Each known future covariate needs N historical values followed by H values already available at the forecast cutoff. Exclude future outcomes, identifiers and unused columns. Keep any holdout data local.
+
 If calendar features are useful, confirm the timezone and region. Align the hourly grid in UTC. Derive 0/1 weekend or holiday flags locally in the relevant local timezone for all N+H hours. Use an authoritative holiday calendar available at the cutoff. Never guess holidays. Send each flag as a known future covariate.
-3. Prefer the local ziptime_client.py if available. Check its help and run a local dry run first. Otherwise write a local Python script using the API contract below. Show the selected columns, their roles, date ranges, shapes and remote destination. Before transmitting data, confirm that I authorize sending these public, non-sensitive inputs. Never send the source file, private data, column names or credentials.
+
+3. Prefer the local ziptime_client.py if available. Read its usage with python3 ziptime_client.py --help and run a local check without --send first. Otherwise write a local Python script using the API contract below. Show the selected columns, their roles, date ranges, shapes and remote destination. Before transmitting data, confirm that I authorize sending these public, non-sensitive inputs. Never send the source file, private data, column names or credentials.
+
 4. After approval, use the client's --send flag or POST JSON to https://zipeng365-ziptime.hf.space/v1/forecast with a 180-second timeout. Set "history" to a numeric vector of length N for one target or an array of length-N vectors, one per target. Set "horizon" to H and "quantiles" to "all". If used, "past_covariates" and "known_future_covariates" are arrays of vectors, one per feature, of length N and N+H respectively. Omit unused fields. If known, set "start" to the first retained UTC hour as YYYY-MM-DDTHH:MM:SS. The default is 2026-01-01T00:00:00.
+
 5. Check the HTTP status. Expect p01, p05, p10 through p95 in steps of 5, and p99. Each key mirrors the target layout with H forecast values per target. Check shapes, finite values and nondecreasing quantiles at every step. Report errors without inventing results. Save a CSV of all 21 quantiles and plots for each target showing history, P50 and P10–P90. Avoid overwriting existing files. Report output paths and summarize the forecast and uncertainty.</pre></div>
     </div>
   </section>
@@ -1040,6 +1045,8 @@ const stats = (() => {
     }
   }
   function initial(){
+    // Redirect links shared before the prompt became agent-neutral.
+    if(location.hash==='#codex')history.replaceState(null,'',location.pathname+location.search+'#code-agent');
     const id=location.hash.slice(1);
     show(tabs.find(t=>t.getAttribute('aria-controls')===id)||tabs[0]);
     if(tabs.some(t=>t.getAttribute('aria-controls')===id))window.scrollTo(0,0);
