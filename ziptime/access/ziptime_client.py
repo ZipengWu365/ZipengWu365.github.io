@@ -56,9 +56,10 @@ same past forecast windows. Keep withheld outcomes local for scoring.
     p.add_argument("--start", help="UTC timestamp of the first CSV data row, e.g. 2026-01-01T00:00:00")
     p.add_argument("--history", type=int, help="use the last N observations (default up to 8192)")
     p.add_argument("--horizon", type=int, default=64, help="hours to forecast, 1–8192 (default 64)")
-    p.add_argument("--mode", choices=("standard", "fast"), default="standard", help="inference mode (default standard)")
+    p.add_argument("--mode", choices=("standard", "fast", "adaptive"), default="standard", help="standard (default), fast for latency, adaptive for within-history adjustment")
     p.add_argument("--state", type=Path, help="local state file for optional rolling interval calibration. Use one per series group")
-    p.add_argument("--compare", type=int, choices=range(1, 13), metavar="K", help="score both modes at K past cutoffs (1–12) instead of forecasting")
+    p.add_argument("--compare", type=int, choices=range(1, 13), metavar="K", help="score standard and fast at K past cutoffs (1–12) instead of forecasting")
+    p.add_argument("--include-adaptive", action="store_true", help="include adaptive in --compare (three calls per cutoff instead of two)")
     p.add_argument("--score-from", type=int, default=1, help="first forecast step to score with --compare (1-based)")
     p.add_argument("--out", default="forecast", help="output prefix for .csv and .svg (default forecast)")
     p.add_argument("--send", action="store_true", help="send selected public data and save forecasts")
@@ -142,8 +143,8 @@ def prepare(args):
 
     a, b = len(targets), len(targets) + len(past)
     body = dict(history=columns[:a], horizon=h, quantiles="all")
-    if getattr(args, "mode", "standard") == "fast":
-        body["mode"] = "fast"
+    if getattr(args, "mode", "standard") != "standard":
+        body["mode"] = args.mode
     if past:
         body["past_covariates"] = columns[a:b]
     if known:
@@ -212,11 +213,13 @@ def compare(args, data):
         raise ValueError("Allow more observed history for the requested windows.")
     start = datetime.fromisoformat(data["start"])
     print(f"Compare {args.compare} windows with {n} history hours per call, scoring steps {skip+1}–{h}.")
-    print(f"Planned calls: {2*args.compare}. Each excludes its own withheld targets. Earlier outcomes may enter later histories.")
+    names = ["standard", "fast"]
+    if args.include_adaptive:
+        names.append("adaptive")
+    print(f"Planned calls: {len(names)*args.compare}. Each excludes its own withheld targets. Earlier outcomes may enter later histories.")
     if not args.send:
         print("Local check passed. No data sent. Add --send to compare on public data.")
         return
-    names = ["standard", "fast"]
     if n >= 168 or (h <= 168 and n+skip >= 168):
         names.append("week")
     else:
@@ -348,6 +351,8 @@ def main():
     print(f"Destination {API}. Sends selected numeric values, settings and optional start time with --send.")
     if args.compare:
         return compare(args, body)
+    if args.include_adaptive:
+        raise ValueError("--include-adaptive requires --compare.")
     if args.score_from != 1:
         raise ValueError("--score-from requires --compare.")
     print("Mode", args.mode)
