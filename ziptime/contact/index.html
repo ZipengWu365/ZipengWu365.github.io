@@ -139,9 +139,9 @@ button, summary, select { cursor: pointer; }
 .site-header { position: sticky; top: 0; z-index: 5; background: #fffffff5; border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
 .header-inner { min-height: 68px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
 .brand { display: inline-flex; gap: .5rem; align-items: center; justify-self: start; color: var(--ink); font: 700 1.22rem var(--display); letter-spacing: -.055em; text-decoration: none; }
-.zip-mark { display: inline-grid; inline-size: 29px; block-size: 29px; place-content: center; gap: 2px; background: var(--accent); border-radius: 8px; }
-.zip-mark i { display: block; width: 12px; height: 2px; background: white; transform: skew(-30deg); border-radius: 2px; }
-.zip-mark i:nth-child(2) { width: 8px; margin-inline: auto; }
+
+
+
 .top-nav { display: flex; align-items: center; gap: .25rem; }
 .top-nav a, .github-link { font-size: .88rem; font-weight: 650; color: var(--muted); white-space: nowrap; text-decoration: none; }
 .top-nav a { padding: .36rem .76rem; border-radius: 6px; }
@@ -310,9 +310,9 @@ table a { text-decoration-thickness: 1px; }
   right: -3rem; bottom: -3.7rem; border-radius: 38px; border: 1px solid #c7b9f2;
   transform: rotate(13deg);
 }
-.contact-mark .zip-mark { width: 105px; height: 105px; border-radius: 23px; background: #d5c7fb; gap: 7px; }
-.contact-mark .zip-mark i { width: 42px; height: 7px; background: #ede8ff; }
-.contact-mark .zip-mark i:nth-child(2) { width: 29px; }
+
+
+
 @media (max-width: 610px) {
   .header-inner { grid-template-columns: 1fr 1fr; }
   .header-actions { grid-column: 2; grid-row: 1; }
@@ -611,17 +611,18 @@ main { flex:1; }
 }
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/contact/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/ziptime/Sphere-Small.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work with Zipeng Wu | ZipTime">
 <meta property="og:description" content="Contact Zipeng Wu about research, internships and efficient time series forecasting.">
 <meta property="og:url" content="https://zipengwu.me/ziptime/contact/">
+<style>.ti-symbol,.ti-symbol img{display:block}.contact-mark .ti-symbol img{width:128px;height:128px}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="/ziptime/"><span class="zip-mark" aria-hidden="true"><i></i><i></i><i></i></span>ZipTime</a>
+    <a class="brand" href="/ziptime/"><picture class="ti-symbol"><source media="screen and (prefers-reduced-motion: no-preference)" srcset="/ziptime/Sphere-Live.svg"><img src="/ziptime/Sphere.svg" alt="" width="34" height="34"></picture>ZipTime</a>
     <nav class="top-nav" aria-label="Main navigation"><a class="access-link" href="/ziptime/access/">Access the model<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/ziptime/live/">Live results</a><a href="/ziptime/fev-bench/">fev-bench</a><a href="/ziptime/report/">Model report</a></nav>
     <div class="header-actions"><a class="github-link" href="https://github.com/ZipengWu365/ZipTime">GitHub</a><a class="hire-link" href="/ziptime/contact/">Work with me</a></div>
   </div>
@@ -637,7 +638,7 @@ main { flex:1; }
       <a class="action" href="https://research.birmingham.ac.uk/en/persons/zipeng-wu">University profile</a>
     </div>
   </div>
-  <span class="contact-mark" aria-hidden="true"><span class="zip-mark" aria-hidden="true"><i></i><i></i><i></i></span></span>
+  <span class="contact-mark" aria-hidden="true"><picture class="ti-symbol"><source media="screen and (prefers-reduced-motion: no-preference)" srcset="/ziptime/Sphere-Live.svg"><img src="/ziptime/Sphere.svg" alt="" width="34" height="34"></picture></span>
 </div>
 <p class="method-note"><a href="/ziptime/access/">Access the model</a> with Python or a coding agent. Get in touch for access to the separate benchmark replication API.</p>
 </section></article>
@@ -652,7 +653,7 @@ main { flex:1; }
   <form method="dialog"><button type="button" class="action" id="zt-toggle"></button><button class="action contact-primary">Close</button></form>
 </dialog>
 <footer class="site-footer"><div class="wrap footer-inner">
-  <a class="brand" href="/ziptime/"><span class="zip-mark" aria-hidden="true"><i></i><i></i><i></i></span>ZipTime</a>
+  <a class="brand" href="/ziptime/"><picture class="ti-symbol"><source media="screen and (prefers-reduced-motion: no-preference)" srcset="/ziptime/Sphere-Live.svg"><img src="/ziptime/Sphere.svg" alt="" width="34" height="34"></picture>ZipTime</a>
   <p>Zipeng Wu · University of Birmingham</p>
   <button type="button" data-usage-open class="zt-privacy">Usage stats &amp; opt-out</button>
   <a href="https://github.com/ZipengWu365/ZipTime">Project repository <span aria-hidden="true">↗</span></a>
