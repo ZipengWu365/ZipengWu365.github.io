@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeInfra · Time series infrastructure for research</title>
+<meta name="description" content="Python tools for comparing and decomposing time series, analysing fMRI signals and evaluating forecasts. Explore EchoTime, DeTime, NeuroTime and ZipTime.">
+<meta name="theme-color" content="#fbfbfe">
+<link rel="icon" type="image/svg+xml" href="Sphere-Small.svg">
+<link rel="stylesheet" href="home.css">
+<script>
+if (['#forecast','#benchmark'].includes(location.hash)) location.replace('explore.html'+location.hash)
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap">
+  <a class="wordmark" href="./"><img src="Sphere.svg" width="38" height="38" alt="">TimeInfra</a>
+  <nav aria-label="Main">
+    <a href="#software">Software</a><a href="#forecasting">Forecasting</a>
+    <a class="play" href="explore.html#forecast">Playground <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero wrap">
+    <div>
+      <h1>Time series<br>infrastructure<br><em>for research.</em></h1>
+      <p>Compare signals, separate their components and test forecasts with a family of Python tools.</p>
+      <a class="cta" href="#software">Explore software <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="sphere">
+      <picture id="motion"><source media="screen and (prefers-reduced-motion: no-preference)" srcset="Sphere-Live.svg"><img fetchpriority="high" src="Sphere.svg" alt="" width="360" height="360"></picture>
+      <button id="pause" type="button" aria-label="Pause logo animation" hidden><svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    </div>
+  </div>
+  <section id="software" class="wrap">
+    <h2>Research software</h2>
+    <div class="cards">
+      <article class="echo">
+        <img src="echo.svg" alt="" width="340" height="104">
+        <div class="copy"><h3>EchoTime</h3>
+        <p>Compare the structure of two time series. See which patterns explain the similarities and where the signals differ.</p>
+        <div class="links"><a href="https://zipengwu.me/EchoTime/">Documentation ↗</a><a href="https://github.com/ZipengWu365/EchoTime">GitHub ↗</a></div></div>
+      </article>
+      <article class="de">
+        <img src="de.svg" alt="" width="340" height="104">
+        <div class="copy"><h3>DeTime</h3>
+        <p>Separate a signal into trend, seasonal patterns and residuals. Compare decomposition methods on the same series.</p>
+        <div class="links"><a href="https://zipengwu.me/detime/">Documentation ↗</a><a href="https://pypi.org/project/detime-toolkit/">PyPI ↗</a></div></div>
+      </article>
+      <article class="neuro" id="neurotime">
+        <img src="neuro.svg" alt="" width="340" height="104">
+        <div class="copy"><h3>NeuroTime</h3>
+        <p>Analyse fMRI time series from different brain regions. Compare connectivity and signal features across repeated scans.</p>
+        <div class="links"><span>Free release in preparation</span></div></div>
+      </article>
+    </div>
+  </section>
+  <section id="forecasting" class="wrap">
+    <h2>Forecasting &amp; benchmarks</h2>
+    <div class="rows">
+      <a href="https://zipengwu.me/ziptime/"><b>ZipTime</b><span>A forecasting model pretrained on synthetic time series.</span><i aria-hidden="true">↗</i></a>
+      <a href="explore.html#forecast"><b>Forecast playground</b><span>Inspect a forecast interval alongside the observations that followed.</span><i aria-hidden="true">→</i></a>
+      <a href="explore.html#benchmark"><b>FEV-100 explorer</b><span>Compare Zip-5M and TimesFM across 100 forecasting tasks.</span><i aria-hidden="true">→</i></a>
+      <a href="https://quantlive.timeinfra.tech/"><b>Industry Quant Live</b><span>Follow a live forecasting competition across currencies, power and crypto markets.</span><i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="wordmark" href="./"><img src="Sphere.svg" width="30" height="30" alt="">TimeInfra</a><a href="https://zipengwu.me/">Research by Zipeng Wu ↗</a></footer>
+<script>
+const motion = document.querySelector('#motion source')
+const pause = document.getElementById('pause')
+const preference = matchMedia('(prefers-reduced-motion: reduce)')
+let paused = preference.matches
+function syncMotion() {
+  motion.media = paused ? 'not all' : 'screen'
+  const action = paused ? 'Play logo animation' : 'Pause logo animation'
+  pause.title = action
+  pause.setAttribute('aria-label', action)
+  pause.querySelector('path').setAttribute('d', paused ? 'M5 3L12 8L5 13Z' : 'M5 3v10m6-10v10')
+  pause.hidden = false
+}
+pause.addEventListener('click', () => { paused = !paused; syncMotion() })
+preference.addEventListener('change', () => { paused = preference.matches; syncMotion() })
+syncMotion()
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore probabilistic forecasts with Zip-5M-v0.1 and compare scaled quantile loss across 100 fev-bench tasks on TimeInfra.">
+<title>TimeInfra · Forecasts and benchmarks</title>
+<link rel="icon" type="image/svg+xml" href="Sphere-Small.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="fev.js"></script>
+<script defer src="examples.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="./" aria-label="TimeInfra home">
+<picture><source media="screen and (prefers-reduced-motion: no-preference)" srcset="Sphere-Live.svg"><img src="Sphere.svg" width="37" height="37" alt="" style="display:block"></picture>TimeInfra</a>
+<nav aria-label="Main">
+<a id="forelink" href="#forecast" hidden>Playground</a>
+<a id="fevlink" href="#benchmark">FEV-100</a>
+<a href="https://quantlive.timeinfra.tech/">Industry Quant Live</a>
+</nav>
+<a class="project" href="https://zipengwu.me/ziptime/">ZipTime <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<noscript>JavaScript is required to explore the results. See the <a href="https://github.com/autogluon/fev/pull/234">FEV submission</a>.</noscript>
+<section id="forecast" hidden>
+<div class="intro"><div class="kicker">Zip-5M-v0.1 &nbsp; / &nbsp; 5.2M parameters</div>
+<h1>Forecast playground</h1>
+<p>Explore a 64-step probabilistic forecast from a model trained entirely on synthetic time series.</p></div>
+<div class="panel">
+<div class="tools topTools">
+<div id="cases" class="segments" role="group" aria-label="Select an example"></div>
+<button id="download" class="outline" aria-label="Download CSV" title="Download CSV"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Download CSV</span></button>
+</div>
+<form hidden id="custom">
+<label for="history">Paste 512 public, non-sensitive values in time order, separated by commas or spaces.</label>
+<textarea id="history" rows="3" required maxlength="24000" spellcheck="false" aria-describedby="message"></textarea>
+<div class="tools"><button class="primary" id="send">Run forecast</button><small id="message" role="status"></small></div>
+</form>
+<div id="results" hidden>
+<div class="rule"><h2 id="chartTitle"></h2><span class="mode" id="mode">Precomputed replay</span></div>
+<div class="legend">
+<span>History</span><span class="keyForecast">Median</span><span class="keyBand">P10–P90</span>
+<span class="keyActual" id="actualKey" hidden>Actual</span>
+<span class="keyBase" id="baseKey" hidden>Seasonal naive</span></div>
+<div id="plot"><svg id="chart" tabindex="0" role="img" aria-labelledby="chartTitle" aria-describedby="chartDesc"></svg><output id="tip" aria-live="off" hidden></output></div>
+<div class="chartControls">
+<div class="range"><label for="lookback">Show history</label>
+<select id="lookback"><option value="128">128 steps</option><option value="256">256 steps</option><option value="512">512 steps</option></select></div>
+<div class="range" id="actions">
+<label><input type="checkbox" id="baseline"> Seasonal naive</label>
+<button id="reveal" class="primary" aria-pressed="false">Reveal actuals</button></div></div>
+<div id="score" hidden role="status"></div>
+<div id="chartDesc" class="note"></div>
+</div></div>
+<div class="footline"><a href="#benchmark">Compare 100 FEV tasks →</a><a href="https://github.com/ZipengWu365/ZipTime">Model details ↗</a></div>
+</section>
+<section id="benchmark" hidden>
+<div class="intro"><div class="kicker">fev-bench &nbsp; / &nbsp; 10 Dec 2026</div>
+<h1>FEV-100 explorer</h1>
+<p>Compare Zip-5M-v0.1 and TimesFM-3 on 100 forecasting tasks. Lower scaled quantile loss (SQL) is better.</p></div>
+<div class="panel">
+<div class="overview">
+<div class="stat"><small>Zip-5M SQL skill vs. Seasonal Naive</small><b>+44.87%</b><a href="https://github.com/autogluon/fev/pull/234">View submission ↗</a></div>
+<div class="split"><div class="rule"><span>Zip-5M lower <b id="zWins"></b></span><span>TimesFM-3 lower <b id="tWins"></b></span></div>
+<div id="strip" aria-hidden="true"></div><small id="count" role="status"></small></div>
+</div>
+<div class="filters"><input type="search" id="query" placeholder="Search tasks, e.g. rohlik" aria-label="Search tasks">
+<select id="filter" aria-label="Filter task covariates"><option value="all">All tasks</option><option value="1">Known future inputs</option><option value="0">No known future inputs</option></select>
+<select id="order" aria-label="Sort tasks"><option value="index">Benchmark order</option><option value="asc">Zip-5M advantage first</option><option value="desc">TimesFM-3 advantage first</option><option value="close">Closest results first</option></select></div>
+<table><thead><tr><th scope="col">Task</th><th scope="col" class="steps">Steps</th><th scope="col">Zip-5M</th><th scope="col">TimesFM-3</th><th scope="col">Δ SQL</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="rule pages"><small id="pageInfo"></small><div class="range"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
+<details><summary>How to read these results</summary>
+<p>Δ SQL is the percentage difference in loss relative to TimesFM-3. A negative value means lower loss for Zip-5M. The counts use unrounded scores, and each task counts once. The skill score above uses all 100 tasks and a separate Seasonal Naive reference.</p>
+<p>These published scores use matching tasks, dataset fingerprints, forecast horizons and window counts. FEV versions differ (0.11.0.dev0 and 0.9.0). Small differences may be noise. Related tasks can share data.</p>
+<a href="https://github.com/autogluon/fev/blob/34611b2eca06541dd823888093f68e354ef1ced1/benchmarks/fev_bench/results/zip_5m_v01.csv">Zip-5M CSV ↗</a> &nbsp; <a href="https://github.com/autogluon/fev/blob/34611b2eca06541dd823888093f68e354ef1ced1/benchmarks/fev_bench/results/timesfm-3.csv">TimesFM-3 CSV ↗</a>
+</details>
+</div></section>
+</main>
+<footer class="wrap"><span>TimeInfra &nbsp; / &nbsp; Research by <a href="https://zipengwu.me/">Zipeng Wu</a></span><a href="https://zipengwu.me/ziptime/">Research &amp; collaboration ↗</a></footer>
+</body></html>
