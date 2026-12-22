@@ -218,8 +218,87 @@ def local_file(url):
     return target / "index.html" if parts.path.endswith("/") or target.is_dir() else target
 
 
+# Only this exact MkDocs landing page has moved across origins. Keep the
+# personal project page, its docs assets and all deeper routes independent.
+OLD_HOME = BASE + "/detime/docs/"
+NEW_HOME = "https://timeinfra.tech/detime/"
+HOME_ALIAS = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DeTime documentation has moved</title>
+<link rel="canonical" href="{NEW_HOME}">
+<meta http-equiv="refresh" content="0; url={NEW_HOME}">
+</head><body><a href="{NEW_HOME}">DeTime documentation on TimeInfra</a></body></html>
+"""
+
+
+class HomeLinks(HTMLParser):
+    """Edit only actual links, preserving the generated markup and code samples."""
+    def rewrite(self, text, current):
+        self.current, self.edits = current, []
+        self.starts = [0] + [m.end() for m in re.finditer("\n", text)]
+        self.feed(text)
+        self.close()
+        for start, end, href in reversed(self.edits):
+            text = text[:start] + href + text[end:]
+        return text
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href") or ""
+        if not href or href.startswith("#"):
+            return
+        target = urljoin(self.current, href).split("#")[0].split("?")[0]
+        if target not in (OLD_HOME, OLD_HOME + "index.html"):
+            return
+        raw = self.get_starttag_text()
+        match = re.search(r"""\shref\s*=\s*(["'])(.*?)\1""", raw, re.I | re.S)
+        if not match or unescape(match[2]) != href:
+            raise ValueError(f"Review DeTime link in {self.current}")
+        row, col = self.getpos()
+        offset = self.starts[row - 1] + col
+        url = NEW_HOME + re.sub(r"^[^?#]*", "", match[2], count=1)
+        self.edits.append((offset + match.start(2), offset + match.end(2), url))
+
+
+def move_detime_home():
+    """Run after MkDocs and the article generator, before hashing or validation."""
+    docs = ROOT / "detime/docs"
+    home = docs / "index.html"
+    sitemap = docs / "sitemap.xml"
+    node = ET.parse(sitemap).getroot()
+    rows = [r for r in node.findall(f"{{{NS}}}url") if r.findtext(f"{{{NS}}}loc") == OLD_HOME]
+    original = home.read_text(encoding="utf-8")
+    moved = original == HOME_ALIAS
+    if len(rows) != (0 if moved else 1) or (not moved and page(home).canonical != OLD_HOME):
+        raise ValueError("Unexpected DeTime home or sitemap; review the move")
+    if rows:
+        node.remove(rows[0])
+        write_xml(sitemap, node)
+        home.write_text(HOME_ALIAS, encoding="utf-8")
+
+    # MkDocs emits relative Home links such as ../.. at different depths.
+    # Only rewrite anchors resolving to the old home in the published templates.
+    for path in [ROOT / "software.html", ROOT / "detime/index.html",
+                 ROOT / "articles/index.html", *docs.rglob("*.html")]:
+        if path == home:
+            continue
+        current = BASE + "/" + path.relative_to(ROOT).as_posix()
+        text = path.read_text(encoding="utf-8")
+        updated = HomeLinks().rewrite(text, current)
+        if path == ROOT / "detime/index.html":
+            updated = updated.replace(f'"url": "{OLD_HOME}"', f'"url": "{NEW_HOME}"')
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
+
 def preserve_urls(previous, canonical, redirects):
     missing = set(previous) - set(canonical)
+    # Do not relax the same-origin policy for configurable redirects.
+    if OLD_HOME in missing:
+        alias = local_file(OLD_HOME)
+        if alias.is_file() and alias.read_text(encoding="utf-8") == HOME_ALIAS:
+            missing.remove(OLD_HOME)
     errors = [old for old in sorted(missing) if urlsplit(old).path not in redirects]
     # Recreate every configured alias on every clean build, including after the
     # old URL has ceased to be a canonical entry in the last published state.
@@ -306,6 +385,7 @@ def build(sources, probe_path, destination, echo_timeout):
         echo_urls = wait_for_echo(data["source_revisions"]["echotime"], catalog, echo_timeout)
         subprocess.run([sys.executable, str(ROOT / "scripts/sync_project_docs.py"), "--tomc-source", str(sources / "TOMC"), "--detime-source", str(sources / "DeTime")], check=True)
         subprocess.run([sys.executable, str(ROOT / "scripts/build_article_index.py"), "--sources", str(sources), "--echo-catalog", str(catalog)], check=True)
+    move_detime_home()
     article_hash = hashlib.sha256((ROOT / "articles/index.html").read_bytes()).hexdigest()
     canonical = build_sitemaps(article_hash != data.get("previous_article_index_sha256"), echo_urls, data.get("previous_pages_lastmod"))
     redirects = json.loads((ROOT / "publication-redirects.json").read_text())
