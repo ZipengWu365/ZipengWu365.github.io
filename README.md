@@ -32,8 +32,14 @@ The site is intentionally static: `index.html`, topic pages such as `publication
 
 The public project entry points are `/EchoTime/`, `/detime/` and `/tomc/`.
 `/articles/` links directly to research articles, technical guides and notebook
-walkthroughs across all three projects. Existing EchoTime article URLs and TOMC
-guide URLs are retained. Source repositories, Issues and Releases remain on GitHub.
+walkthroughs across all three projects. The personal site publishes one English edition of each article.
+The original project repositories can retain translations. The site filters
+language variants before building navigation, structured data, site search and
+sitemaps. Add any needed translations for mixed-language Markdown to
+`scripts/english_docs.py`. The build checks rendered pages and search indexes
+for untranslated text. Existing Chinese article URLs forward to their English
+editions via `publication-redirects.json`. EchoTime publishes its own redirects
+and this site verifies the destination on the live project. Source repositories, Issues and Releases remain on GitHub.
 
 EchoTime is deployed by its own project Pages workflow; do not copy a second
 EchoTime export into this repository. The root sitemap index references its

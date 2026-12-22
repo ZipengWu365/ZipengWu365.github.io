@@ -624,23 +624,23 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-define-the-category-watchlist" class="nav-link">1. Define the category watchlist</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-define-the-category-watchlist" class="nav-link">1. Define the category watchlist</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-fetch-monthly-counts" class="nav-link">2. Fetch monthly counts</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-fetch-monthly-counts" class="nav-link">2. Fetch monthly counts</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-audit-the-source-table" class="nav-link">3. Audit the source table</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-audit-the-source-table" class="nav-link">3. Audit the source table</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-decompose-counts-with-detime" class="nav-link">4. Decompose counts with DeTime</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-decompose-counts-with-detime" class="nav-link">4. Decompose counts with DeTime</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-rank-fields-by-trend-and-residual-shock" class="nav-link">5. Rank fields by trend and residual shock</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-rank-fields-by-trend-and-residual-shock" class="nav-link">5. Rank fields by trend and residual shock</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -652,7 +652,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-top-residual-events" class="nav-link">6. Top residual events</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-top-residual-events" class="nav-link">6. Top residual events</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -660,7 +660,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#7-article-ready-language" class="nav-link">7. Article-ready language</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-article-ready-language" class="nav-link">7. Article-ready language</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -734,7 +734,7 @@ def save_table(df, name):
 
 </div>
 
-<h2 id="1-define-the-category-watchlist">1. Define the category watchlist</h2>
+<h2 id="section-1-define-the-category-watchlist"><span id="1-define-the-category-watchlist">1. Define the category watchlist</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
 
@@ -827,7 +827,7 @@ watchlist
 </div>
 </div>
 
-<h2 id="2-fetch-monthly-counts">2. Fetch monthly counts</h2>
+<h2 id="section-2-fetch-monthly-counts"><span id="2-fetch-monthly-counts">2. Fetch monthly counts</span></h2>
 <p>The default window is intentionally modest so the notebook can run without hammering the API. Increase the window for a full article.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
@@ -1045,7 +1045,7 @@ counts.head(16)
 </div>
 </div>
 
-<h2 id="3-audit-the-source-table">3. Audit the source table</h2>
+<h2 id="section-3-audit-the-source-table"><span id="3-audit-the-source-table">3. Audit the source table</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [4]</div>
 
@@ -1173,7 +1173,7 @@ audit
 </div>
 </div>
 
-<h2 id="4-decompose-counts-with-detime">4. Decompose counts with DeTime</h2>
+<h2 id="section-4-decompose-counts-with-detime"><span id="4-decompose-counts-with-detime">4. Decompose counts with DeTime</span></h2>
 <p>For monthly counts, period 12 is the first cycle to test. The method is <code>MA_BASELINE</code> by default because it is built into DeTime and keeps the tutorial dependency-light.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
@@ -1425,7 +1425,7 @@ components.head(16)
 </div>
 </div>
 
-<h2 id="5-rank-fields-by-trend-and-residual-shock">5. Rank fields by trend and residual shock</h2>
+<h2 id="section-5-rank-fields-by-trend-and-residual-shock"><span id="5-rank-fields-by-trend-and-residual-shock">5. Rank fields by trend and residual shock</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [6]</div>
 
@@ -1682,7 +1682,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="6-top-residual-events">6. Top residual events</h2>
+<h2 id="section-6-top-residual-events"><span id="6-top-residual-events">6. Top residual events</span></h2>
 <p>These rows are article hooks. Causal interpretation requires additional evidence; the rows mark months that do not fit the smooth trend/cycle baseline.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [9]</div>
@@ -2006,7 +2006,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="7-article-ready-language">7. Article-ready language</h2>
+<h2 id="section-7-article-ready-language"><span id="7-article-ready-language">7. Article-ready language</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [11]</div>
 

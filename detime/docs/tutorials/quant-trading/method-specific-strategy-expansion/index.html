@@ -620,31 +620,31 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
             
             <li class="nav-item" data-bs-level="1"><a href="#detime-method-specific-strategy-expansion" class="nav-link">DeTime Method-Specific Strategy Expansion</a>
               <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="2"><a href="#1-why-different-decomposition-methods-create-different-strategies" class="nav-link">1. Why different decomposition methods create different strategies</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-why-different-decomposition-methods-create-different-strategies" class="nav-link">1. Why different decomposition methods create different strategies</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-method-selection-guide" class="nav-link">2. Method selection guide</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-method-selection-guide" class="nav-link">2. Method selection guide</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-parameter-tuning-logic" class="nav-link">3. Parameter tuning logic</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-parameter-tuning-logic" class="nav-link">3. Parameter tuning logic</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-strategy-variants-now-implemented" class="nav-link">4. Strategy variants now implemented</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-strategy-variants-now-implemented" class="nav-link">4. Strategy variants now implemented</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-component-level-pair-trading" class="nav-link">5. Component-level pair trading</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-component-level-pair-trading" class="nav-link">5. Component-level pair trading</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-commands" class="nav-link">6. Commands</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-commands" class="nav-link">6. Commands</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#7-output-files" class="nav-link">7. Output files</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-output-files" class="nav-link">7. Output files</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -662,7 +662,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <li><strong>Oscillation reversion</strong>: trade when the decomposed trend is weak and the residual becomes the tradable deviation.</li>
 </ol>
 <p>The new point is that the decomposition method and decomposition horizon are not neutral implementation details. They create different trend, cycle, and residual estimates, and therefore create different strategies.</p>
-<h2 id="1-why-different-decomposition-methods-create-different-strategies">1. Why different decomposition methods create different strategies</h2>
+<h2 id="section-1-why-different-decomposition-methods-create-different-strategies"><span id="1-why-different-decomposition-methods-create-different-strategies">1. Why different decomposition methods create different strategies</span></h2>
 <p>A raw moving-average strategy changes when the moving-average length changes. A decomposition strategy changes when any of these choices change:</p>
 <ul>
 <li>the decomposition method: STL, SSA, STD, Wavelet, EMD, VMD, etc.;</li>
@@ -677,7 +677,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 enter reversion if residual_z is too negative in a weak-trend regime
 </code></pre>
 <p>but if STL and SSA extract different trends and cycles, then the entry dates, exits, position sizes, and backtest results are different. The tutorial therefore treats each method-horizon combination as a separate strategy variant.</p>
-<h2 id="2-method-selection-guide">2. Method selection guide</h2>
+<h2 id="section-2-method-selection-guide"><span id="2-method-selection-guide">2. Method selection guide</span></h2>
 <table>
 <thead>
 <tr>
@@ -726,7 +726,7 @@ enter reversion if residual_z is too negative in a weak-trend regime
 </tr>
 </tbody>
 </table>
-<h2 id="3-parameter-tuning-logic">3. Parameter tuning logic</h2>
+<h2 id="section-3-parameter-tuning-logic"><span id="3-parameter-tuning-logic">3. Parameter tuning logic</span></h2>
 <p>The tutorial avoids blind optimization first. It uses interpretable grids:</p>
 <table>
 <thead>
@@ -782,7 +782,7 @@ enter reversion if residual_z is too negative in a weak-trend regime
 <li>Add Wavelet only after installing PyWavelets.</li>
 <li>Treat the best variant as a hypothesis, not as proof of alpha.</li>
 </ol>
-<h2 id="4-strategy-variants-now-implemented">4. Strategy variants now implemented</h2>
+<h2 id="section-4-strategy-variants-now-implemented"><span id="4-strategy-variants-now-implemented">4. Strategy variants now implemented</span></h2>
 <p>The module <code>examples/quant_trading/strategy_method_variants.py</code> implements:</p>
 <ul>
 <li><code>decomposition_trend_following_signals</code></li>
@@ -793,7 +793,7 @@ enter reversion if residual_z is too negative in a weak-trend regime
 <li><code>run_method_variant_grid</code></li>
 </ul>
 <p>The residual Bollinger strategy replaces raw-price bands with residual bands around <code>trend + cycle</code> fair value. The trend MACD strategy computes MACD on the decomposed trend instead of raw price. The trend crossover strategy computes fast/slow EMAs on the decomposed trend.</p>
-<h2 id="5-component-level-pair-trading">5. Component-level pair trading</h2>
+<h2 id="section-5-component-level-pair-trading"><span id="5-component-level-pair-trading">5. Component-level pair trading</span></h2>
 <p>The module <code>examples/quant_trading/strategy_component_pairs.py</code> implements decomposition-first pair trading.</p>
 <p>The logic is:</p>
 <pre><code class="language-text">1. Decompose both assets.
@@ -814,7 +814,7 @@ enter reversion if residual_z is too negative in a weak-trend regime
 cycle_left ~ cycle_right
 residual_left - residual_right is the traded gap
 </code></pre>
-<h2 id="6-commands">6. Commands</h2>
+<h2 id="section-6-commands"><span id="6-commands">6. Commands</span></h2>
 <p>Offline real-data smoke run:</p>
 <pre><code class="language-bash">make strategy-expansion
 </code></pre>
@@ -832,7 +832,7 @@ residual_left - residual_right is the traded gap
   --pair-method STL \
   --pair-period 126
 </code></pre>
-<h2 id="7-output-files">7. Output files</h2>
+<h2 id="section-7-output-files"><span id="7-output-files">7. Output files</span></h2>
 <p>The script writes:</p>
 <pre><code class="language-text">examples/quant_trading/reports/strategy_expansion/method_variant_strategy_stats.csv
 examples/quant_trading/reports/strategy_expansion/method_variant_orders.csv

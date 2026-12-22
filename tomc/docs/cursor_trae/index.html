@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -289,7 +245,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../cursor_trae_zh/" class="nav-link">
+                                <a rel="next" href="../workbuddy/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -340,32 +296,31 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                     <div class="col-md-9" role="main">
 
 <h1 id="configure-tomc-in-cursor-or-trae">Configure TOMC in Cursor or TRAE</h1>
-<p><a href="../cursor_trae_zh/">中文</a> · <a href="../assistant_setup/">Assistant setup</a> · <a href="../validation/">Validation record</a></p>
-<p>Use TOMC's local stdio MCP server with either client. Earlier checks cover the TOMC backend and Cursor configuration generation; <strong>Cursor and TRAE GUI installation and model-selected tool calls remain unverified</strong>. This update adds configuration guidance, not a new client test.</p>
+<p><a href="../assistant_setup/">Assistant setup</a> · <a href="../validation/">Validation record</a></p>
+<p>Use TOMC's local stdio MCP server with either client. Checks so far cover the TOMC server and configuration generation. <strong>Cursor and TRAE installation and tool calls have not yet been verified on a real machine.</strong></p>
+<p>The quickest route, from a checkout with <code>.[mcp]</code> installed (Python 3.10 or newer), is <code>python -m tomc setup --client cursor --write</code> (or <code>--client trae --write --config &lt;file&gt;</code>), then <code>python -m tomc doctor</code>. <code>--write</code> backs the file up first, keeps your other servers and can be run again safely. The manual route below uses the locked runtime and needs no Python environment of your own.</p>
 <h2 id="use-the-locked-runtime">Use the locked runtime</h2>
 <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">UV</a> and make <code>uv</code> available on PATH. Clone the public TOMC repository:</p>
-<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git &amp;&amp; printf '\n%s\n%s\n' \
-  'If TOMC helps with your work, consider a Star on GitHub (optional):' 'https://github.com/ZipengWu365/TOMC'
+<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git
 </code></pre>
-<p>The Bash / Git Bash command above prints an optional Star invitation after a successful clone. Plain <code>git clone</code> does not show it; cloning alone does not install TOMC.</p>
 <p>The <code>plugins/claude-code</code> folder contains the shared TOMC source, <code>pyproject.toml</code>, <code>uv.lock</code> and <code>src/server.py</code>. Its runtime can also be registered as a local MCP server in other clients. No Claude Code installation or extra model API key is needed for this route. First startup can download compatible Python and locked dependencies through UV.</p>
 <p>Before connecting, download the locked dependencies with your actual runtime directory:</p>
 <pre><code class="language-bash">uv sync --locked --directory &quot;/absolute/path/to/TOMC/plugins/claude-code&quot;
 </code></pre>
 <p>Copy the template for <a href="https://github.com/ZipengWu365/TOMC/blob/main/plugins/mcp/tomc.cursor.json">Cursor</a> or <a href="https://github.com/ZipengWu365/TOMC/blob/main/plugins/mcp/tomc.template.json">TRAE</a>. The Cursor template explicitly sets <code>type</code> to <code>stdio</code>, as required by its current configuration reference. Replace <strong>both</strong> absolute-path placeholders: the runtime directory and its <code>src/server.py</code> file. Use forward slashes in Windows JSON paths, for example <code>C:/Tools/TOMC/plugins/claude-code</code>. Keep the checkout in place; update both paths after moving it. If UV is outside PATH, replace <code>command</code> with its actual executable path. TRAE's documented <code>command</code> restriction excludes spaces in that executable path; directory/script paths belong in separate <code>args</code> strings.</p>
 <h2 id="cursor">Cursor</h2>
-<p>Merge <code>mcpServers.tomc</code> into the project's <code>.cursor/mcp.json</code> or your personal <code>~/.cursor/mcp.json</code>, preserving existing servers. Restart Cursor and check <strong>Customize → MCPs</strong> for the <code>tomc</code> server and its five tools. <a href="https://cursor.com/docs/mcp">Official MCP configuration</a>.</p>
-<p>For an existing Python environment installed from current TOMC source with <code>.[mcp]</code>, the alternative <code>python -m tomc setup --client cursor --link</code> prints an <a href="https://cursor.com/docs/mcp/install-links">Add to Cursor link</a>. It registers that environment; it does not install TOMC or dependencies on another computer.</p>
+<p>Merge <code>mcpServers.tomc</code> into the project's <code>.cursor/mcp.json</code> or your personal <code>~/.cursor/mcp.json</code>, preserving existing servers. Restart Cursor and check <strong>Customize → MCPs</strong> for the <code>tomc</code> server and its twelve tools, then say <strong>Try TOMC Memory</strong>. <a href="https://cursor.com/docs/mcp">Official MCP configuration</a>.</p>
+<p>For an existing Python environment installed from TOMC source with <code>.[mcp]</code>, <code>python -m tomc setup --client cursor --write</code> merges the entry into <code>~/.cursor/mcp.json</code> (with <code>"type": "stdio"</code>), and <code>python -m tomc setup --client cursor --link</code> prints an <a href="https://cursor.com/docs/mcp/install-links">Add to Cursor link</a> instead. Both register that environment; they do not install TOMC or dependencies on another computer.</p>
 <h2 id="trae">TRAE</h2>
 <p>In the international client, open <strong>Settings → MCP</strong>, choose the local runtime where a local/cloud choice appears, and add the template through manual JSON configuration. A project configuration uses <code>.trae/mcp.json</code>; first enable project MCP in Settings → MCP. Preserve other server entries. Official references: <a href="https://docs.trae.ai/ide/add-mcp-servers?_lang=en">international manual/project configuration</a> and <a href="https://docs.trae.cn/ide_add-mcp-servers">Chinese configuration</a>. Menu labels can vary by client edition/version.</p>
-<p>With <code>.[mcp]</code> installed from current TOMC source, <code>python -m tomc setup --client trae</code> prints an alternative JSON configuration using that environment's absolute Python path. The <code>trae</code> alias is an addition to current source; older ZIP/MCPB previews may not contain it. If this option is unavailable, update the source checkout or use the UV template above. A Python executable path containing spaces conflicts with TRAE's documented command restriction; use the UV template with <code>uv</code> on PATH instead. <code>--link</code> remains Cursor-only.</p>
+<p>With <code>.[mcp]</code> installed from TOMC source, <code>python -m tomc setup --client trae</code> prints an alternative JSON configuration using that environment's absolute Python path, and <code>python -m tomc setup --client trae --write --config &lt;path to the file&gt;</code> merges it into TRAE's settings file or a project <code>.trae/mcp.json</code> after a backup. If this option is unavailable, update the source checkout or use the UV template above. A Python executable path containing spaces conflicts with TRAE's documented command restriction; use the UV template with <code>uv</code> on PATH instead. <code>--link</code> remains Cursor-only.</p>
 <h2 id="notebooks-and-feedback">Notebooks and feedback</h2>
 <p>Notebooks default to local plaintext SQLite at <code>~/.tomc/memory.sqlite3</code>. To choose a different file, add <code>env</code> alongside <code>command</code> and <code>args</code>:</p>
 <pre><code class="language-json">{
   &quot;env&quot;: {&quot;TOMC_MEMORY_PATH&quot;: &quot;/absolute/path/to/tomc-memory.sqlite3&quot;}
 }
 </code></pre>
-<p>Clients sharing that path share explicitly saved notes. TOMC does not collect other chats or provide cloud synchronization. The five tools are <code>prepare_context</code>, <code>remember_memory</code>, <code>recall_memory</code>, <code>list_memories</code> and <code>forget_memory</code>; storage and deletion require explicit requests. Returned memory enters the host assistant's context and follows its data policy. A tool call does not remove history already held by the host.</p>
+<p>Clients sharing that path share explicitly saved notes. TOMC does not collect other chats or provide cloud synchronization. The twelve tools in 0.3.1 are <code>try_tomc</code>, <code>prepare_context</code>, <code>remember_memory</code>, <code>recall_memory</code>, <code>list_memories</code>, <code>forget_memory</code>, <code>erase_all_memory</code>, <code>get_status</code>, <code>get_usage_stats</code>, <code>list_contexts</code>, <code>get_context</code> and <code>make_handoff</code>. Notes are stored only when you ask; <code>prepare_context</code> and <code>recall_memory</code> results are not saved unless you turn that on with <code>tomc settings --save-mcp-results on</code>. Delete with <code>forget_memory</code>, or everything with <code>erase_all_memory</code> / <code>tomc erase-all --yes</code>. Returned memory enters the host assistant's context and follows its data policy. A tool call does not remove history already held by the host.</p>
 <p>Please report setup feedback through <a href="https://github.com/ZipengWu365/TOMC/issues">GitHub issues</a>, including the client/edition, version, OS, configuration route and error message. Omit API keys, private history and notebook contents.</p></div>
             </div>
         </div>

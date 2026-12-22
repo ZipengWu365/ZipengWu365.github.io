@@ -628,23 +628,23 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-load-an-auditable-ohlcv-table" class="nav-link">1. Load an auditable OHLCV table</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-load-an-auditable-ohlcv-table" class="nav-link">1. Load an auditable OHLCV table</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-estimate-the-dominant-trading-horizon" class="nav-link">2. Estimate the dominant trading horizon</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-estimate-the-dominant-trading-horizon" class="nav-link">2. Estimate the dominant trading horizon</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-build-walk-forward-price-and-volume-features" class="nav-link">3. Build walk-forward price and volume features</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-build-walk-forward-price-and-volume-features" class="nav-link">3. Build walk-forward price and volume features</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-inspect-the-structural-components" class="nav-link">4. Inspect the structural components</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-inspect-the-structural-components" class="nav-link">4. Inspect the structural components</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-persist-the-audit-outputs" class="nav-link">5. Persist the audit outputs</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-persist-the-audit-outputs" class="nav-link">5. Persist the audit outputs</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -755,7 +755,7 @@ REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 </div>
 
-<h2 id="1-load-an-auditable-ohlcv-table">1. Load an auditable OHLCV table</h2>
+<h2 id="section-1-load-an-auditable-ohlcv-table"><span id="1-load-an-auditable-ohlcv-table">1. Load an auditable OHLCV table</span></h2>
 <p>For the documentation build we use a historical GOOG OHLCV table already stored in the repository. A live run can replace this object with <code>fetch_yahoo_ohlcv_panel([...])</code> or the command-line downloader.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -906,7 +906,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="2-estimate-the-dominant-trading-horizon">2. Estimate the dominant trading horizon</h2>
+<h2 id="section-2-estimate-the-dominant-trading-horizon"><span id="2-estimate-the-dominant-trading-horizon">2. Estimate the dominant trading horizon</span></h2>
 <p>The period estimator chooses from interpretable trading horizons. The selected value is a feature, not a tuning secret: it is written into the audit table and shown in the notebook. The candidate set focuses on quarter, half-year, and one-year trading horizons so the tutorial does not mistake short oscillatory noise for a stable market cycle.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [4]</div>
@@ -960,7 +960,7 @@ display(period_summary)
 </div>
 </div>
 
-<h2 id="3-build-walk-forward-price-and-volume-features">3. Build walk-forward price and volume features</h2>
+<h2 id="section-3-build-walk-forward-price-and-volume-features"><span id="3-build-walk-forward-price-and-volume-features">3. Build walk-forward price and volume features</span></h2>
 <p>The feature factory recomputes decomposition on rolling training windows and carries the latest component state forward until the next recomputation date. Price and volume are handled with the same component vocabulary.</p>
 <p>For daily bars, this tutorial uses a two-year training window and weekly recomputation. A monthly stride is faster, but it creates too few emitted feature points for explanatory plots and can make the trend look like a staircase. The backtest feature table remains causal because every row is generated from trailing data only.</p>
 <div class="notebook-cell">
@@ -1434,7 +1434,7 @@ display(latest)
 </div>
 </div>
 
-<h2 id="4-inspect-the-structural-components">4. Inspect the structural components</h2>
+<h2 id="section-4-inspect-the-structural-components"><span id="4-inspect-the-structural-components">4. Inspect the structural components</span></h2>
 <p>The plots below use a continuous diagnostic decomposition on the same GOOG series. They are for visual interpretation of trend, cycle, and residual structure. The walk-forward feature table above is the causal input used by strategy notebooks.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [7]</div>
@@ -1567,7 +1567,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="5-persist-the-audit-outputs">5. Persist the audit outputs</h2>
+<h2 id="section-5-persist-the-audit-outputs"><span id="5-persist-the-audit-outputs">5. Persist the audit outputs</span></h2>
 <p>Tutorial 01 writes compact CSV files that later notebooks can reuse: a market-data manifest, a data-audit table and a tail sample of the feature table.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [13]</div>

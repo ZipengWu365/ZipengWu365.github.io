@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -402,10 +358,10 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <p><a href="https://github.com/liyucheng09/Selective_Context">Selective Context</a> uses a base model to estimate self-information for lexical units. It provides a Python interface and Streamlit demo. This repository includes neither its implementation nor unrun quality scores.</p>
 <h2 id="storage-and-agents">Storage and agents</h2>
 <p><a href="https://github.com/mem0ai/mem0">Mem0</a> provides persistent memory with add/search operations. <a href="https://github.com/letta-ai/letta">Letta</a> provides stateful agents and explicit memory management.</p>
-<p>TOMC's core compiles a supplied history without storing it. The optional MCP integration adds a small local SQLite notebook store. An application could place a compiler between its memory store and reader, but Mem0 and Letta integrations have not been implemented or benchmarked here.</p>
+<p>TOMC's core compiles a supplied history without storing it. The optional MCP integration adds a small local SQLite notebook store for notes you save; prepared results are not saved unless you turn that on. An application could place a compiler between its memory store and reader, but Mem0 and Letta integrations have not been implemented or benchmarked here.</p>
 <h2 id="what-the-paper-compares">What the paper compares</h2>
 <p>The paper evaluates LongLLMLingua, direct and hierarchical LLMLingua-2, BRIEF-Pro, BEAM-RAG and LIGHT with the same three readers. Each row pairs baseline-produced memory with TOMC-produced memory on matched questions.</p>
-<p><a href="../paper_results/">Paper results</a> reports each paired comparison and history length. Overall equal-reader input savings are 34.35% versus hierarchical LLMLingua-2 and 9.32% versus LongLLMLingua. Savings vary by length and baseline. Direct LLMLingua-2 produces 200 empty memories at 1M; its low input therefore does not establish effective compression.</p>
+<p><a href="../paper_results/">Paper results</a> reports each paired comparison and history length. In the paper snapshot (100K–1M), overall equal-reader input savings are 34.35% versus hierarchical LLMLingua-2 and 9.32% versus LongLLMLingua. Including the later 10M follow-up (100K–10M), they are 37.38% and 11.75%; see <a href="../evidence/#beam">Evidence</a>. Savings vary by length and baseline. Direct LLMLingua-2 produces 200 empty memories at 1M; its low input therefore does not establish effective compression.</p>
 <p>The results describe the archived evaluation configurations. The resource table includes a CUDA LLMLingua-2 implementation; it does not establish that LLMLingua-2 requires CUDA.</p>
 <h2 id="use-the-official-llmlingua-adapter">Use the official LLMLingua adapter</h2>
 <p>The optional adapter calls an installed official compressor. It redistributes neither source nor model weights. LLMLingua's <a href="https://github.com/microsoft/LLMLingua/blob/main/LICENSE">MIT license</a> and each selected model's license apply separately.</p>

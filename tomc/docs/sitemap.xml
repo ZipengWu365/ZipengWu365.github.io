@@ -13,9 +13,6 @@
          <loc>https://zipengwu.me/tomc/docs/assistant_plugin/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/assistant_plugin_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/assistant_setup/</loc>
          </url>
     <url>
@@ -25,22 +22,13 @@
          <loc>https://zipengwu.me/tomc/docs/codex_retention_20261005/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/codex_retention_20261005_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/comparison_with_llmlingua/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/context_ownership/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/context_ownership_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/cursor_trae/</loc>
-         </url>
-    <url>
-         <loc>https://zipengwu.me/tomc/docs/cursor_trae_zh/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/data_and_license/</loc>
@@ -52,10 +40,10 @@
          <loc>https://zipengwu.me/tomc/docs/deepseek_harness_validation_20261029/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/deepseek_harness_zh/</loc>
+         <loc>https://zipengwu.me/tomc/docs/desktop_companion/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/desktop_companion/</loc>
+         <loc>https://zipengwu.me/tomc/docs/evidence/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/huggingface_space/</loc>
@@ -85,13 +73,7 @@
          <loc>https://zipengwu.me/tomc/docs/platform_checks/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/platform_checks_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/prompt_cache_20261017/</loc>
-         </url>
-    <url>
-         <loc>https://zipengwu.me/tomc/docs/prompt_cache_20261017_zh/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/quickstart/</loc>
@@ -100,10 +82,16 @@
          <loc>https://zipengwu.me/tomc/docs/readers_and_agents/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/readers_and_agents_zh/</loc>
+         <loc>https://zipengwu.me/tomc/docs/release_notes_0.3.0/</loc>
+         </url>
+    <url>
+         <loc>https://zipengwu.me/tomc/docs/release_notes_0.3.1/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/reproducibility/</loc>
+         </url>
+    <url>
+         <loc>https://zipengwu.me/tomc/docs/share_card/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/traffic_metrics/</loc>
@@ -112,21 +100,12 @@
          <loc>https://zipengwu.me/tomc/docs/usage_tips/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/usage_tips_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/validation/</loc>
          </url>
     <url>
          <loc>https://zipengwu.me/tomc/docs/windows_installation_feedback/</loc>
          </url>
     <url>
-         <loc>https://zipengwu.me/tomc/docs/windows_installation_feedback_zh/</loc>
-         </url>
-    <url>
          <loc>https://zipengwu.me/tomc/docs/workbuddy/</loc>
-         </url>
-    <url>
-         <loc>https://zipengwu.me/tomc/docs/workbuddy_zh/</loc>
          </url>
 </urlset>

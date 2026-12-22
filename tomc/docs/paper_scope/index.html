@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -339,7 +295,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <p>The paper is <strong>Task-Oriented Memory Compilation: Executable State Representations for Long-Context Language Models</strong>. The product positioning was rechecked on 2026-10-02 against the latest local 20-page manuscript PDF. Its metadata date is 26 September at 09:53:13 UTC (10:53:13 in London). A fresh fetch confirmed that manuscript <code>main</code> still points to the older writing commit <code>7399657</code>; the result data were exported separately from that commit on 2026-09-28. <a href="../WRITING_REVIEW_SOURCES.json">Writing review sources</a> records these distinct authorities.</p>
 <p>No public paper link or finalized citation is supplied here yet.</p>
 <p>TOMC is a task-oriented context compression and representation method. Section 3.1 defines <code>Compress(M, q, B)</code>: history, task and budget in; a budgeted textual representation out. It selects evidence for a task, executes supported operations, then combines source-linked records with selected text. The reader model remains unchanged.</p>
-<p><strong>TOMC 的核心是按任务压缩上下文并构建文本表示。</strong> 它在调用模型前，编译受支持的状态、关系或计数记录，并结合选中的原文。编译器本身不保存历史；本地 notebook 是一个可选历史来源，MCP 插件提供调用入口。</p>
+<p>The compiler itself is stateless. A local notebook can supply history, and the MCP plugin provides access to the compiler.</p>
 <h2 id="what-gets-compiled">What gets compiled</h2>
 <table>
 <thead>

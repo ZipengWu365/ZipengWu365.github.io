@@ -628,19 +628,19 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-load-ohlcv-data" class="nav-link">1. Load OHLCV data</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-load-ohlcv-data" class="nav-link">1. Load OHLCV data</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-classical-donchianturtle-baselines" class="nav-link">2. Classical Donchian/Turtle baselines</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-classical-donchianturtle-baselines" class="nav-link">2. Classical Donchian/Turtle baselines</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-detime-breakout-gates" class="nav-link">3. DeTime breakout gates</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-detime-breakout-gates" class="nav-link">3. DeTime breakout gates</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-detime-breakout-results" class="nav-link">4. DeTime breakout results</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-detime-breakout-results" class="nav-link">4. DeTime breakout results</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -747,7 +747,7 @@ report_dir.mkdir(parents=True, exist_ok=True)
 
 </div>
 
-<h2 id="1-load-ohlcv-data">1. Load OHLCV data</h2>
+<h2 id="section-1-load-ohlcv-data"><span id="1-load-ohlcv-data">1. Load OHLCV data</span></h2>
 <p>Breakout strategies use high and low channels, so this tutorial uses the full OHLCV sample rather than close alone.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -819,7 +819,7 @@ display(audit)
 </div>
 </div>
 
-<h2 id="2-classical-donchianturtle-baselines">2. Classical Donchian/Turtle baselines</h2>
+<h2 id="section-2-classical-donchianturtle-baselines"><span id="2-classical-donchianturtle-baselines">2. Classical Donchian/Turtle baselines</span></h2>
 <p>The baseline enters on a prior-channel breakout and exits on a shorter-channel break. The channel is shifted by one bar to avoid comparing today's close with a channel that already includes today's high.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
@@ -921,7 +921,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="3-detime-breakout-gates">3. DeTime breakout gates</h2>
+<h2 id="section-3-detime-breakout-gates"><span id="3-detime-breakout-gates">3. DeTime breakout gates</span></h2>
 <p>The DeTime version still needs a price breakout. It then asks four structural questions: is the trend rising, is the cycle not fighting the entry, is the residual not already overextended, and is volume participation present?</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
@@ -1286,7 +1286,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="4-detime-breakout-results">4. DeTime breakout results</h2>
+<h2 id="section-4-detime-breakout-results"><span id="4-detime-breakout-results">4. DeTime breakout results</span></h2>
 <p>The comparison is a simple research backtest showing how the signal is constructed and audited.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [7]</div>

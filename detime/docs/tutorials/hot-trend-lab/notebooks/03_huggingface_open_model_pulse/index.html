@@ -624,27 +624,27 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-fetch-a-model-snapshot" class="nav-link">1. Fetch a model snapshot</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-fetch-a-model-snapshot" class="nav-link">1. Fetch a model snapshot</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-source-card-and-snapshot-audit" class="nav-link">2. Source card and snapshot audit</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-source-card-and-snapshot-audit" class="nav-link">2. Source card and snapshot audit</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-append-snapshot-to-a-dated-local-log" class="nav-link">3. Append snapshot to a dated local log</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-append-snapshot-to-a-dated-local-log" class="nav-link">3. Append snapshot to a dated local log</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-convert-repeated-snapshots-to-a-time-series-if-enough-data-exists" class="nav-link">4. Convert repeated snapshots to a time series if enough data exists</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-convert-repeated-snapshots-to-a-time-series-if-enough-data-exists" class="nav-link">4. Convert repeated snapshots to a time series if enough data exists</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-decompose-only-after-repeated-snapshots-exist" class="nav-link">5. Decompose only after repeated snapshots exist</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-decompose-only-after-repeated-snapshots-exist" class="nav-link">5. Decompose only after repeated snapshots exist</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-snapshot-ranking-for-immediate-publication" class="nav-link">6. Snapshot ranking for immediate publication</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-snapshot-ranking-for-immediate-publication" class="nav-link">6. Snapshot ranking for immediate publication</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -652,7 +652,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#7-publication-language" class="nav-link">7. Publication language</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-publication-language" class="nav-link">7. Publication language</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -720,7 +720,7 @@ def save_table(df, name):
 
 </div>
 
-<h2 id="1-fetch-a-model-snapshot">1. Fetch a model snapshot</h2>
+<h2 id="section-1-fetch-a-model-snapshot"><span id="1-fetch-a-model-snapshot">1. Fetch a model snapshot</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
 
@@ -1014,7 +1014,7 @@ snapshot.head(20)
 </div>
 </div>
 
-<h2 id="2-source-card-and-snapshot-audit">2. Source card and snapshot audit</h2>
+<h2 id="section-2-source-card-and-snapshot-audit"><span id="2-source-card-and-snapshot-audit">2. Source card and snapshot audit</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
 
@@ -1140,7 +1140,7 @@ snapshot_audit
 </div>
 </div>
 
-<h2 id="3-append-snapshot-to-a-dated-local-log">3. Append snapshot to a dated local log</h2>
+<h2 id="section-3-append-snapshot-to-a-dated-local-log"><span id="3-append-snapshot-to-a-dated-local-log">3. Append snapshot to a dated local log</span></h2>
 <p>Each row records a Hugging Face API snapshot. The notebook deduplicates same-day <code>(snapshot_date, model_id)</code> rows before writing the log so repeated runs do not create false momentum.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [4]</div>
@@ -1435,7 +1435,7 @@ log.tail(20)
 </div>
 </div>
 
-<h2 id="4-convert-repeated-snapshots-to-a-time-series-if-enough-data-exists">4. Convert repeated snapshots to a time series if enough data exists</h2>
+<h2 id="section-4-convert-repeated-snapshots-to-a-time-series-if-enough-data-exists"><span id="4-convert-repeated-snapshots-to-a-time-series-if-enough-data-exists">4. Convert repeated snapshots to a time series if enough data exists</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
 
@@ -1457,7 +1457,7 @@ ready_models[:10], len(ready_models)
 </div>
 </div>
 
-<h2 id="5-decompose-only-after-repeated-snapshots-exist">5. Decompose only after repeated snapshots exist</h2>
+<h2 id="section-5-decompose-only-after-repeated-snapshots-exist"><span id="5-decompose-only-after-repeated-snapshots-exist">5. Decompose only after repeated snapshots exist</span></h2>
 <p>The chart becomes a momentum read only after the same API query has been collected across enough dates. Until then, the notebook publishes the current snapshot table and the collection-depth chart.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [6]</div>
@@ -1515,7 +1515,7 @@ summary
 </div>
 </div>
 
-<h2 id="6-snapshot-ranking-for-immediate-publication">6. Snapshot ranking for immediate publication</h2>
+<h2 id="section-6-snapshot-ranking-for-immediate-publication"><span id="6-snapshot-ranking-for-immediate-publication">6. Snapshot ranking for immediate publication</span></h2>
 <p>This table is cross-sectional. The axes to read are downloads and likes in the selected API response; do not read the ranking as momentum or model quality.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [7]</div>
@@ -1826,7 +1826,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="7-publication-language">7. Publication language</h2>
+<h2 id="section-7-publication-language"><span id="7-publication-language">7. Publication language</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [9]</div>
 

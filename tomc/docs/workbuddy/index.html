@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="./" class="dropdown-item active" aria-current="page">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -284,12 +240,12 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                             </a>
                         </li>
                             <li class="nav-item">
-                                <a rel="prev" href="../cursor_trae_zh/" class="nav-link">
+                                <a rel="prev" href="../cursor_trae/" class="nav-link">
                                     <i class="fa fa-arrow-left"></i> Previous
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../workbuddy_zh/" class="nav-link">
+                                <a rel="next" href="../deepseek_harness/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -336,21 +292,20 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                     <div class="col-md-9" role="main">
 
 <h1 id="configure-tomc-in-workbuddy">Configure TOMC in WorkBuddy</h1>
-<p><a href="../workbuddy_zh/">中文</a> · <a href="../assistant_setup/">Assistant setup</a> · <a href="../validation/">Validation record</a></p>
-<p>This guide provides manual local MCP configuration for Tencent WorkBuddy. <strong>WorkBuddy GUI installation and model-selected TOMC tool calls remain unverified.</strong> Earlier TOMC backend checks retain their own scope. TOMC has no Tencent official marketplace listing or endorsement, and this update adds no client test.</p>
+<p><a href="../assistant_setup/">Assistant setup</a> · <a href="../validation/">Validation record</a></p>
+<p>This guide provides manual local MCP configuration for Tencent WorkBuddy. <strong>WorkBuddy installation and TOMC tool calls have not yet been verified on a real machine.</strong> Earlier TOMC server checks keep their own scope. TOMC has no Tencent official marketplace listing or endorsement.</p>
+<p>The quickest route, from a checkout with <code>.[mcp]</code> installed (Python 3.10 or newer), is <code>python -m tomc setup --client workbuddy --write</code>, then <code>python -m tomc doctor</code>. The manual route below uses the locked runtime.</p>
 <h2 id="use-the-locked-runtime">Use the locked runtime</h2>
 <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">UV</a> and make <code>uv</code> available on PATH, then clone the public repository:</p>
-<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git &amp;&amp; printf '\n%s\n%s\n' \
-  'If TOMC helps with your work, consider a Star on GitHub (optional):' 'https://github.com/ZipengWu365/TOMC'
+<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git
 </code></pre>
-<p>The Bash / Git Bash command above prints an optional Star invitation after a successful clone. Plain <code>git clone</code> does not show it; cloning alone does not install TOMC.</p>
 <p>The repository's <code>plugins/claude-code</code> directory contains the shared TOMC source, <code>pyproject.toml</code>, <code>uv.lock</code> and <code>src/server.py</code>. WorkBuddy can launch that runtime as a local stdio server; installing Claude Code is unnecessary. First startup can download compatible Python and locked dependencies through UV. TOMC itself needs no extra model API key or GPU.</p>
 <p>Before connecting, download the locked dependencies with your actual runtime directory:</p>
 <pre><code class="language-bash">uv sync --locked --directory &quot;/absolute/path/to/TOMC/plugins/claude-code&quot;
 </code></pre>
 <p>Copy <a href="https://github.com/ZipengWu365/TOMC/blob/main/plugins/mcp/tomc.workbuddy.json">the WorkBuddy template</a> and replace <strong>both</strong> absolute-path placeholders: the runtime directory and its <code>src/server.py</code> file. Windows JSON paths can use forward slashes, such as <code>C:/Tools/TOMC/plugins/claude-code</code>. If UV is outside PATH, replace <code>command</code> with its actual executable path. Keep the checkout in place and update the two paths after moving it.</p>
 <h2 id="add-the-server">Add the server</h2>
-<p>Open the sidebar <strong>插件 → MCP 服务器 → 配置 MCP</strong> (Plugins → MCP servers → Configure MCP), and merge <code>mcpServers.tomc</code> into the JSON while preserving other servers. The <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide">official WorkBuddy guide</a> also documents these file locations:</p>
+<p>Open the sidebar <strong>Plugins → MCP servers → Configure MCP</strong>, and merge <code>mcpServers.tomc</code> into the JSON while preserving other servers. The <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide">official WorkBuddy guide</a> also documents these file locations:</p>
 <table>
 <thead>
 <tr>
@@ -370,9 +325,9 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </tbody>
 </table>
 <p>Here <code>~</code> means your home directory. After saving, inspect the server status; the guide uses green for a successful connection and red for a configuration or launch error. The template explicitly selects <code>stdio</code>, supported in the <a href="https://open.workbuddy.cn/docs/connector">official connector reference</a>.</p>
-<p>As an alternative, install <code>.[mcp]</code> from current TOMC source and run <code>python -m tomc setup --client workbuddy</code>. This prints configuration for that Python environment; it does not edit WorkBuddy settings. Add <code>--store /absolute/path/to/tomc-memory.sqlite3</code> to select a database. The <code>workbuddy</code> alias is a current-source addition; older ZIP/MCPB previews may not contain it. Update the source or use the UV template. <code>--link</code> remains Cursor-only.</p>
+<p>As an alternative, install <code>.[mcp]</code> from TOMC source and run <code>python -m tomc setup --client workbuddy --write</code>. It merges the entry for that Python environment into <code>~/.workbuddy/mcp.json</code> after saving a timestamped backup, keeps other servers and changes nothing when run again; add <code>--config &lt;project&gt;/.workbuddy/mcp.json</code> for a project file. Without <code>--write</code> it only prints the configuration. Add <code>--store /absolute/path/to/tomc-memory.sqlite3</code> to select a database. <code>--link</code> remains Cursor-only. After restarting WorkBuddy, check for twelve tools and say <strong>Try TOMC Memory</strong>.</p>
 <h2 id="tools-storage-and-feedback">Tools, storage and feedback</h2>
-<p><code>prepare_context</code> prepares supplied history without saving it. The optional notebook tools are <code>remember_memory</code>, <code>recall_memory</code>, <code>list_memories</code> and <code>forget_memory</code>. Save only explicitly authorized text and delete only the requested notebook.</p>
+<p>0.3.1 has twelve tools. <code>try_tomc</code> runs a built-in sample. <code>prepare_context</code> prepares supplied history; neither it nor <code>recall_memory</code> saves its result unless you run <code>tomc settings --save-mcp-results on</code>. The notebook tools are <code>remember_memory</code>, <code>recall_memory</code>, <code>list_memories</code> and <code>forget_memory</code>; <code>erase_all_memory</code> deletes everything after confirmation. The status and library tools are <code>get_status</code>, <code>get_usage_stats</code>, <code>list_contexts</code>, <code>get_context</code> and <code>make_handoff</code>. Save only explicitly authorized text and delete only the requested notebook.</p>
 <p>Notebooks default to plaintext SQLite at <code>~/.tomc/memory.sqlite3</code>. For the UV template, merge this field alongside <code>command</code> and <code>args</code> to choose a different file:</p>
 <pre><code class="language-json">{
   &quot;env&quot;: {&quot;TOMC_MEMORY_PATH&quot;: &quot;/absolute/path/to/tomc-memory.sqlite3&quot;}

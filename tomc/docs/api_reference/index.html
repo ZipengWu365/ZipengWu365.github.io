@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -378,7 +334,7 @@ response = client.chat.completions.create(
 python -m pip install -e '.[tokenizers]'
 python examples/api_context.py --tokenizer tiktoken:cl100k_base
 </code></pre>
-<p>For the README's six-line migration history and 64-token lexical memory budget, the identical system/task framing yields 138 → 90 message-content tokens under the lexical estimate, or 147 → 108 under <code>cl100k_base</code>. Both paths count instructions and the task as well as history/memory text. Neither includes provider chat framing, tool schemas or hidden tokens. This synthetic example demonstrates request-text reduction; it is not billed usage or a general saving rate. The generated <code>messages</code> payload replaces the original history in the next request.</p>
+<p>For the six-line migration history in <code>examples/api_context.py</code> and its 64-token lexical memory budget, the identical system/task framing yields 138 → 90 message-content tokens under the lexical estimate, or 147 → 108 under <code>cl100k_base</code>. Both paths count instructions and the task as well as history/memory text. Neither includes provider chat framing, tool schemas or hidden tokens. This synthetic example demonstrates request-text reduction; it is not billed usage or a general saving rate. The generated <code>messages</code> payload replaces the original history in the next request.</p>
 <p>For local notebooks, see <a href="../assistant_setup/">assistant setup</a>.</p>
 <h2 id="prepare-every-turn-from-original-history">Prepare every turn from original history</h2>
 <p>Call <code>prepare_context</code> inside your request loop. Each call currently parses and compiles the supplied history again; it has no result cache or incremental compiler. When one conversation keeps every context it was given, <code>tomc.incremental.ContextUpdates(budget, max_chars=None).prepare(history, task)</code> sends the first context in full. Later calls send a short note when the source is unchanged, or only the lines shown earlier that now read differently or were deleted, and newly relevant lines, each with its headings. A full replacement is sent when compiled records change or the update would exceed 60% of a full context. <code>MemoryStore</code> preserves submitted records and also recompiles on recall. Keep original evidence separately: an item omitted for one task may be needed for a later task. Do not replace your stored history with <code>prepared.prompt</code>.</p>

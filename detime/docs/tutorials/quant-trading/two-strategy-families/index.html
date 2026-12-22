@@ -620,11 +620,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
             
             <li class="nav-item" data-bs-level="1"><a href="#detime-quant-strategy-lab-two-concrete-strategy-families" class="nav-link">DeTime Quant Strategy Lab: Two Concrete Strategy Families</a>
               <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="2"><a href="#1-trend-following-strategy" class="nav-link">1. Trend-Following Strategy</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-trend-following-strategy" class="nav-link">1. Trend-Following Strategy</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-oscillation-residual-reversion-strategy" class="nav-link">2. Oscillation / Residual-Reversion Strategy</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-oscillation-residual-reversion-strategy" class="nav-link">2. Oscillation / Residual-Reversion Strategy</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -660,7 +660,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 two complete trading systems. Each system has signal generation, position
 sizing, a next-bar backtest, order records, round-trip trades, and buy/sell
 charts.</p>
-<h2 id="1-trend-following-strategy">1. Trend-Following Strategy</h2>
+<h2 id="section-1-trend-following-strategy"><span id="1-trend-following-strategy">1. Trend-Following Strategy</span></h2>
 <p>Use this when the decomposed trend is strong.</p>
 <p>Model:</p>
 <pre><code class="language-text">log(price) = trend + cycle + residual
@@ -681,7 +681,7 @@ long_exit =
 <p>The trend creates the signal. Cycle and residual do not replace the signal;
 they control timing and overextension. Volume decomposition is used as a
 participation filter, not as a raw-volume threshold.</p>
-<h2 id="2-oscillation-residual-reversion-strategy">2. Oscillation / Residual-Reversion Strategy</h2>
+<h2 id="section-2-oscillation-residual-reversion-strategy"><span id="2-oscillation-residual-reversion-strategy">2. Oscillation / Residual-Reversion Strategy</span></h2>
 <p>Use this when the decomposed trend is weak.</p>
 <p>Trading logic:</p>
 <pre><code class="language-text">weak_trend = abs(trend_strength) &lt;= max_abs_trend_strength

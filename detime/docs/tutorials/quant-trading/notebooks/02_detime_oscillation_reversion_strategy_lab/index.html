@@ -701,15 +701,15 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </tbody>
 </table>
 <h2 id="executed-notebook">Executed Notebook</h2>
-<p>这篇只做震荡恢复。假设最近窗口里趋势不强，价格主要围绕 <code>trend + cycle</code> 波动。</p>
-<p>策略逻辑：</p>
+<p>This example models mean reversion in a range-bound market. It assumes a weak trend over the recent window, with prices fluctuating around the level implied by <code>trend + cycle</code>.</p>
+<p><strong>Strategy rules</strong></p>
 <ol>
-<li>先用 <code>abs(trend_strength)</code> 判断是否是弱趋势/震荡环境。</li>
-<li><code>fair value = exp(trend + cycle)</code>。</li>
-<li><code>residual_z &lt; -entry_z</code>：价格低于当前趋势+周期结构，做多或买入。</li>
-<li><code>residual_z &gt; entry_z</code>：价格高于当前趋势+周期结构，卖出或做空。</li>
-<li>回到 <code>residual_z ≈ 0</code> 附近退出。</li>
-<li>信号在第 t 根 bar 结束后生成，回测用下一根 bar 的开盘价成交。</li>
+<li>Use <code>abs(trend_strength)</code> to check whether the market is weakly trending or range-bound.</li>
+<li>Estimate fair value as <code>exp(trend + cycle)</code>.</li>
+<li>When <code>residual_z &lt; -entry_z</code>, the price is below fair value. The strategy buys or opens a long position.</li>
+<li>When <code>residual_z &gt; entry_z</code>, the price is above fair value. The strategy sells or opens a short position.</li>
+<li>Exit when <code>residual_z</code> returns to approximately zero.</li>
+<li>Generate the signal at the close of bar <code>t</code>. The backtest fills the order at the next bar’s opening price.</li>
 </ol>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [1]</div>

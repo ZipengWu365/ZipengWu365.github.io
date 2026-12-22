@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="author" content="Zipeng Wu">
+        <link rel="canonical" href="https://zipengwu.me/tomc/docs/release_notes_0.3.1/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>TOMC Memory 0.3.1 release notes - TOMC Memory</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
+    <meta name="description" content="TOMC Memory 0.3.1 release notes - TOMC Memory: TOMC Memory documentation and practical guides by Zipeng Wu.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://zipengwu.me/tomc/docs/release_notes_0.3.1/#article", "url": "https://zipengwu.me/tomc/docs/release_notes_0.3.1/", "headline": "TOMC Memory 0.3.1 release notes - TOMC Memory", "mainEntityOfPage": "https://zipengwu.me/tomc/docs/release_notes_0.3.1/", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://zipengwu.me/#person", "name": "Zipeng Wu", "url": "https://zipengwu.me/"}}</script>
+</head>
+
+    <body>
+<nav class="domain-project-nav" aria-label="Research projects and articles">
+  <a href="/">Zipeng Wu</a><a href="/software.html">Projects</a>
+  <a href="/articles/">Articles</a><a href="/EchoTime/">EchoTime</a>
+  <a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a>
+</nav>
+<style>
+.domain-project-nav{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;
+max-width:1320px;margin:0 auto 1rem;padding:.8rem 1rem;
+border-bottom:1px solid #d7dfe6;font-size:.9rem;line-height:1.5}
+.domain-project-nav a{color:#0f6680;text-decoration:none}
+.domain-project-nav a:hover,.domain-project-nav a:focus-visible{text-decoration:underline}
+.domain-project-nav a:focus-visible{outline:2px solid #c98a00;outline-offset:3px}
+/* Accommodate Bootstrap 5 utility navigation and the upstream DeTime theme. */
+.navbar.fixed-top>.container{min-width:0;max-width:100%}
+.navbar.fixed-top #navbar-collapse{min-width:0;max-width:100%;flex-wrap:wrap}
+.navbar.fixed-top #navbar-collapse>.navbar-nav:first-child{
+min-width:0;max-width:100%;flex-wrap:wrap}
+.navbar.fixed-top #navbar-collapse>.navbar-nav.ms-md-auto{
+display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
+@media(min-width:992px){
+ .navbar.fixed-top #navbar-collapse>.navbar-nav:first-child{flex:1 1 auto}
+ .navbar.fixed-top #navbar-collapse>.navbar-nav>li{min-height:44px}
+ .navbar.fixed-top #navbar-collapse>.navbar-nav>li>.nav-link{
+ min-height:44px;padding:.55rem .65rem}
+ .navbar.fixed-top #navbar-collapse>.navbar-nav.ms-md-auto{margin-left:auto!important}
+}
+@media(max-width:991.98px){
+ .navbar.fixed-top #navbar-collapse{overflow-x:hidden}
+ .navbar.fixed-top #navbar-collapse>.navbar-nav.ms-md-auto{
+ margin-left:0!important;align-items:stretch}
+ .navbar.fixed-top #navbar-collapse .dropdown-menu{
+ min-width:0!important;max-width:100%!important;width:100%;
+ grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box}
+ .navbar.fixed-top #navbar-collapse .dropdown-item{
+ white-space:normal;overflow-wrap:anywhere}
+}
+</style>
+
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">TOMC Memory</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Install</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../assistant_plugin/" class="dropdown-item">Assistant plugins</a>
+</li>
+
+<li>
+    <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
+</li>
+
+<li>
+    <a href="../macos_usage/" class="dropdown-item">macOS</a>
+</li>
+
+<li>
+    <a href="../assistant_setup/" class="dropdown-item">Manual MCP setup</a>
+</li>
+
+<li>
+    <a href="../cursor_trae/" class="dropdown-item">Cursor and TRAE</a>
+</li>
+
+<li>
+    <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
+</li>
+
+<li>
+    <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Guides</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../quickstart/" class="dropdown-item">Quickstart</a>
+</li>
+
+<li>
+    <a href="../usage_tips/" class="dropdown-item">Usage tips</a>
+</li>
+
+<li>
+    <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
+</li>
+
+<li>
+    <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
+</li>
+
+<li>
+    <a href="../model_context_limits_20261012/" class="dropdown-item">Model context limits</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../api_reference/" class="dropdown-item">Python API</a>
+</li>
+
+<li>
+    <a href="../method/" class="dropdown-item">Method</a>
+</li>
+
+<li>
+    <a href="../architecture/" class="dropdown-item">Architecture</a>
+</li>
+
+<li>
+    <a href="../comparison_with_llmlingua/" class="dropdown-item">LLMLingua comparison</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Research</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../paper_scope/" class="dropdown-item">Paper scope</a>
+</li>
+
+<li>
+    <a href="../readers_and_agents/" class="dropdown-item">Readers and agent hosts</a>
+</li>
+
+<li>
+    <a href="../paper_results/" class="dropdown-item">Paper results</a>
+</li>
+
+<li>
+    <a href="../claims_and_limitations/" class="dropdown-item">Claims and limitations</a>
+</li>
+
+<li>
+    <a href="../reproducibility/" class="dropdown-item">Reproducibility</a>
+</li>
+
+<li>
+    <a href="../data_and_license/" class="dropdown-item">Data and licensing</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Validation</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../platform_checks/" class="dropdown-item">Platform checks</a>
+</li>
+
+<li>
+    <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
+</li>
+
+<li>
+    <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
+</li>
+
+<li>
+    <a href="../linux_validation/" class="dropdown-item">Linux installation</a>
+</li>
+
+<li>
+    <a href="../deepseek_harness_validation_20261029/" class="dropdown-item">DeepSeek Harness validation</a>
+</li>
+
+<li>
+    <a href="../validation/" class="dropdown-item">Validation record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Project</a>
+                                <ul class="dropdown-menu">
+
+<li>
+    <a href="../legacy_extensions/" class="dropdown-item">Legacy compatibility</a>
+</li>
+
+<li>
+    <a href="../huggingface_space/" class="dropdown-item">Hugging Face Space</a>
+</li>
+
+<li>
+    <a href="../traffic_metrics/" class="dropdown-item">Repository traffic</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/ZipengWu365/TOMC" class="nav-link">ZipengWu365/TOMC</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+
+            <li class="nav-item" data-bs-level="1"><a href="#tomc-memory-031-release-notes" class="nav-link">TOMC Memory 0.3.1 release notes</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#weekly-report-card" class="nav-link">Weekly report card</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#desktop-cat" class="nav-link">Desktop cat</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#demo-page" class="nav-link">Demo page</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#ai-amnesia-stories" class="nav-link">AI amnesia stories</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#unchanged" class="nav-link">Unchanged</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#upgrade" class="nav-link">Upgrade</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="tomc-memory-031-release-notes">TOMC Memory 0.3.1 release notes</h1>
+<p>2026-10-31 · release tag <code>v0.3.1-preview.1</code></p>
+<p>0.3.1 is about the interface: the cat shows what it saved without a click, money is always labelled as an estimate, the demo page opens on a real result, and there is a weekly card you can share. Compression rules and the MCP tools are the same as in 0.3.0, and the paper's compiler kernel is unchanged. For 0.3.0, see the <a href="../release_notes_0.3.0/">0.3.0 release notes</a>.</p>
+<h2 id="weekly-report-card">Weekly report card</h2>
+<ul>
+<li><strong>Where to find it.</strong> <strong>Weekly report</strong> is in the cat's right-click menu, on the dashboard and on the analysis page. It draws the last 7 days as one image: estimated tokens not sent, a 7-day bar chart and a few small figures.</li>
+<li><strong>What you can do with it.</strong> Copy it, or save it as PNG in portrait (1080×1350) or landscape (1200×630). From a terminal, run <code>tomc share-card</code>.</li>
+<li><strong>Nothing leaves your computer.</strong> The image is made locally and is not uploaded. It never shows chat names, folders, prompts or ids.</li>
+<li><strong>Honest numbers.</strong></li>
+<li>Every figure carries "≈" or "estimate".</li>
+<li>The footer always says "Context estimate, not a bill or quota saving", and this cannot be turned off.</li>
+<li>Money is hidden when no price is known.</li>
+<li>Under 5 usable records the card says "too few samples" instead of a percentage.</li>
+<li>A week with no saving says so.</li>
+<li>Demo data carries a watermark.</li>
+<li>See <a href="../share_card/">Weekly report card</a>.</li>
+</ul>
+<h2 id="desktop-cat">Desktop cat</h2>
+<ul>
+<li><strong>Today's saving is always on show.</strong> A small "Today −82K" label sits under the cat, and the idle cat is no longer faded. With no saving today the label is hidden, never shown as 0.</li>
+<li><strong>The cat grows with what it saves.</strong> Its four forms now follow your estimated total saving: about 100K, 1M and 10M tokens. A form once reached is kept, even if a later request adds context, and a short bubble says when it grows. Before, the form followed the length of each single context, so most people never saw it change. The length of each context now only sets how much paper flies in that one animation, and the analysis chart calls those length bands, not stages.</li>
+<li><strong>Clearer bubble.</strong> After a preparation, "Saved" is the one big number, with the context size in small print, and the cat smiles when it saved something.</li>
+<li><strong>Money is labelled as an estimate everywhere.</strong></li>
+<li>Amounts read "≈ $x at list price (estimate)".</li>
+<li>The tooltip says "Not a bill; less with caching or a subscription".</li>
+<li>The dashboard and the pricing page now use the same calculation and wording.</li>
+<li><strong>No internal codes on screen.</strong> Codes such as <code>short_history</code> are now plain sentences, and an unknown code reads "Sent unchanged". The dashboard's three technical status lines are now one dot and one sentence.</li>
+<li><strong>Smaller fixes.</strong></li>
+<li>Quit is last in the menu.</li>
+<li>Chats with no title show as "Untitled chat", never an id.</li>
+<li>The new-session notice appears once.</li>
+<li>When data cannot be read, stale per-model amounts and the chart are cleared.</li>
+<li>English labels no longer get cut off.</li>
+<li><strong>Colour.</strong> The macOS accent is the brand green instead of system blue.</li>
+</ul>
+<h2 id="demo-page">Demo page</h2>
+<ul>
+<li><strong>Dark mode.</strong> The brand and tabs are readable when the system is in dark mode.</li>
+<li><strong>Language and header.</strong> Chinese by default with an English switch, plus a header with the cat and "When a fact changes, only the latest version comes back."</li>
+<li><strong>It opens on a live result.</strong> The page runs the same 120-day sample as <code>tomc try</code> (budget 200).</li>
+<li>The first line is one large number: "6,015 fewer tokens (−96%) · estimate".</li>
+<li>It counts the whole request (instructions, question and memory), which is stricter than the history-only −97% that <code>tomc try</code> prints.</li>
+<li><strong>Side by side.</strong> A two-column strip shows the original lines that were kept next to what the model receives, each with its source line number.</li>
+<li><strong>Plain signs.</strong> Reductions always use "−"; an increase is called an increase.</li>
+<li><strong>Tour.</strong> It now opens on an example that compresses. The old 31 → 36 example moved to a "Limits: very short chats" note.</li>
+<li><strong>Footer and phones.</strong> The footer shows the installed version, and the page no longer scrolls sideways on a phone.</li>
+</ul>
+<h2 id="ai-amnesia-stories">AI amnesia stories</h2>
+<ul>
+<li><strong>New forms.</strong> There is a discussion form and an issue form for stories where an AI got a changed fact wrong in a long chat. Submitting requires ticking "I removed private content".</li>
+<li><strong>Stories become credited tests.</strong> Good stories are rewritten as synthetic examples in <code>examples/amnesia/</code> with a regression test, credited to the person who sent them.</li>
+<li><strong>Honest labels.</strong> Each one is marked "self-reported, not reproduced" or "reproduced (with command)". These stories are self-selected, so they are never used to estimate how often AIs forget.</li>
+</ul>
+<h2 id="unchanged">Unchanged</h2>
+<ul>
+<li>Compression, the latest-value rules, the twelve MCP tools and save-nothing-by-default are the same as in 0.3.0.</li>
+<li>The 0.3.0 numbers (stale-value benchmark, <code>tomc try</code>) still hold, and the <a href="../evidence/">evidence page</a> is unchanged.</li>
+</ul>
+<h2 id="upgrade">Upgrade</h2>
+<ul>
+<li><strong>Plugins.</strong></li>
+<li>Claude Code: update with <code>/plugin</code> and start a new session.</li>
+<li>Codex: download the 0.3.1 ZIP and rerun its installer.</li>
+<li>Claude Desktop: install the 0.3.1 <code>.mcpb</code>.</li>
+<li><strong>Desktop cat.</strong> Restart the cat once.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

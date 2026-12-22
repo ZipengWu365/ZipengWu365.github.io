@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="./" class="dropdown-item active" aria-current="page">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -284,7 +240,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                             </a>
                         </li>
                             <li class="nav-item">
-                                <a rel="prev" href="../assistant_plugin_zh/" class="nav-link">
+                                <a rel="prev" href="../assistant_plugin/" class="nav-link">
                                     <i class="fa fa-arrow-left"></i> Previous
                                 </a>
                             </li>
@@ -340,10 +296,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#chinese-quickstart" class="nav-link">Chinese quickstart</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
               </ul>
             </li>
         </ul>
@@ -352,8 +304,8 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                     <div class="col-md-9" role="main">
 
 <h1 id="tomc-desktop-companion-beta">TOMC desktop companion (beta)</h1>
-<p><a href="#chinese-quickstart">中文速查</a> · <a href="../macos_usage/">macOS details</a> · <a href="../assistant_plugin/">Install the assistant plugins</a></p>
-<p>The desktop companion is a small cat on your screen. It shows how many tokens TOMC has saved,
+<p><a href="../macos_usage/">macOS details</a> · <a href="../assistant_plugin/">Install the assistant plugins</a></p>
+<p>The desktop companion is a small cat on your screen. It shows how many tokens TOMC has removed (an estimate),
 what they are worth at each model's listed input price, and which conversations they came from.
 It also keeps the contexts TOMC prepared, organized by your original conversation names, so you can
 copy a continuation prompt for another assistant or move a context to another computer.</p>
@@ -427,7 +379,9 @@ use the gateway.</p>
 local <code>TOMC.app</code> from this checkout; automatic request processing is not available on macOS yet.</p>
 <h2 id="using-the-cat">Using the cat</h2>
 <ul>
-<li><strong>Click the cat</strong> to see tokens saved, money saved per model and the last 14 days. Choose today,
+<li><strong>The label under the cat</strong> shows today's estimated saving, such as "Today −82K". It is hidden
+  on days with no saving.</li>
+<li><strong>Click the cat</strong> to see estimated tokens removed, their value at each model's listed input price and the last 14 days. These are estimates, not your bill. Choose today,
   the last seven days or all time.</li>
 <li><strong>Analysis ›</strong> opens a report: savings per conversation and per kind of work, a ranked table, how
   requests were handled, how much each compression removed, context lengths and 30 days of savings.</li>
@@ -435,8 +389,12 @@ local <code>TOMC.app</code> from this checkout; automatic request processing is 
   saved context with copy, export, rename and delete, and import of a package from another computer.</li>
 <li><strong>Right-click the cat</strong> for the menu. To quit, hover over the cat and click the <strong>×</strong> on its head,
   or choose <strong>Quit TOMC</strong>. Closing other windows never quits the cat; it restarts at sign-in.</li>
+<li><strong>Weekly report</strong> (menu, dashboard or analysis page) draws the last 7 days as an image you can
+  copy or save. It is made on your computer and never uploaded; see <a href="../share_card/">Weekly report card</a>.</li>
 </ul>
-<p>The cat grows through four stages with the length of the contexts it has compressed.</p>
+<p>The cat grows through four stages as your estimated total saving passes about 100K, 1M and 10M
+tokens, and a stage once reached is kept. A short bubble says when it grows. The length of each
+context only changes how much paper flies in that one animation.</p>
 <h2 id="what-to-expect">What to expect</h2>
 <p>Savings appear only for requests TOMC actually shortens. Codex and Claude Code manage much of their
 context themselves, short histories already fit, and some content formats are not supported yet;
@@ -446,10 +404,18 @@ input price.</p>
 <h2 id="your-data-and-privacy">Your data and privacy</h2>
 <ul>
 <li>Statistics, saved contexts and settings stay in <code>%USERPROFILE%\.tomc\memory.sqlite3</code>
-  (<code>~/.tomc</code> on macOS). Turn off context recording, or TOMC for one conversation, in
-  <strong>All records › Settings and connections</strong>.</li>
-<li>The gateway listens on <code>127.0.0.1</code> only. Request bodies and sign-in headers are forwarded in memory
-  and never written to disk.</li>
+  (<code>~/.tomc</code> on macOS), an owner-only file. Turn off context recording, or TOMC for one
+  conversation, in <strong>All records › Settings and connections</strong>. The first start shows a one-time
+  privacy notice.</li>
+<li>The gateway listens on <code>127.0.0.1</code> only. Full request bodies and sign-in headers are forwarded in
+  memory and never written to disk. While <strong>Save context records</strong> is on (the default), it keeps the
+  compressed old conversation and your latest message, with common secrets replaced by
+  <code>[REDACTED]</code>, for 30 days (<code>tomc settings --retention-days N</code>). With the switch off, no
+  conversation text from the gateway reaches the disk. It always records request metadata (IDs,
+  model names, token counts, times).</li>
+<li><strong>Erase all records…</strong> next to the switches deletes notebooks, saved contexts, replay data and
+  request and session metadata (<code>tomc erase-all --yes</code> does the same). Numeric statistics stay.
+  Details: <a href="https://github.com/ZipengWu365/TOMC/blob/main/SECURITY.md">Security and privacy</a>.</li>
 <li><strong>Send anonymous feedback</strong> in the analysis report shows the complete report first. It contains
   kinds of work (coding, writing, papers …) and numbers only: no conversation names, content,
   folders or IDs. It is submitted only when you confirm it on GitHub, as a public pull request
@@ -463,23 +429,19 @@ The previous copy is kept in <code>%USERPROFILE%\.codex\tomc\archive</code>. An 
 <pre><code class="language-powershell">py scripts\install_windows_companion.py --uninstall &quot;&lt;receipt path&gt;&quot;
 </code></pre>
 <p>This restores the Codex and Claude Code settings it changed, stops the cat and the gateway, and
-removes the shortcuts and the programs it installed. If you have edited those settings since, it
-stops and says so instead of overwriting your changes. Your data in <code>.tomc</code> is kept. Receipts are
-under <code>%USERPROFILE%\.codex\tomc\archive\windows-install-*</code>.</p>
-<h2 id="chinese-quickstart">Chinese quickstart</h2>
-<p>桌面小猫显示 TOMC 节省了多少 token、按各模型输入价值多少钱、来自哪些对话，并按原对话名整理压缩后的上下文，可以复制接续提示词交给别的 Agent，或导出到另一台电脑。Windows 上还可以开启自动请求处理：本机网关在请求发出前压缩 Codex 和 Claude Code 中符合条件的旧历史。macOS 暂不支持自动请求处理。</p>
-<p>Windows 安装（需要 Python 3.10+ 和本仓库）：</p>
-<pre><code class="language-powershell">git clone https://github.com/ZipengWu365/TOMC.git
-cd TOMC
-py scripts\install_windows_companion.py                      # 只预览，不做任何修改
-py scripts\install_windows_companion.py --install            # 安装小猫
-py scripts\install_windows_companion.py --install --gateway  # 小猫 + 自动请求处理
+removes the shortcuts and the programs it installed. Files nobody has touched since installation go
+back to their exact backup; if Codex or Claude Code edited them since, only TOMC Memory's keys are
+removed and everything else stays. Running it twice is safe (<code>already_restored</code>). Your data in
+<code>.tomc</code> is kept.</p>
+<p>If the gateway stops (process killed, sign-in startup disabled), Codex and Claude Code still point
+at it and their requests fail. Point them back at their providers; this works with TOMC Memory
+stopped:</p>
+<pre><code class="language-powershell">py -m tomc restore-direct                                 # from an environment with TOMC installed
+py scripts\install_windows_companion.py --restore-direct  # or from the checkout
 </code></pre>
-<p>开启自动请求处理后，退出并重新打开 Codex 和 Claude Code。Codex 需要用 ChatGPT 登录（暂不支持 API key 方式）；<code>--hosts claude</code> 只接入 Claude Code。安装会打印回执路径，卸载时用：</p>
-<pre><code class="language-powershell">py scripts\install_windows_companion.py --uninstall &quot;&lt;回执路径&gt;&quot;
-</code></pre>
-<p>卸载会恢复它改过的 Codex / Claude Code 设置、移除快捷方式和安装的程序，保留 <code>.tomc</code> 里的数据；如果之后你手动改过这些设置，它会停下来说明，不覆盖你的修改。macOS 安装见 <a href="../macos_usage/#desktop-companion-beta-macos">macOS 说明</a>。</p>
-<p>使用：点小猫看节省的 token 和钱；「分析报告 ›」看各对话和工作类型的节省；「全部记录 ›」管理上下文。退出请把鼠标移到小猫上，点猫头上的 ×，或右键选「退出 TOMC」；关闭其他窗口不会退出小猫。数据都保存在本机；「匿名提交反馈」只提交工作类型和数字，提交前会先给你看完整内容。</p></div>
+<p>The Start menu also has <strong>TOMC Memory - Restore direct connection</strong> (installed with <code>--gateway</code>).
+Then quit and reopen Codex and Claude Code. Receipts are
+under <code>%USERPROFILE%\.codex\tomc\archive\windows-install-*</code>.</p></div>
             </div>
         </div>
 

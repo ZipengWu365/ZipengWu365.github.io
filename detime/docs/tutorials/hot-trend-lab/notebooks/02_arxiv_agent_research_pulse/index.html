@@ -624,23 +624,23 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-define-query-pulses" class="nav-link">1. Define query pulses</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-define-query-pulses" class="nav-link">1. Define query pulses</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-fetch-monthly-topic-counts" class="nav-link">2. Fetch monthly topic counts</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-fetch-monthly-topic-counts" class="nav-link">2. Fetch monthly topic counts</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-source-audit" class="nav-link">3. Source audit</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-source-audit" class="nav-link">3. Source audit</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-decompose-topic-counts" class="nav-link">4. Decompose topic counts</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-decompose-topic-counts" class="nav-link">4. Decompose topic counts</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-editorial-ranking" class="nav-link">5. Editorial ranking</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-editorial-ranking" class="nav-link">5. Editorial ranking</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -652,7 +652,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-event-like-months" class="nav-link">6. Event-like months</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-event-like-months" class="nav-link">6. Event-like months</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -660,7 +660,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#7-article-outline-template" class="nav-link">7. Article outline template</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-article-outline-template" class="nav-link">7. Article outline template</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -737,7 +737,7 @@ def save_table(df, name):
 
 </div>
 
-<h2 id="1-define-query-pulses">1. Define query pulses</h2>
+<h2 id="section-1-define-query-pulses"><span id="1-define-query-pulses">1. Define query pulses</span></h2>
 <p>The queries below are deliberately explicit. Adjust them when the arXiv API parser or field syntax requires a stricter expression.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -818,7 +818,7 @@ pd.DataFrame([{&quot;topic&quot;: k, &quot;query&quot;: v} for k, v in topic_que
 </div>
 </div>
 
-<h2 id="2-fetch-monthly-topic-counts">2. Fetch monthly topic counts</h2>
+<h2 id="section-2-fetch-monthly-topic-counts"><span id="2-fetch-monthly-topic-counts">2. Fetch monthly topic counts</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
 
@@ -995,7 +995,7 @@ counts.head(12)
 </div>
 </div>
 
-<h2 id="3-source-audit">3. Source audit</h2>
+<h2 id="section-3-source-audit"><span id="3-source-audit">3. Source audit</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [4]</div>
 
@@ -1103,7 +1103,7 @@ audit
 </div>
 </div>
 
-<h2 id="4-decompose-topic-counts">4. Decompose topic counts</h2>
+<h2 id="section-4-decompose-topic-counts"><span id="4-decompose-topic-counts">4. Decompose topic counts</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
 
@@ -1242,7 +1242,7 @@ summary
 </div>
 </div>
 
-<h2 id="5-editorial-ranking">5. Editorial ranking</h2>
+<h2 id="section-5-editorial-ranking"><span id="5-editorial-ranking">5. Editorial ranking</span></h2>
 <p>A topic with both positive trend slope and high residual shock deserves a timely post. A topic with trend but low residual is better for an evergreen explainer.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [6]</div>
@@ -1465,7 +1465,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="6-event-like-months">6. Event-like months</h2>
+<h2 id="section-6-event-like-months"><span id="6-event-like-months">6. Event-like months</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [9]</div>
 
@@ -1788,7 +1788,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="7-article-outline-template">7. Article outline template</h2>
+<h2 id="section-7-article-outline-template"><span id="7-article-outline-template">7. Article outline template</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [11]</div>
 

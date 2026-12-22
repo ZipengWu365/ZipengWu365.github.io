@@ -1,3 +1,19 @@
 {
-  "/cv.html": "/"
+  "/cv.html": "/",
+  "/EchoTime/articles/time-series-similarity-guide.zh-CN.html": "/EchoTime/articles/time-series-similarity-guide.en.html",
+  "/tomc/docs/assistant_plugin_zh/": "/tomc/docs/assistant_plugin/",
+  "/tomc/docs/codex_retention_20261005_zh/": "/tomc/docs/codex_retention_20261005/",
+  "/tomc/docs/context_ownership_zh/": "/tomc/docs/context_ownership/",
+  "/tomc/docs/cursor_trae_zh/": "/tomc/docs/cursor_trae/",
+  "/tomc/docs/deepseek_harness_zh/": "/tomc/docs/deepseek_harness/",
+  "/tomc/docs/evidence_zh/": "/tomc/docs/evidence/",
+  "/tomc/docs/platform_checks_zh/": "/tomc/docs/platform_checks/",
+  "/tomc/docs/prompt_cache_20261017_zh/": "/tomc/docs/prompt_cache_20261017/",
+  "/tomc/docs/readers_and_agents_zh/": "/tomc/docs/readers_and_agents/",
+  "/tomc/docs/release_notes_0.3.0_zh/": "/tomc/docs/release_notes_0.3.0/",
+  "/tomc/docs/release_notes_0.3.1_zh/": "/tomc/docs/release_notes_0.3.1/",
+  "/tomc/docs/share_card_zh/": "/tomc/docs/share_card/",
+  "/tomc/docs/usage_tips_zh/": "/tomc/docs/usage_tips/",
+  "/tomc/docs/windows_installation_feedback_zh/": "/tomc/docs/windows_installation_feedback/",
+  "/tomc/docs/workbuddy_zh/": "/tomc/docs/workbuddy/"
 }

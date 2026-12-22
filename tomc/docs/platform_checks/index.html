@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -289,7 +245,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../platform_checks_zh/" class="nav-link">
+                                <a rel="next" href="../windows_installation_feedback/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -325,10 +281,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 
 <h1 id="platform-checks">Platform checks</h1>
 <p>Dated installation and model checks moved from the homepage. <a href="../validation/">Full validation record</a></p>
+<p><strong>Which version these checks cover.</strong> Every check on this page used the 0.1.0 assistant previews (preview.2 to preview.4, 2026-10-02 to 2026-10-04), when TOMC had five tools. Real model calls were made in Codex (Windows and macOS) and in Claude Code (Windows, VS Code extension). Linux checks made no model calls. 0.2.x and 0.3.0 have not had a full cross-platform rerun; 0.3.0 was checked with the automated test suite and a live MCP server start on macOS only. Cursor, TRAE and WorkBuddy tool calls, and Claude Desktop GUI installation, have not been verified on a real machine.</p>
 <p><strong>Windows preview.4 — 2026-10-04:</strong> the original release ZIP passed preflight and full native installation in the owner's personal Codex profile using the desktop-bundled CLI 0.160.0. The existing <code>gpt-6.1-sol</code> model called preparation, save and recall tools; a separate fresh chat recalled the correct values without receiving the history. No feature or MCP overrides were used. All five tools connected, host restart and exact test-notebook deletion passed, and the installation remains enabled. The default notebook database was empty before saving and after deleting the synthetic test notebook; its metadata changed. The GUI installation flow was not exercised. <a href="../validation/#windows-codex-preview4">Current acceptance record</a>.</p>
 <p>Earlier preview.3 checks covered isolated CLI 0.146.0/0.159.2 installation and direct tool calls. Preview.1 model trials used temporary MCP settings. Claude Desktop and Cursor have runtime checks only; their GUI acceptance remains pending.</p>
 <p>On <strong>2026-10-02</strong>, preview.2 installed and enabled as a native plugin on <strong>macOS 26.3 / arm64 with Codex CLI 0.159.2</strong>. The model called <code>prepare_context</code> and answered the snapshot example correctly; Chinese notes survived a process restart and were deleted after testing. The local browser demo also passed. This Mac initially lacked UV and had Python 3.9.6, so setup required a compatible runtime. Codex, Claude Desktop and Cursor GUI installation remain unvalidated. <a href="../macos_usage/">macOS setup, usage tips and uninstall</a> · <a href="../assistant_plugin/">Full installation guide</a> · <a href="../validation/">Dated validation</a> · <a href="https://github.com/ZipengWu365/TOMC/releases/download/v0.1.0-assistant-preview.3/tomc-memory-0.1.0.mcpb.sha256">Claude checksum</a> · <a href="https://github.com/ZipengWu365/TOMC/releases/download/v0.1.0-assistant-preview.3/tomc-memory-codex-0.1.0.zip.sha256">Codex checksum</a>.</p>
-<p>Fresh preview.2 downloads also passed <a href="../linux_validation/">Linux installation checks</a>: the Codex native plugin installed and connected all five tools, and the Claude bundle passed MCP runtime checks. These Linux checks made no model calls.</p>
+<p>Fresh preview.2 downloads also passed <a href="../linux_validation/">Linux installation checks</a>: the Codex native plugin installed and connected all five tools, and the Claude bundle passed MCP runtime checks. The test used Ubuntu 24.04.5, Codex CLI 0.159.0-alpha.12.1, temporary settings and a separate memory store. It covered the Claude <code>.mcpb</code> backend. It did not include GUI installation or model calls.</p>
 <p>Claude Code 2.1.287 in the VS Code extension, with Claude Opus 5.5, registered the preview.2 runtime; fresh sessions called <code>prepare_context</code>, <code>remember_memory</code>, <code>recall_memory</code> and <code>forget_memory</code>; see the <a href="../validation/">validation record</a>.</p></div>
             </div>
         </div>

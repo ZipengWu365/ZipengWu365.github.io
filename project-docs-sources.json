@@ -1,28 +1,24 @@
 {
   "tomc": {
     "repository": "ZipengWu365/TOMC",
-    "revision": "fd7758c5e3969bc41d3fa0cb4449a91ec8737a9b",
-    "source_commit_date": "2026-11-03T14:28:59Z",
+    "revision": "ddff2339aeda5cd17edea2100761d425af39f4f8",
+    "source_commit_date": "2026-12-22T14:25:04Z",
     "site_url": "https://zipengwu.me/tomc/docs/",
     "html_pages": [
       "api_reference/index.html",
       "architecture/index.html",
       "assistant_plugin/index.html",
-      "assistant_plugin_zh/index.html",
       "assistant_setup/index.html",
       "claims_and_limitations/index.html",
       "codex_retention_20261005/index.html",
-      "codex_retention_20261005_zh/index.html",
       "comparison_with_llmlingua/index.html",
       "context_ownership/index.html",
-      "context_ownership_zh/index.html",
       "cursor_trae/index.html",
-      "cursor_trae_zh/index.html",
       "data_and_license/index.html",
       "deepseek_harness/index.html",
       "deepseek_harness_validation_20261029/index.html",
-      "deepseek_harness_zh/index.html",
       "desktop_companion/index.html",
+      "evidence/index.html",
       "huggingface_space/index.html",
       "index.html",
       "legacy_extensions/index.html",
@@ -33,25 +29,22 @@
       "paper_results/index.html",
       "paper_scope/index.html",
       "platform_checks/index.html",
-      "platform_checks_zh/index.html",
       "prompt_cache_20261017/index.html",
-      "prompt_cache_20261017_zh/index.html",
       "quickstart/index.html",
       "readers_and_agents/index.html",
-      "readers_and_agents_zh/index.html",
+      "release_notes_0.3.0/index.html",
+      "release_notes_0.3.1/index.html",
       "reproducibility/index.html",
+      "share_card/index.html",
       "traffic_metrics/index.html",
       "usage_tips/index.html",
-      "usage_tips_zh/index.html",
       "validation/index.html",
       "windows_installation_feedback/index.html",
-      "windows_installation_feedback_zh/index.html",
-      "workbuddy/index.html",
-      "workbuddy_zh/index.html"
+      "workbuddy/index.html"
     ],
     "sitemap_url": "https://zipengwu.me/tomc/docs/sitemap.xml",
-    "source_config_sha256": "6241163d864d6f89387bb7cb4c27a083cd03647f4a8d6033b327c16758c3422e",
-    "output_bytes": 10928959
+    "source_config_sha256": "5bed55a059490c36e2790cd176a921a00f09500c3fcd7950f319c3cc04031efa",
+    "output_bytes": 10511474
   },
   "detime": {
     "repository": "systems-mechanobiology/DeTime",
@@ -163,6 +156,6 @@
     ],
     "sitemap_url": "https://zipengwu.me/detime/docs/sitemap.xml",
     "source_config_sha256": "d2a502b9a56aa42c316474590401fc7883eda5b659a14a43947956f6ec115639",
-    "output_bytes": 44668013
+    "output_bytes": 44673266
   }
 }

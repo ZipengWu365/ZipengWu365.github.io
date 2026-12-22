@@ -21,6 +21,8 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
+from english_docs import english_markdown
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://zipengwu.me"
@@ -125,8 +127,20 @@ def rewrite_markdown(text, relative, repository, revision, tracked, excluded):
     return "".join(chunk if index % 2 else rewrite_chunk(chunk) for index, chunk in enumerate(chunks))
 
 
+def numbered_sections(text):
+    # Bootstrap ScrollSpy passes the table-of-contents hash to querySelector.
+    # Keep the original fragment for bookmarks, and use a CSS-safe ID for the sidebar.
+    def heading(match):
+        level, fragment, label = match.groups()
+        return f'<h{level} id="section-{fragment}"><span id="{fragment}">{label}</span></h{level}>'
+
+    text = re.sub(r'<h([1-6]) id="([0-9][\w-]*)">(.*?)</h\1>', heading, text, flags=re.S)
+    return re.sub(r'href="#([0-9][\w-]*)" class="nav-link"',
+                  r'href="#section-\1" class="nav-link"', text)
+
+
 def augment_page(path, project):
-    text = path.read_text(encoding="utf-8")
+    text = numbered_sections(path.read_text(encoding="utf-8"))
     text = re.sub(r'(<body\b[^>]*>)', lambda match: match[1] + NETWORK_NAV, text, count=1)
     # The default MkDocs 404 is not an article or a canonical index target.
     if path.name == "404.html":
@@ -139,7 +153,7 @@ def augment_page(path, project):
             url = html.unescape(canonical[1])
             title = html.unescape(re.sub(r"<[^>]+>", "", title[1]))
             relative = path.relative_to(ROOT / project / "docs").as_posix()
-            language = "zh-CN" if "_zh/" in relative else "en"
+            language = "en"
             text = re.sub(r'<html lang="[^"]*"', '<html lang="' + language + '"', text, count=1)
             metadata = ""
             if not re.search(r'<meta\s+name="description"', text):
@@ -170,37 +184,27 @@ def build(project, source):
         config["nav"] = [
             {"Overview": "index.md"},
             {"Install": [{"Assistant plugins": "assistant_plugin.md"},
-                         {"Assistant plugins (中文)": "assistant_plugin_zh.md"},
                          {"Desktop companion": "desktop_companion.md"},
                          {"macOS": "macos_usage.md"}, {"Manual MCP setup": "assistant_setup.md"},
                          {"Cursor and TRAE": "cursor_trae.md"},
-                         {"Cursor and TRAE (中文)": "cursor_trae_zh.md"},
-                         {"WorkBuddy": "workbuddy.md"}, {"WorkBuddy (中文)": "workbuddy_zh.md"},
-                         {"DeepSeek Harness": "deepseek_harness.md"},
-                         {"DeepSeek Harness (中文)": "deepseek_harness_zh.md"}]},
+                         {"WorkBuddy": "workbuddy.md"},
+                         {"DeepSeek Harness": "deepseek_harness.md"}]},
             {"Guides": [{"Quickstart": "quickstart.md"}, {"Usage tips": "usage_tips.md"},
-                        {"Usage tips (中文)": "usage_tips_zh.md"},
                         {"Context ownership": "context_ownership.md"},
-                        {"Context ownership (中文)": "context_ownership_zh.md"},
                         {"Prompt caching": "prompt_cache_20261017.md"},
-                        {"Prompt caching (中文)": "prompt_cache_20261017_zh.md"},
                         {"Model context limits": "model_context_limits_20261012.md"}]},
             {"Reference": [{"Python API": "api_reference.md"}, {"Method": "method.md"},
                            {"Architecture": "architecture.md"},
                            {"LLMLingua comparison": "comparison_with_llmlingua.md"}]},
             {"Research": [{"Paper scope": "paper_scope.md"},
                           {"Readers and agent hosts": "readers_and_agents.md"},
-                          {"Readers and agent hosts (中文)": "readers_and_agents_zh.md"},
                           {"Paper results": "paper_results.md"},
                           {"Claims and limitations": "claims_and_limitations.md"},
                           {"Reproducibility": "reproducibility.md"},
                           {"Data and licensing": "data_and_license.md"}]},
             {"Validation": [{"Platform checks": "platform_checks.md"},
-                            {"Platform checks (中文)": "platform_checks_zh.md"},
                             {"Windows installation": "windows_installation_feedback.md"},
-                            {"Windows installation (中文)": "windows_installation_feedback_zh.md"},
                             {"Codex input comparison": "codex_retention_20261005.md"},
-                            {"Codex input comparison (中文)": "codex_retention_20261005_zh.md"},
                             {"Linux installation": "linux_validation.md"},
                             {"DeepSeek Harness validation": "deepseek_harness_validation_20261029.md"},
                             {"Validation record": "validation.md"}]},
@@ -211,6 +215,8 @@ def build(project, source):
     if project == "detime":
         # Maintenance diaries and social-sharing instructions stay in GitHub.
         config["exclude_docs"] = config.get("exclude_docs", "") + "\n/maintenance/**\n/research/sharing-kit.md\n"
+    # Exclude translations before MkDocs builds navigation, full-text search and sitemaps.
+    config["exclude_docs"] = config.get("exclude_docs", "") + "\n*_zh.md\n*.zh.md\n*.zh-CN.md\n"
     import pathspec
     excluded_spec = pathspec.PathSpec.from_lines("gitwildmatch", config.get("exclude_docs", "").splitlines())
     excluded = {path for path in tracked if path.startswith("docs/") and excluded_spec.match_file(path[5:])}
@@ -225,7 +231,10 @@ def build(project, source):
         for path in docs.glob("google*.html"):
             path.unlink()
         for path in docs.rglob("*.md"):
-            text = path.read_text(encoding="utf-8")
+            relative = path.relative_to(docs)
+            if excluded_spec.match_file(relative.as_posix()):
+                continue
+            text = english_markdown(project, relative, path.read_text(encoding="utf-8"))
             if details["old_url"]:
                 text = text.replace(details["old_url"], public_url)
             text = rewrite_markdown(text, path.relative_to(docs), details["repository"], revision, tracked, excluded)

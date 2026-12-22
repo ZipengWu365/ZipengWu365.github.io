@@ -701,14 +701,14 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </tbody>
 </table>
 <h2 id="executed-notebook">Executed Notebook</h2>
-<p>这篇只做一件事：用 DeTime 分解出来的 <code>trend</code> 直接产生交易信号。</p>
-<p>策略逻辑：</p>
+<p>This example uses the <code>trend</code> component from DeTime to generate trading signals.</p>
+<p><strong>Strategy rules</strong></p>
 <ol>
-<li><code>trend_slope &gt; 0</code> 且 <code>trend_strength</code> 足够强，说明进入上涨趋势状态。</li>
-<li><code>cycle_position</code> 不在过热区，避免在周期顶部追进去。</li>
-<li><code>residual_abs_z</code> 不过大，避免追到结构外的异常拉伸。</li>
-<li>如果有成交量分解，则用 <code>volume_trend_slope / volume_residual_z</code> 确认参与度。</li>
-<li>信号在第 t 根 bar 结束后生成，回测用下一根 bar 的开盘价成交。</li>
+<li>Identify an uptrend when <code>trend_slope &gt; 0</code> and <code>trend_strength</code> exceeds the threshold.</li>
+<li>Skip entries when <code>cycle_position</code> is near the top of the cycle.</li>
+<li>Skip entries with a large <code>residual_abs_z</code>, which signals an unusual departure from the fitted structure.</li>
+<li>When a volume decomposition is available, use <code>volume_trend_slope</code> and <code>volume_residual_z</code> to confirm market participation.</li>
+<li>Generate the signal at the close of bar <code>t</code>. The backtest fills the order at the next bar’s opening price.</li>
 </ol>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [1]</div>

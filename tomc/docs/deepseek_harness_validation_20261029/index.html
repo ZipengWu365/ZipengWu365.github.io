@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -431,9 +387,9 @@ System prompts, local paths, credentials, and unrelated runtime metadata are omi
 estimated memory tokens, 0% reduction</strong>. This verifies cross-session persistence
 and model use of recalled constraints; it provides no API savings claim and does
 not test long-history answer quality. DSH's own prompt/tool overhead is separate.</p>
-<p><img alt="DSH model saving the synthetic note" src="../assets/deepseek-harness/20261029-save.png" /></p>
-<p><img alt="New DSH session recalling all four facts" src="../assets/deepseek-harness/20261029-recall.png" /></p>
-<p><img alt="Follow-up checklist based on recalled constraints" src="../assets/deepseek-harness/20261029-checklist.png" /></p>
+<p><strong>Save.</strong> The first session wrote one entry to <code>dsh-live-20261029-cedar</code>. <a href="../assets/deepseek-harness/20261029-save.png">Original save screenshot</a></p>
+<p><strong>Recall.</strong> The second session recovered all four fields. The note did not specify which service used the port or which retry cases remained open. <a href="../assets/deepseek-harness/20261029-recall.png">Original recall screenshot</a></p>
+<p><strong>Follow-up.</strong> The model suggested verifying the service on port 4826, checking the public API for changes and completing the retry tests. It left the verification marker out of the three action items. <a href="../assets/deepseek-harness/20261029-checklist.png">Original checklist screenshot</a></p>
 <h2 id="repository-checks">Repository checks</h2>
 <p>50 focused Python tests passed, covering setup generation, MCP calls, delivery
 limits, and existing integrations. The strict documentation build and generated
@@ -443,7 +399,7 @@ been tested in this run.</p>
 <code>.[mcp]</code> from source, generated its own overlay, and passed the same real DSH
 bridge check. This checks the documented fresh-install path as well as the
 existing development environment.</p>
-<p><a href="../deepseek_harness/">Installation</a> · <a href="../deepseek_harness_zh/">中文安装说明</a></p></div>
+<p><a href="../deepseek_harness/">Installation</a></p></div>
             </div>
         </div>
 

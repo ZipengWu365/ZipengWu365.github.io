@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -324,10 +280,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">中文说明</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
               </ul>
             </li>
         </ul>
@@ -374,12 +326,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <li>Check that the collection step reports a successful collection and that <code>cumulative.json</code>, <code>stars.json</code> and the homepage update date refresh.</li>
 </ol>
 <p>The workflow is scheduled daily at <strong>06:23 UTC</strong>; scheduled runs can be delayed. It uses the read-only secret for read-only Traffic and repository metadata requests. GitHub's separate built-in Actions token commits the aggregate data, SVG badges, dated captions and updated release hashes to <code>main</code>. Branch rules must allow that write. A conflicting push fails rather than overwriting another change; rerun the workflow after such a failure.</p>
-<p>When the secret is missing, the workflow warns and retains the dated snapshot. Expired credentials, HTTP errors or malformed responses do not replace the saved counts with zero. A green workflow that says collection is not configured is not proof of a live refresh. The snapshot date remains visible so stale data is identifiable.</p>
-<h2 id="_1">中文说明</h2>
-<p>首页采用左侧 Star us、中间 TOMC 标志、右侧 Stars 与累计 Clones 并排的布局。两个数字徽章都由仓库内脚本生成，随每日任务更新。</p>
-<p>累计值按 UTC 日期汇总：同一天只记一次，新记录替换当天旧值；离开 GitHub 14 天窗口的旧日期仍永久保留。重复运行不会重复累加，GitHub 修正历史数据时累计值也会相应修正。</p>
-<p>首次 API 记录覆盖 2026-10-02 至 2026-10-15，合计 648 次，最早非零记录是 10 月 6 日。公开日期约为 10 月 10 日是作者回忆，未据此删除更早的记录。徽章表示已记录数据的累计克隆量；未采集到的更早历史、长期中断后过期的日期无法补算。因此不宣称已验证仓库创建以来的完整总量，也不把克隆解释为安装人数或实际使用人数。</p>
-<p>Actions secret <code>TRAFFIC_TOKEN</code> 限定 TOMC 的 <code>Administration: Read-only</code> 权限。每天 06:23 UTC 定时刷新（调度可能延迟）；凭据到期需续期。读取失败保留上次成功结果与日期。</p></div>
+<p>When the secret is missing, the workflow warns and retains the dated snapshot. Expired credentials, HTTP errors or malformed responses do not replace the saved counts with zero. A green workflow that says collection is not configured is not proof of a live refresh. The snapshot date remains visible so stale data is identifiable.</p></div>
             </div>
         </div>
 

@@ -620,27 +620,27 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
             
             <li class="nav-item" data-bs-level="1"><a href="#stl-ssa-wavelets-emd-or-vmd-choosing-python-decomposition-tools" class="nav-link">STL, SSA, Wavelets, EMD, or VMD? Choosing Python Decomposition Tools</a>
               <ul class="nav flex-column">
-            <li class="nav-item" data-bs-level="2"><a href="#1-a-map-of-the-python-ecosystem" class="nav-link">1. A map of the Python ecosystem</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-map-of-the-python-ecosystem" class="nav-link">1. A map of the Python ecosystem</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-what-the-method-choice-actually-changes" class="nav-link">2. What the method choice actually changes</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-what-the-method-choice-actually-changes" class="nav-link">2. What the method choice actually changes</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-what-a-unified-result-can-and-cannot-establish" class="nav-link">3. What a unified result can and cannot establish</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-what-a-unified-result-can-and-cannot-establish" class="nav-link">3. What a unified result can and cannot establish</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-keep-future-observations-outside-a-forecasting-feature" class="nav-link">4. Keep future observations outside a forecasting feature</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-keep-future-observations-outside-a-forecasting-feature" class="nav-link">4. Keep future observations outside a forecasting feature</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-a-comparison-protocol-that-produces-useful-evidence" class="nav-link">5. A comparison protocol that produces useful evidence</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-a-comparison-protocol-that-produces-useful-evidence" class="nav-link">5. A comparison protocol that produces useful evidence</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-pick-a-first-workflow" class="nav-link">6. Pick a first workflow</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-pick-a-first-workflow" class="nav-link">6. Pick a first workflow</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -672,7 +672,7 @@ The existing <a href="../../comparisons/">comparison evidence</a> separately ide
 which package versions and timings were actually checked. Reading a current
 documentation page does not establish that every feature works in an older
 installed release.</p>
-<h2 id="1-a-map-of-the-python-ecosystem">1. A map of the Python ecosystem</h2>
+<h2 id="section-1-a-map-of-the-python-ecosystem"><span id="1-a-map-of-the-python-ecosystem">1. A map of the Python ecosystem</span></h2>
 <p>The table describes the selected decomposition interfaces, rather than every
 feature of each project. The linked documentation is the evidence for each row.</p>
 <table>
@@ -753,7 +753,7 @@ result, configuration, CLI, saved artifacts and machine-readable metadata.
 Those features are useful when a project needs to repeat the same workflow
 across families. A specialist library remains a strong choice when its
 method-specific diagnostics or controls are central to the analysis.</p>
-<h2 id="2-what-the-method-choice-actually-changes">2. What the method choice actually changes</h2>
+<h2 id="section-2-what-the-method-choice-actually-changes"><span id="2-what-the-method-choice-actually-changes">2. What the method choice actually changes</span></h2>
 <h3 id="stl-and-mstl-specify-the-seasonal-structure">STL and MSTL: specify the seasonal structure</h3>
 <p>STL uses LOESS smoothing with a specified period. Its <code>seasonal</code> argument is
 the seasonal smoother length; it is distinct from <code>period</code>. Robust weighting
@@ -830,7 +830,7 @@ num_channels)</code>. Check the axis convention before connecting that output to
 plotting or learning pipeline. Shared mode indices across channels do not by
 themselves establish that a mode corresponds to a particular physical source.
 <a href="https://pysdkit.readthedocs.io/en/stable/API/pysdkit.html">PySDKit API</a>; <a href="https://pysdkit.readthedocs.io/en/stable/API/pysdkit._vmd.html">MVMD documentation</a>.</p>
-<h2 id="3-what-a-unified-result-can-and-cannot-establish">3. What a unified result can and cannot establish</h2>
+<h2 id="section-3-what-a-unified-result-can-and-cannot-establish"><span id="3-what-a-unified-result-can-and-cannot-establish">3. What a unified result can and cannot establish</span></h2>
 <p>DeTime provides one <code>decompose()</code> entry point and a <code>DecompResult</code> containing
 <code>trend</code>, <code>season</code>, <code>residual</code>, <code>components</code> and <code>meta</code>. Its implementation
 mixes maintained in-package methods, native-backed paths and integrations:
@@ -855,7 +855,7 @@ operators. Their identifiers record a source of inspiration. Treat those
 operators according to their documented implementation scope; a standalone
 moving-average or wavelet block does not reproduce a complete trained
 forecasting system. <a href="https://github.com/systems-mechanobiology/DeTime">Experimental method scope</a>.</p>
-<h2 id="4-keep-future-observations-outside-a-forecasting-feature">4. Keep future observations outside a forecasting feature</h2>
+<h2 id="section-4-keep-future-observations-outside-a-forecasting-feature"><span id="4-keep-future-observations-outside-a-forecasting-feature">4. Keep future observations outside a forecasting feature</span></h2>
 <p>For a forecast issued at time <code>t</code>, every preprocessing step must use only
 information available at <code>t</code>. Consider a centered smoother computed once over
 an entire record: an estimated trend at an earlier point can depend on later
@@ -882,7 +882,7 @@ record can legitimately use the whole record. Classifying a fully observed
 window can also use that window if it matches the intended deployment input.
 The relevant question is whether the evaluation reproduces what will be
 available when the output is used.</p>
-<h2 id="5-a-comparison-protocol-that-produces-useful-evidence">5. A comparison protocol that produces useful evidence</h2>
+<h2 id="section-5-a-comparison-protocol-that-produces-useful-evidence"><span id="5-a-comparison-protocol-that-produces-useful-evidence">5. A comparison protocol that produces useful evidence</span></h2>
 <p>The following is a proposed evaluation protocol, not a report of executed
 cross-package experiments.</p>
 <table>
@@ -930,7 +930,7 @@ independently. For stochastic methods, retain the seed and process settings.
 For modes that can reorder, compare components using a declared matching
 rule; assigning “component 1” the same meaning in every run is an additional
 assumption.</p>
-<h2 id="6-pick-a-first-workflow">6. Pick a first workflow</h2>
+<h2 id="section-6-pick-a-first-workflow"><span id="6-pick-a-first-workflow">6. Pick a first workflow</span></h2>
 <p>Use statsmodels directly for its seasonal-decomposition and statistical
 modeling workflow. Use PyWavelets for detailed transform controls. Compare
 PyEMD and <code>emd</code> according to the sifting and oscillation-analysis tools needed.

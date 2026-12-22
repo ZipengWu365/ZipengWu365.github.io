@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -316,6 +272,10 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
             
             <li class="nav-item" data-bs-level="1"><a href="#reproducibility" class="nav-link">Reproducibility</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#one-command-make-reproduce" class="nav-link">One command: make reproduce</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#run-the-compiler-offline" class="nav-link">Run the compiler offline</a>
               <ul class="nav flex-column">
               </ul>
@@ -325,6 +285,10 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               </ul>
             </li>
             <li class="nav-item" data-bs-level="2"><a href="#reconstruct-the-historical-four-reader-analysis" class="nav-link">Reconstruct the historical four-reader analysis</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#session-level-intervals-for-the-10m-follow-up" class="nav-link">Session-level intervals for the 10M follow-up</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -345,14 +309,84 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 
 <h1 id="reproducibility">Reproducibility</h1>
 <p>This repository supports three kinds of checks: running synthetic compiler examples, verifying frozen aggregates, and making new reader calls on your own data.</p>
+<h2 id="one-command-make-reproduce">One command: <code>make reproduce</code></h2>
+<pre><code class="language-bash">make install            # once: creates .venv with the demo, dev and MCP extras
+make reproduce          # or: make reproduce PY=python  (use the active Python)
+</code></pre>
+<p>It runs offline, makes no model or network calls, and takes under a minute on a laptop (about 37 s on an Apple Silicon Mac). Every step runs in check mode: it recomputes a published number from the files in this repository, compares it with what is written down, and fails on any difference. It rewrites no tracked file, so <code>git status</code> is the same before and after. CI runs it on every push and checks <code>git status</code> afterwards.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it recomputes</th>
+<th>Compared with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>benchmarks/reproduce/current.py --check</code></td>
+<td>Paper snapshot (100K–1M): file hashes, row counts, paired score and input arithmetic, reader averages, long-history pooling, ability means, repaired NIAH pair</td>
+<td><code>benchmarks/RESULTS.md</code> and <code>docs/paper_results.md</code>, byte for byte</td>
+</tr>
+<tr>
+<td><code>benchmarks/reproduce/results.py --check</code></td>
+<td>Historical four-reader batch: effects, bootstrap intervals, sign-flip p values, input reductions</td>
+<td>The frozen export, <code>benchmarks/HISTORICAL_BEAM.md</code> (exact) and <code>benchmarks/aggregate_results/recomputed.json</code> (relative tolerance 1e-12). The plot is drawn to a temporary folder; image bytes are not compared</td>
+</tr>
+<tr>
+<td><code>scripts/make_beam_table.py --check</code></td>
+<td>BEAM table including the 10M follow-up: every score pair, relative change, mean and input change</td>
+<td>The LaTeX sources and image stamp in <code>assets/beam_table/</code> and the table blocks on the evidence pages</td>
+</tr>
+<tr>
+<td><code>benchmarks/reproduce/beam10m_bootstrap.py --check</code></td>
+<td>Session-level bootstrap intervals for the 18 cells at 10M (method below)</td>
+<td><code>benchmarks/beam_10m_20261010/bootstrap_ci.json</code></td>
+</tr>
+<tr>
+<td><code>benchmarks/reproduce/synthetic_corpus.py</code></td>
+<td>The nine synthetic histories used in the Codex and Claude tests, regenerated from the seeded generator</td>
+<td>Corpus SHA-256, per-history hash, length, token estimate and expected answers in <code>docs/validation_data/windows_codex_retention_20261005.json</code></td>
+</tr>
+<tr>
+<td><code>scripts/benchmarks/codex_retention_report.py --verify-published …</code></td>
+<td>The saved Codex answers, usage accounting and aggregates</td>
+<td>The same record (model output and provider usage are not regenerated)</td>
+</tr>
+<tr>
+<td><code>benchmarks/stale/run.py --check</code></td>
+<td>The v0.3 stale-value benchmark (144 questions per budget) with this checkout's code</td>
+<td><code>benchmarks/stale/results_after.json</code></td>
+</tr>
+<tr>
+<td><code>benchmarks/adaptive/run.py --check</code></td>
+<td>Fill vs adaptive selection on the deterministic fact-recall suite; fails on any fact adaptive selection loses</td>
+<td><code>benchmarks/adaptive/expected.json</code></td>
+</tr>
+<tr>
+<td><code>benchmarks/reproduce/examples_check.py</code></td>
+<td><code>examples/snapshot.py</code> (31 → 36 estimated tokens) and <code>examples/api_context.py</code> (138 → 90; <code>framework = FastAPI</code>, <code>backup_framework = Flask</code>)</td>
+<td>The numbers quoted in the docs</td>
+</tr>
+</tbody>
+</table>
+<p>To rewrite the generated reports after an intended change, run the scripts without <code>--check</code> (<code>make reproduce-results</code>, <code>python benchmarks/reproduce/beam10m_bootstrap.py --write</code>, <code>python benchmarks/stale/run.py</code>, <code>python benchmarks/adaptive/run.py --write-expected</code>, <code>python scripts/make_beam_table.py --render</code>) and review the diff.</p>
+<h3 id="what-make-reproduce-cannot-check">What <code>make reproduce</code> cannot check</h3>
+<ul>
+<li><strong>Rebuilding TOMC memory on BEAM.</strong> The BEAM adapters, the original BEAM data files used in the runs, the job grids and the judge pipeline are not published here, so the 100K–10M memories cannot be rebuilt from this repository. The checks above stop at the saved per-question scores (10M) and aggregates (100K–1M).</li>
+<li><strong>Paid model runs.</strong> The Codex and Claude Code answers, the BEAM reader answers and all judge scores came from paid model calls. They are checked for internal consistency, not regenerated. <code>scripts/replicate.py</code> lets you make new reader calls on your own data.</li>
+<li><strong>Model aliases change.</strong> A rerun with the same model name later may not use the same model.</li>
+</ul>
+<p>If you rerun anything, successful or not, please add it to the <a href="https://github.com/ZipengWu365/TOMC/blob/main/REPLICATIONS.md">replications list</a> with the <em>Replication report</em> issue form.</p>
 <h2 id="run-the-compiler-offline">Run the compiler offline</h2>
 <p>Launch <code>make demo</code> or call <code>compile_memory</code>. The five bundled scenarios are original synthetic examples. <code>scripts/generate_examples.py</code> regenerates them byte for byte.</p>
 <p>Tests cover snapshot-copy semantics, declared relation composition, count scope, provenance, budget compliance, CLI behavior and mocked optional integrations. Built-in output is deterministic for fixed input and configuration; measured latency varies.</p>
 <p>The regex counter requires no external assets. BPE encodings and official learned compressors have separate installation or download requirements.</p>
 <h2 id="verify-current-paper-aggregates">Verify current paper aggregates</h2>
-<pre><code class="language-bash">python benchmarks/reproduce/current.py
+<pre><code class="language-bash">python benchmarks/reproduce/current.py --check   # compare only
+python benchmarks/reproduce/current.py           # rebuild the reports
 </code></pre>
-<p>This checks the snapshot and rebuilds <a href="../paper_results/">the result report</a>. It verifies hashes, row counts, paired score/input arithmetic, equal-reader changes, long-history pooling, common-set ability means and the repaired NIAH pair. The Gradio evidence tab uses the same report code.</p>
+<p>This checks the snapshot and compares or rebuilds <a href="../paper_results/">the result report</a>. It verifies hashes, row counts, paired score/input arithmetic, equal-reader changes, long-history pooling, common-set ability means and the repaired NIAH pair. The Gradio evidence tab uses the same report code.</p>
 <p>The aggregates come from manuscript commit <code>7399657</code>; sources and exported fields are recorded in <code>benchmarks/current_paper/manifest.json</code>. Resource data retain their original stage boundaries and time units.</p>
 <p>The snapshot contains no raw questions or answers. Aggregate verification therefore checks the exported arithmetic, rather than rerunning scoring or reconstructing every current confidence interval and p value.</p>
 <p>Authors with source access can refresh the export:</p>
@@ -360,9 +394,10 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </code></pre>
 <p>The script reads selected tracked artifacts, requires them to match the supplied commit, and checks BEAM protocols, pair counts and scores against the main-table source. It exports allowlisted aggregates without API calls. Review the resulting changes, then regenerate the report.</p>
 <h2 id="reconstruct-the-historical-four-reader-analysis">Reconstruct the historical four-reader analysis</h2>
-<pre><code class="language-bash">python benchmarks/reproduce/results.py
+<pre><code class="language-bash">python benchmarks/reproduce/results.py --check   # compare only; writes nothing tracked
+python benchmarks/reproduce/results.py           # rewrite the card, JSON and plot
 </code></pre>
-<p>This reads <code>beam_readers.csv</code> and <code>beam_clusters.csv</code>, reconstructs the historical effects, uncertainty intervals, p values and input reductions, and checks the full-precision freeze. It rebuilds <code>benchmarks/HISTORICAL_BEAM.md</code> and its SVG/PNG plot. <code>make reproduce-results</code> runs both this reconstruction and current aggregate verification.</p>
+<p>This reads <code>beam_readers.csv</code> and <code>beam_clusters.csv</code>, reconstructs the historical effects, uncertainty intervals, p values and input reductions, and checks the full-precision freeze. Without <code>--check</code> it rebuilds <code>benchmarks/HISTORICAL_BEAM.md</code>, <code>recomputed.json</code> and the SVG/PNG plot; the last floating-point digit in <code>recomputed.json</code> and the PNG bytes can change between machines, which is why <code>make reproduce</code> uses <code>--check</code>. <code>make reproduce-results</code> rewrites both this reconstruction and the current report.</p>
 <p>Each historical reader configuration has 60 conversation clusters and 600 planned questions. The cluster export contains an ordinal index, history tier, observed/missing counts, summed scores and summed paired differences. It retains first-observed order for seeded resampling, with no original cluster IDs or cross-reader identity join.</p>
 <p>The score columns use available-pair means. Inference divides each cluster's observed difference sum by ten; missing differences enter as zero midpoints, not observed zero scores. The procedure uses:</p>
 <ul>
@@ -374,6 +409,16 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </ul>
 <p>Vectorized sign flips preserve Python's original random-bit stream. Near-threshold ties use the original <code>statistics.mean</code> convention. Plot bytes can vary with plotting and font versions, so regenerated images need not match historical PNG hashes. Dependency lockfiles and <code>THIRD_PARTY_LOCK.json</code> record the staging environment.</p>
 <p>Other archived boundary findings are source-hashed transcriptions of the experiment matrix. Their statistical tests are not reconstructed by this command.</p>
+<h2 id="session-level-intervals-for-the-10m-follow-up">Session-level intervals for the 10M follow-up</h2>
+<pre><code class="language-bash">python benchmarks/reproduce/beam10m_bootstrap.py --check
+</code></pre>
+<p>The BEAM table reports mean scores only. For the 10M follow-up the repository has per-question scores, so this script adds a rough interval for each of the 18 reader × baseline cells:</p>
+<ul>
+<li>The difference is the mean over valid pairs of (TOMC score − baseline score) × 100, which equals the TOMC mean minus the baseline mean on the table's 0–100 scale. The four invalid judgments are left out, as in the table.</li>
+<li>The 200 questions come from 10 sessions, and questions from the same session are not independent. The script therefore resamples whole sessions: it draws 10 sessions with replacement, pools their valid pairs and recomputes the difference. It does this 10,000 times, re-seeding Python's <code>random</code> with 2026102901 for every cell, and reports the 95% percentile interval.</li>
+<li>With only 10 sessions the interval is rough. It covers the 10M follow-up only; the 100K–1M paper rows have aggregates, not per-question scores, so no comparable interval can be computed here.</li>
+</ul>
+<p>The result is saved in <code>benchmarks/beam_10m_20261010/bootstrap_ci.json</code>, and the script prints it as a table.</p>
 <h2 id="run-a-reader-on-your-own-data">Run a reader on your own data</h2>
 <p>Create a JSONL file containing text you are authorized to use:</p>
 <pre><code class="language-json">{&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;A = 1\nA = 2&quot;}],&quot;query&quot;:&quot;What is the current A?&quot;,&quot;reference_answer&quot;:&quot;2&quot;}
@@ -387,7 +432,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <p>For actual calls, set the variables in <code>.env.example</code>, supply your rates and an estimated <code>--max-cost</code>, and add <code>--execute</code>. It cannot be combined with <code>--dry-run</code>. The harness defaults to zero transport retries because failed or timed-out requests may still be billed.</p>
 <p>The cost estimate is not a billing cap. Tokenizer differences, hidden tokens and provider behavior can change actual charges. The connector supports bounded retries when explicitly configured.</p>
 <p>A run saves a local manifest, usage, response model, finish reason and answer hash. <code>--save-answers</code> also writes an ignored private JSONL file. A supplied <code>reference_answer</code> enables local exact match; that metric differs from the BEAM judge rubric.</p>
-<p>This harness compiles and reads your data. It does not include the private BEAM adapter, original data, job grids, provider aliases/endpoints or full judge harness. Historical API experiments cannot be reproduced with a single command here, and model aliases may change between runs.</p>
+<p>This harness compiles and reads your data. It does not include the unpublished BEAM adapter, original data, job grids, provider aliases/endpoints or full judge harness. Historical API experiments cannot be reproduced with a single command here, and model aliases may change between runs.</p>
 <h2 id="obtain-third-party-data">Obtain third-party data</h2>
 <p>Download from the official project and record its license, immutable revision and file hash. <code>benchmarks/download_scripts/download_verified.py</code> accepts an explicit HTTPS URL and required SHA-256, verifies the download, then installs it atomically. It performs no default download and does not extract arbitrary archives.</p></div>
             </div>

@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -284,7 +240,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                             </a>
                         </li>
                             <li class="nav-item">
-                                <a rel="prev" href="../deepseek_harness_zh/" class="nav-link">
+                                <a rel="prev" href="../deepseek_harness/" class="nav-link">
                                     <i class="fa fa-arrow-left"></i> Previous
                                 </a>
                             </li>
@@ -332,6 +288,18 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#token-counts" class="nav-link">Token counts</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#practical-tips" class="nav-link">Practical tips</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#keep-notes-across-chats" class="nav-link">Keep notes across chats</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
         </ul>
@@ -342,11 +310,10 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <h1 id="quickstart">Quickstart</h1>
 <h2 id="run-the-demo">Run the demo</h2>
 <p>Clone the repository, then install the demo with Python 3.10–3.13. CI covers Python 3.10 and 3.12.</p>
-<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git &amp;&amp; printf '\n%s\n%s\n' \
-  'If TOMC helps with your work, consider a Star on GitHub (optional):' 'https://github.com/ZipengWu365/TOMC'
+<pre><code class="language-bash">git clone https://github.com/ZipengWu365/TOMC.git
 cd TOMC
 </code></pre>
-<p>The Bash / Git Bash command above prints an optional Star invitation after a successful clone. Plain <code>git clone</code> does not show it; cloning alone does not install TOMC.</p>
+<p>On macOS, check <code>python3 --version</code> first: the system Python 3.9 cannot run TOMC. With <a href="https://docs.astral.sh/uv/getting-started/installation/">UV installed</a> you can skip the environment steps below and start the demo with <code>uv run --python 3.12 --extra demo python -m demo.app</code>. Mainland China mirrors for pip and uv are listed in the <a href="https://github.com/ZipengWu365/TOMC#mainland-china-network">README</a>.</p>
 <p>Create and activate an environment on Linux/macOS. The Linux-tested path uses <a href="https://docs.astral.sh/uv/getting-started/installation/">UV</a> and includes pip:</p>
 <pre><code class="language-bash">uv venv --python 3.12 --seed .venv
 source .venv/bin/activate
@@ -360,7 +327,7 @@ source .venv/bin/activate
 <pre><code class="language-bash">python -m pip install -e '.[demo]'
 python -m demo.app
 </code></pre>
-<p>Open <a href="http://127.0.0.1:7860">the local demo</a>. This installs from the checkout; there is no published PyPI package. Installation downloads dependencies, but default context preparation needs no model, API key or network request.</p>
+<p>Open <a href="http://127.0.0.1:7860">the local demo</a> and select <strong>Use now</strong>. This installs from the checkout; there is no published PyPI package. Installation downloads dependencies, but default context preparation needs no model, API key or network request. There is no hosted demo: the earlier Hugging Face Space was removed on 2026-10-10.</p>
 <p>For the compiler alone, install with <code>python -m pip install -e .</code>. Core and MCP require Python 3.10+. Fresh Linux installation and interactive checks are recorded in <a href="../linux_validation/">Linux validation</a>.</p>
 <h2 id="prepare-a-prompt-for-your-model">Prepare a prompt for your model</h2>
 <p>In <strong>Use now</strong>, click <strong>Try demo</strong> for a working example, or paste a history, describe the next task and click <strong>Prepare</strong>. Copy the prompt into a new chat, or send the prepared messages in place of the original history in your next API request. You can also load an example or upload a UTF-8 <code>.txt</code>, <code>.md</code>, <code>.json</code> or <code>.jsonl</code> file.</p>
@@ -391,7 +358,16 @@ print(context.prompt)
 <pre><code class="language-bash">tomc compile demo/examples/preferences.json --query &quot;What are the current preferences?&quot; \
   --strategy tomc_raw --budget 320 --output outputs/memory.json
 </code></pre>
-<p>For local persistence across chats, follow <a href="../assistant_setup/">assistant setup</a>. MCP saves text explicitly passed to its tools; it does not read your other conversations.</p></div>
+<h2 id="token-counts">Token counts</h2>
+<p>The demo reports a <strong>lexical estimate</strong> by default. Its memory count excludes the task, chat framing, model output and the inspector. Optional <code>tiktoken:cl100k_base</code> counts that encoding; provider billing may differ. <code>retention_ratio</code> means output/input and <code>compression_ratio</code> means input/output. Any prices shown come from rates you enter. The default demo makes no model call.</p>
+<h2 id="practical-tips">Practical tips</h2>
+<ul>
+<li>Start with <strong>Try demo</strong> and its <strong>Small request</strong> example. For ordinary prose, try <strong>Balanced</strong> or <strong>More detail</strong> and inspect the kept sources before lowering the budget.</li>
+<li>Send the prepared messages <strong>instead of</strong> the original history in your next API request. For manual use, paste the prompt into a <strong>new chat</strong>; adding it to a long existing chat keeps that chat's earlier input.</li>
+<li>Keep task questions specific. Check state records and source text, especially after changing the history or memory size.</li>
+</ul>
+<h2 id="keep-notes-across-chats">Keep notes across chats</h2>
+<p>For local persistence across chats, install the MCP server (<a href="../assistant_plugin/">install guide</a>). <code>remember_memory</code> saves the notes you pass to it; <code>prepare_context</code> and <code>recall_memory</code> results are saved only if you turn that on (<code>tomc settings --save-mcp-results on</code>). TOMC does not read your other conversations.</p></div>
             </div>
         </div>
 

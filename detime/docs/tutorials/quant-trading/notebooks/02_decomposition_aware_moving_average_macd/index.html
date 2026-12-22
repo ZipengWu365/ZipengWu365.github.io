@@ -628,19 +628,19 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-data-and-feature-setup" class="nav-link">1. Data and feature setup</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-data-and-feature-setup" class="nav-link">1. Data and feature setup</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-classical-baselines-first" class="nav-link">2. Classical baselines first</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-classical-baselines-first" class="nav-link">2. Classical baselines first</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-detime-rewrites" class="nav-link">3. DeTime rewrites</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-detime-rewrites" class="nav-link">3. DeTime rewrites</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-compare-strategy-curves" class="nav-link">4. Compare strategy curves</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-compare-strategy-curves" class="nav-link">4. Compare strategy curves</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -748,7 +748,7 @@ REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 </div>
 
-<h2 id="1-data-and-feature-setup">1. Data and feature setup</h2>
+<h2 id="section-1-data-and-feature-setup"><span id="1-data-and-feature-setup">1. Data and feature setup</span></h2>
 <p>The same GOOG OHLCV sample is used so that Tutorial 02 connects directly to the feature factory built in Tutorial 01.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -833,7 +833,7 @@ prices.tail()
 </div>
 </div>
 
-<h2 id="2-classical-baselines-first">2. Classical baselines first</h2>
+<h2 id="section-2-classical-baselines-first"><span id="2-classical-baselines-first">2. Classical baselines first</span></h2>
 <p>The baseline layer is intentionally plain: buy-and-hold, dual SMA, MACD, multi-MA alignment and simple momentum. These strategies estimate market state directly from raw close prices.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
@@ -980,7 +980,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="3-detime-rewrites">3. DeTime rewrites</h2>
+<h2 id="section-3-detime-rewrites"><span id="3-detime-rewrites">3. DeTime rewrites</span></h2>
 <p>The DeTime strategy layer keeps the same trading vocabulary but changes the input object. Dual MA and MACD are calculated on the decomposed trend. Cycle and residual features filter entries that are late in the oscillation or structurally overextended. Volume trend and volume residual confirm participation.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [6]</div>
@@ -1166,7 +1166,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="4-compare-strategy-curves">4. Compare strategy curves</h2>
+<h2 id="section-4-compare-strategy-curves"><span id="4-compare-strategy-curves">4. Compare strategy curves</span></h2>
 <p>The comparison keeps every baseline visible, then adds the decomposition-aware strategies below the same cost assumptions.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [10]</div>

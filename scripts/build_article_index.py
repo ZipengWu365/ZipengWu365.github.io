@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://zipengwu.me"
 
 
+def translation(path):
+    return re.search(r"(?:^|[./_-])zh(?:[-_]cn|[-_]tw)?(?=[./]|$)", str(path), re.I) is not None
+
+
 def title(path):
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
@@ -24,9 +28,8 @@ def title(path):
 def build(sources, echo_catalog=None):
     groups = []
     echo = [
-        ("Time-series similarity: choosing between DTW, matrix profiles and learned representations", "/EchoTime/articles/time-series-similarity-guide.en.html", "English · Method selection"),
-        ("时序相似性方法盘点：DTW、矩阵轮廓与学习表示该怎么选", "/EchoTime/articles/time-series-similarity-guide.zh-CN.html", "中文 · 方法选型"),
-        ("What Does Similar Mean for a Time Series?", "/EchoTime/articles/what-time-series-similarity-measures.en.html", "English · Mechanisms, transformations and examples"),
+        ("Time-series similarity: choosing between DTW, matrix profiles and learned representations", "/EchoTime/articles/time-series-similarity-guide.en.html", "Method selection"),
+        ("What Does Similar Mean for a Time Series?", "/EchoTime/articles/what-time-series-similarity-measures.en.html", "Mechanisms, transformations and examples"),
         ("AI attention breakout analogs", "/EchoTime/blog/github_breakout_analogs.html", "Case study · Developer attention"),
         ("BTC vs VIX in 2024", "/EchoTime/blog/btc_vs_gold_under_shocks.html", "Case study · Market series"),
         ("Heatwave vs grid load", "/EchoTime/blog/heatwave_vs_grid_load.html", "Case study · Weather and energy"),
@@ -39,13 +42,14 @@ def build(sources, echo_catalog=None):
             path = record["path"]
             if not path.startswith("articles/") or ".." in Path(path).parts or urlsplit(path).scheme or not path.endswith(".html"):
                 raise ValueError(f"Invalid EchoTime article path: {path}")
-            language = "中文" if record.get("language", "").startswith("zh") else "English"
-            discovered.append((record["title"], "/EchoTime/" + path, language + " · Article"))
+            if record.get("language", "en").lower().split("-")[0] != "en" or translation(path):
+                continue
+            discovered.append((record["title"], "/EchoTime/" + path, "Article"))
         # The deployed EchoTime catalog is the publication contract. Blog stories
         # already use standalone HTML; discover new ones from their source tree.
         stories = []
         for path in sorted((sources / "EchoTime" / "docs" / "blog").rglob("*.html")):
-            if path.stem.startswith(("_", ".")) or "draft" in path.stem.lower():
+            if translation(path.name) or path.stem.startswith(("_", ".")) or "draft" in path.stem.lower():
                 continue
             text = path.read_text(encoding="utf-8")
             heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S | re.I)
@@ -61,7 +65,7 @@ def build(sources, echo_catalog=None):
     def published(project, source, path):
         relative = path.relative_to(source).with_suffix("").as_posix()
         output = relative + "/index.html" if path.name != "index.md" else relative[:-5] + "index.html"
-        return output in public_paths[project]
+        return not translation(relative) and output in public_paths[project]
 
     research = [(title(p), "/detime/docs/" + p.relative_to(detime).with_suffix("").as_posix() + "/", "Research guide") for folder in ["research", "articles", "guides"] for p in sorted((detime / folder).rglob("*.md")) if p.name != "index.md" and published("detime", detime, p)]
     tutorials = []
@@ -83,20 +87,20 @@ def build(sources, echo_catalog=None):
         ("Reuse Project Notes Across Codex and Claude Code with TOMC", "/tomc/guides/shared-task-memory/", "Practical guide"),
         ("How to Measure Context Compression and AI Agent Memory", "/tomc/guides/measure-context-savings/", "Evaluation guide"),
     ]
-    topics = ["context_ownership", "context_ownership_zh", "prompt_cache_20261017", "prompt_cache_20261017_zh", "comparison_with_llmlingua", "readers_and_agents", "readers_and_agents_zh", "codex_retention_20261005", "codex_retention_20261005_zh", "method", "paper_results", "model_context_limits_20261012"]
-    technical = [(title(tomc / (name + ".md")), "/tomc/docs/" + name + "/", "中文" if name.endswith("_zh") else "Technical article") for name in topics if (tomc / (name + ".md")).exists() and published("tomc", tomc, tomc / (name + ".md"))]
+    topics = ["context_ownership", "prompt_cache_20261017", "comparison_with_llmlingua", "readers_and_agents", "codex_retention_20261005", "method", "paper_results", "model_context_limits_20261012"]
+    technical = [(title(tomc / (name + ".md")), "/tomc/docs/" + name + "/", "Technical article") for name in topics if (tomc / (name + ".md")).exists() and published("tomc", tomc, tomc / (name + ".md"))]
     more = []
     for path in sorted(tomc.rglob("*.md")):
         if path.stem in topics or path == tomc / "index.md" or not published("tomc", tomc, path):
             continue
         relative = path.relative_to(tomc).with_suffix("").as_posix()
         relative = relative[:-5] if path.name == "index.md" else relative + "/"
-        more.append((title(path), "/tomc/docs/" + relative, "中文" if path.stem.endswith("_zh") else "Documentation"))
+        more.append((title(path), "/tomc/docs/" + relative, "Documentation"))
     groups.append(("tomc", "TOMC Memory", "/tomc/", "Context compression, task memory, prompt caching and evaluation.", [("Practical guides", guides), ("Technical articles and research", technical), ("Documentation and further guides", more)]))
 
     rows = [row for group in groups for _, items in group[4] for row in items]
     assert len({row[1] for row in rows}) == len(rows), "Duplicate article URLs"
-    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "url": BASE + "/articles/", "name": "Articles and Tutorials | Zipeng Wu", "author": {"@id": BASE + "/#person"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": name, "url": BASE + url} for i, (name, url, _) in enumerate(rows, 1)]}}
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "inLanguage": "en", "url": BASE + "/articles/", "name": "Articles and Tutorials | Zipeng Wu", "author": {"@id": BASE + "/#person"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": name, "url": BASE + url} for i, (name, url, _) in enumerate(rows, 1)]}}
     sections = []
     for ident, name, url, description, categories in groups:
         content = []

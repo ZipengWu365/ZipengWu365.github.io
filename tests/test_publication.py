@@ -2,6 +2,7 @@ import importlib.util
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -18,6 +19,9 @@ def module(name, filename):
 
 publication = module("publication", "publication.py")
 catalog = module("article_index", "build_article_index.py")
+english = module("english_docs", "english_docs.py")
+with patch.dict(sys.modules, {"english_docs": english}):
+    docs = module("sync_project_docs", "sync_project_docs.py")
 
 
 class PublicationTests(unittest.TestCase):
@@ -117,18 +121,77 @@ class PublicationTests(unittest.TestCase):
             detime = sources / "DeTime/docs"
             tomc.mkdir(parents=True)
             (detime / "research").mkdir(parents=True)
+            (tomc / "new-essay_zh.md").write_text("# Chinese edition")
+            (detime / "research/new-guide.zh-CN.md").write_text("# Second edition")
             (tomc / "new-essay.md").write_text("# A new TOMC essay\n\nPublic article.")
             (detime / "research/new-guide.md").write_text("# A new DeTime guide\n")
             (detime / "ml-workflows.md").write_text("# ML workflows\n")
-            manifest = {"tomc": {"html_pages": ["new-essay/index.html"]}, "detime": {"html_pages": ["research/new-guide/index.html", "ml-workflows/index.html"]}}
+            manifest = {"tomc": {"html_pages": ["new-essay/index.html", "new-essay_zh/index.html"]}, "detime": {"html_pages": ["research/new-guide/index.html", "research/new-guide.zh-CN/index.html", "ml-workflows/index.html"]}}
             (root / "project-docs-sources.json").write_text(json.dumps(manifest))
             echo = Path(directory) / "echo.json"
-            echo.write_text(json.dumps({"articles": [{"title": "New Echo article", "path": "articles/new.en.html", "language": "en"}]}))
+            echo.write_text(json.dumps({"articles": [
+                {"title": "New Echo article", "path": "articles/new.en.html", "language": "en"},
+                {"title": "Translated", "path": "articles/new.zh-CN.html"},
+                {"title": "Translated", "path": "articles/local.html", "language": "zh-Hans"},
+            ]}))
             with patch.object(catalog, "ROOT", root):
                 catalog.build(sources, echo)
             rendered = (root / "articles/index.html").read_text()
+            for marker in ["_zh", ".zh-CN", "Translated", "articles/local.html"]:
+                self.assertNotIn(marker, rendered)
             for path in ["/tomc/docs/new-essay/", "/detime/docs/research/new-guide/", "/EchoTime/articles/new.en.html"]:
                 self.assertIn(path, rendered)
+
+
+    def test_numbered_sections_preserve_old_bookmarks_and_support_sidebar_lookup(self):
+        source = '<a href="#1-start" class="nav-link">Start</a><h2 id="1-start">1. <em>Start</em></h2>'
+        html = docs.numbered_sections(source)
+        self.assertIn('href="#section-1-start"', html)
+        self.assertIn('<h2 id="section-1-start"><span id="1-start">1. <em>Start</em></span></h2>', html)
+        self.assertEqual(docs.numbered_sections(html), html)
+
+    def test_translated_intro_preserves_executed_notebook(self):
+        cells = '<div class="notebook-cell">\n<code>exp(trend + cycle)</code>'
+        text = "策略逻辑：\n\n2. `fair value = exp(trend + cycle)`。\n" + cells
+        body = english.english_markdown("detime", Path("02_detime_oscillation_reversion_strategy_lab.md"), text)
+        self.assertIn("Estimate fair value as `exp(trend + cycle)`.", body)
+        self.assertTrue(body.endswith(cells))
+        self.assertIsNone(publication.HAN.search(body))
+
+    def test_reading_copy_retains_adjacent_links_and_english_sections(self):
+        text = ("[中文](context_ownership_zh.md) · [API guide](api_reference.md)\n"
+                "## Chinese quickstart\n中文\n## Later section\nNew material")
+        body = english.english_markdown("tomc", Path("macos_usage.md"), text)
+        self.assertEqual(body, "[API guide](api_reference.md)\n## Later section\nNew material")
+
+    def test_mixed_text_and_escaped_search_entries_block_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            page = root / "index.html"
+            for snippet in ("中文", "&#20013;", json.dumps("中文")):
+                page.write_text(f'<html lang="en"><p>Mixed {snippet}</p></html>')
+                with self.assertRaisesRegex(ValueError, "Untranslated"):
+                    publication.page(page)
+            page.write_text("<p>English</p>")
+            index = root / "tomc/docs/search/search_index.json"
+            index.parent.mkdir(parents=True)
+            index.write_text(json.dumps({"docs": [{"text": "中文"}]}))
+            with self.assertRaisesRegex(ValueError, "Untranslated"):
+                publication.validate_site(set(), root)
+
+    def test_echo_redirect_must_be_verified_at_its_own_origin(self):
+        old = "/EchoTime/articles/old.html"
+        new = "/EchoTime/articles/new.html"
+        url = publication.BASE + new
+        alias = (f'<link rel="canonical" href="{url}"><meta name="robots" content="noindex">'
+                 '<meta http-equiv="refresh" content="0; url=new.html">').encode()
+        with tempfile.TemporaryDirectory() as directory, patch.object(publication, "ROOT", Path(directory)):
+            with patch.object(publication, "download", return_value=alias):
+                publication.preserve_urls([publication.BASE + old], {url}, {old: new})
+                self.assertFalse((Path(directory) / "EchoTime").exists())
+            with patch.object(publication, "download", return_value=alias.replace(b"url=new", b"url=wrong")):
+                with self.assertRaisesRegex(ValueError, "expected redirect"):
+                    publication.preserve_urls([publication.BASE + old], {url}, {old: new})
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -23,6 +23,7 @@ BASE = "https://zipengwu.me"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 REPOSITORIES = {"tomc": "ZipengWu365/TOMC", "detime": "systems-mechanobiology/DeTime", "echotime": "ZipengWu365/EchoTime"}
 ET.register_namespace("", NS)
+HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]|\\u(?:[4-9][0-9a-f]{3}|3[4-9a-f][0-9a-f]{2})", re.I)
 
 
 def download(url, missing_ok=False):
@@ -134,6 +135,7 @@ class Page(HTMLParser):
         self.canonical = None
         self.noindex = False
         self.refresh = False
+        self.refresh_target = None
         self.links = []
 
     def handle_starttag(self, tag, attrs):
@@ -142,7 +144,11 @@ class Page(HTMLParser):
             self.canonical = attrs.get("href")
         if tag == "meta":
             self.noindex |= attrs.get("name") == "robots" and "noindex" in attrs.get("content", "")
-            self.refresh |= attrs.get("http-equiv", "").lower() == "refresh"
+            if attrs.get("http-equiv", "").lower() == "refresh":
+                self.refresh = True
+                match = re.fullmatch(r"0\s*;\s*url=(.+)", attrs.get("content", ""), re.I)
+                if match:
+                    self.refresh_target = match[1]
         if tag in ("a", "link", "img", "script"):
             value = attrs.get("href") if tag in ("a", "link") else attrs.get("src")
             if value:
@@ -151,7 +157,10 @@ class Page(HTMLParser):
 
 def page(path):
     result = Page()
-    result.feed(path.read_text(encoding="utf-8"))
+    source = path.read_text(encoding="utf-8")
+    if HAN.search(unescape(source)):
+        raise ValueError(f"Untranslated text in {path}")
+    result.feed(source)
     return result
 
 
@@ -222,12 +231,21 @@ def preserve_urls(previous, canonical, redirects):
         if not target.startswith("/") or target.startswith("//") or new not in canonical:
             raise ValueError(f"Redirect target must be a published canonical page: {old} -> {target}")
         if urlsplit(old).path.startswith("/EchoTime/"):
-            raise ValueError("EchoTime redirects must be implemented in the EchoTime project export")
+            # EchoTime owns this route. Never shadow its files in the root artifact.
+            # During migration it may still serve its previous canonical edition.
+            if old not in canonical:
+                remote = Page()
+                remote.feed(download(old).decode("utf-8"))
+                if (remote.canonical != new or not remote.refresh_target or
+                        urljoin(old, remote.refresh_target) != new or not remote.noindex):
+                    raise ValueError(f"EchoTime has not published the expected redirect: {old} -> {new}")
+            continue
         path = local_file(old)
         if path.exists():
             raise ValueError(f"Refusing to overwrite an existing page with a redirect: {old}")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page moved | Zipeng Wu</title>'
+                        '<meta name="robots" content="noindex, follow">'
                         f'<link rel="canonical" href="{escape(new, quote=True)}"><meta http-equiv="refresh" content="0; url={escape(new, quote=True)}">'
                         f'</head><body><p>This page has moved to <a href="{escape(new, quote=True)}">its new address</a>.</p></body></html>')
     if errors:
@@ -237,6 +255,9 @@ def preserve_urls(previous, canonical, redirects):
 def validate_site(canonical, root=ROOT):
     errors = []
     echo_urls = {url for url in canonical if urlsplit(url).path.startswith("/EchoTime/")}
+    for index in root.glob("*/docs/search/search_index.json"):
+        if HAN.search(index.read_text(encoding="utf-8")):
+            errors.append(f"Untranslated text in {index}")
     for url in canonical - echo_urls:
         if not (root / local_file(url).relative_to(ROOT)).is_file():
             errors.append(f"Sitemap canonical has no published file: {url}")

@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="../context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -460,19 +416,19 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                     <div class="col-md-9" role="main">
 
 <h1 id="validation-record">Validation record</h1>
-<p>These entries record checks performed on the stated revisions. They distinguish local software checks from benchmark reruns, hosted checks and human usability testing.</p>
+<p>These entries record checks performed on the stated revisions. They distinguish local software checks from benchmark reruns, hosted checks and human usability testing. Each entry describes the version named in it. No model-based entry was rerun on 0.3.0; tool counts, defaults and "private" or Space status are as they were on that date. The current version's behaviour is described in the <a href="../assistant_plugin/">installation guide</a> and the <a href="../release_notes_0.3.0/">0.3.0 release notes</a>.</p>
 <h2 id="model-aware-api-request-planning-and-lexical-packing-2026-10-12">Model-aware API request planning and lexical packing — 2026-10-12</h2>
 <p>Added a locally cached 34-model official-document snapshot, opt-in synchronous Chat Completions request wrapper, one/two-request refresh and native cooldown, and one-shot 50%/90% backoff heuristics. Real host events must be forwarded by a trusted outer integration; enabled flags are not actual compaction. MCP does not install an interceptor.</p>
 <p>Offline synthetic/fake-SDK checks cover protected messages and tool pairing, caching/raw increments, counters/cooldown, model-limit semantics, exact option/stream forwarding and unknown-model fallback. The lexical pack fast path retained randomized/alternate-counter behavior and full 20K fixture memory/records. In this synthetic CPU fixture, fast 20K/100K compilation took 0.026/0.293 seconds; the old path took about 1.58/38–47 seconds. These are not paid usage, answer quality or native-client results. Existing frozen experiments remain unchanged. <a href="../context_ownership/">Policy</a> · <a href="../model_context_limits_20261012/">Model table</a>.</p>
 <h2 id="host-managed-mcp-conversation-policy-2026-10-12">Host-managed MCP conversation policy — 2026-10-12</h2>
 <p>Plugin packaging 0.1.1 updates assistant instructions and the Codex skill to leave active-chat compaction with the host when enabled or unknown. TOMC still prepares explicit external history and named notebooks. The compilation algorithms and five tool signatures are unchanged. These are workflow instructions; the server does not detect a host switch or prevent an application from explicitly calling the compiler.</p>
-<p>New packages include this policy. Packaging, file integrity and documentation checks are separate from the historical runtime/model results below; there is no new native-client or model acceptance claim. <a href="../context_ownership/">Context ownership</a> · <a href="../context_ownership_zh/">中文说明</a>.</p>
+<p>New packages include this policy. Packaging, file integrity and documentation checks are separate from the historical runtime/model results below; there is no new native-client or model acceptance claim. <a href="../context_ownership/">Context ownership</a>.</p>
 <h2 id="tencent-workbuddy-configuration-preview-2026-10-12">Tencent WorkBuddy configuration preview — 2026-10-12</h2>
 <p>Added <code>setup --client workbuddy</code> to the source checkout, an explicit STDIO JSON template, and English/Chinese local MCP setup guides. The helper prints the installed interpreter and chosen store path without modifying client settings. The locked UV template uses the shared runtime already in the repository.</p>
-<p>This is a manual configuration integration. WorkBuddy client tool discovery, model calls and cross-session use have not been checked. Existing MCP backend results retain their dated scope; there is no Tencent marketplace submission or acceptance claim. <a href="../workbuddy/">English setup</a> · <a href="../workbuddy_zh/">中文接入</a>.</p>
+<p>This is a manual configuration integration. WorkBuddy client tool discovery, model calls and cross-session use have not been checked. Existing MCP backend results retain their dated scope; there is no Tencent marketplace submission or acceptance claim. <a href="../workbuddy/">English setup</a>.</p>
 <h2 id="cursor-trae-configuration-preview-2026-10-11">Cursor / TRAE configuration preview — 2026-10-11</h2>
 <p>Added <code>setup --client trae</code> to the current source checkout, a shared locked-UV MCP configuration template, and English/Chinese setup guides. Cursor keeps its existing configuration and install-link entry points. The TRAE helper reports an actionable error for executable paths containing whitespace; the UV template keeps runtime paths in argument strings.</p>
-<p>This update is configuration and documentation work. Cursor and TRAE client tool discovery, model calls and cross-session notebook use remain unverified. Earlier MCP backend checks retain their dated scope below; they are not new client acceptance results. No new quality, token-saving or marketplace-listing claim is made. <a href="../cursor_trae/">English setup</a> · <a href="../cursor_trae_zh/">中文接入</a>.</p>
+<p>This update is configuration and documentation work. Cursor and TRAE client tool discovery, model calls and cross-session notebook use remain unverified. Earlier MCP backend checks retain their dated scope below; they are not new client acceptance results. No new quality, token-saving or marketplace-listing claim is made. <a href="../cursor_trae/">English setup</a>.</p>
 <p><a id="windows-codex-retention-20261005"></a></p>
 <h2 id="windows-codex-context-budgets-and-provider-input-2026-10-05">Windows Codex context budgets and provider input — 2026-10-05</h2>
 <p>Used the installed preview.4 native MCP tool and Windows desktop-bundled Codex 0.160.0 with the original <code>gpt-6.1-sol</code> model, OpenAI provider and <code>ultra</code> effort. The three checked preparation sources (<code>easy.py</code>, <code>mcp_server.py</code>, <code>compiler.py</code>) matched repository commit <code>ad89208</code>. Personal configuration stayed unchanged, with no feature, MCP or tool-namespace override. Every answering condition received the same synthetic-task developer instruction.</p>
@@ -515,7 +471,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </table>
 <p>All 36 fresh ephemeral answering turns completed, with no observed answering tool calls or model reroutes. All 27 prepared contexts selected <code>tomc_raw</code>, retaining source blocks without state, relation or count records. This is a source-selection test on ordinary prose, rather than an independent validation of operation compilation. It used no notebook operations.</p>
 <p>Input is the final provider <code>inputTokens</code>, including cached input, host instructions and tool definitions. Cache counts are not subtracted, and no estimated host overhead is removed. Savings average each history's paired ratio rather than taking a ratio of aggregate means. Answers were rechecked against current values; page-limit scoring checks the numerical cap but does not distinguish inclusive and exclusive wording. The record retains original grading and raw usage updates. The figures cover one answering turn per condition, not extra model turns for in-chat preparation or recall; telemetry cannot rule out hidden transport retries. No billed-cost, speedup or general coding-quality claim is made.</p>
-<p><a href="../codex_retention_20261005/">English report with length groups and reproduction commands</a> · <a href="../codex_retention_20261005_zh/">中文完整报告</a> · <a href="../validation_data/windows_codex_retention_20261005.json">Audited recorded data</a>. The separate Claude Code measurements below retain their own model and request workflow.</p>
+<p><a href="../codex_retention_20261005/">English report with length groups and reproduction commands</a> · <a href="../validation_data/windows_codex_retention_20261005.json">Audited recorded data</a>. The separate Claude Code measurements below retain their own model and request workflow.</p>
 <p>A separate stateless call in the active Codex conversation returned correct assignment and copy states. Its <a href="../validation_data/windows_codex_foreground_20261005.json">foreground receipt</a> is a tool-connection check, collected no provider usage, and is outside the 36-turn comparison. It did not exercise graphical installation.</p>
 <p><a id="windows-codex-preview4"></a></p>
 <h2 id="windows-native-codex-installation-and-model-acceptance-2026-10-04">Windows native Codex installation and model acceptance — 2026-10-04</h2>
@@ -780,6 +736,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </table>
 <p>Keeping 40% or more matched the full history at every length while cutting cost by 39–59%. At 10–20%, every wrong answer was again a value set by an earlier update of the same field; some of these values also appeared in distractors. The required share depends on how much of the history the task needs and on whether updates can be compiled into state records, so these thresholds apply to this synthetic task; they come from single runs.</p>
 <h3 id="default-budget-keep-about-80">Default budget: keep about 80%</h3>
+<p><em>Historical rule. The current default keeps 80% only up to about 10,000 estimated tokens and less for longer histories (60% at a million). The advice to answer directly under about 10,000 tokens was removed from the MCP instructions in 0.3.0.</em></p>
 <p>From this revision, <code>prepare_context</code>, <code>recall_memory</code> and the CLI keep about 80% of the history's lexical-estimate tokens when no budget is given (at least 1,024, so short histories stay intact), and the MCP instructions advise answering directly for histories under about 10,000 tokens. To choose the default, the realistic task was repeated with three generator seeds at each length (nine histories). Budgets of 50%, 60% and 70% were set explicitly; the 80% row used the new default without a budget argument. These API-style runs used Claude Code 2.1.288 and Claude Opus 5.5:</p>
 <table>
 <thead>
@@ -967,9 +924,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 <h2 id="cross-assistant-notebooks-2026-10-08">Cross-assistant notebooks, 2026-10-08</h2>
 <p>On Windows, the installed Codex and Claude Code TOMC server commands were launched over MCP stdio with a test-only <code>TOMC_MEMORY_PATH</code> pointing to one synthetic SQLite database. Seven fresh processes completed eleven tool calls. Codex saved a state-copy history; Claude Code recalled the current FastAPI value and earlier Flask snapshot, appended a Starlette update, and a restarted Codex process read that update. The registered Claude Code preview.5 project entry also read the same notebook. Concurrent appends from both clients remained present after another restart.</p>
 <p>The original saved message content was preserved exactly. This checked installed plugin-server interoperability and persistence, with no model calls or native GUI/chat handoff. The real client configurations and default databases were not modified. Clients sharing a database still need explicit save/recall requests; this is not automatic chat or cross-device synchronization. <a href="../validation_data/cross_client_memory_20261008.json">Sanitized check record</a>.</p>
-<p>中文：在 Windows 上，用已安装的 Codex 与 Claude Code 插件服务入口，通过 MCP stdio 在独立合成数据库中完成双向保存、读取、更新、重启和并发追加。7 个进程、11 次工具调用通过；原始笔记保留完整。没有调用模型或验证原生界面的自动接续，真实配置和默认数据库未改动。共享记忆本仍需显式保存、取回，以及一致的数据库路径。</p>
 <p>In a separate user-guided round trip on 2026-10-08, the owner reported that Claude Code read a Codex-saved notebook and appended an update. The current Codex session then called <code>list_memories</code> and <code>recall_memory</code>: two saved entries were returned, including the appended update. This directly confirms that Codex could read the newer stored note; the Claude Code call stream was not independently captured here. The short notebook was returned intact, so this check does not measure compression or billing savings. A status written in a note is not independent evidence that the underlying project tests ran or passed.</p>
-<p>中文：另一次用户引导检查中，用户报告 Claude Code 读取了 Codex 保存的记忆本并追加更新；随后当前 Codex 会话实际调用列表和取回工具，读到了两条记录及最新更新。此处直接观察到的是 Codex 读取结果，没有独立记录 Claude Code 的调用流。短笔记原样返回，未测量压缩或费用节省，也没有重新执行笔记中提到的项目测试。</p>
 <h2 id="initial-staging-2026-09-08">Initial staging, 2026-09-08</h2>
 <p>The initial checks used Python 3.12.13 and Gradio 5.49.1. The GitHub workflow was configured for Python 3.10 and 3.12.</p>
 <table>

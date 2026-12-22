@@ -624,19 +624,19 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-select-repositories" class="nav-link">1. Select repositories</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-select-repositories" class="nav-link">1. Select repositories</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-fetch-repository-metadata" class="nav-link">2. Fetch repository metadata</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-fetch-repository-metadata" class="nav-link">2. Fetch repository metadata</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-fetch-sampled-stargazer-timestamps" class="nav-link">3. Fetch sampled stargazer timestamps</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-fetch-sampled-stargazer-timestamps" class="nav-link">3. Fetch sampled stargazer timestamps</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-convert-stargazer-timestamps-to-daily-velocity" class="nav-link">4. Convert stargazer timestamps to daily velocity</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-convert-stargazer-timestamps-to-daily-velocity" class="nav-link">4. Convert stargazer timestamps to daily velocity</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -644,7 +644,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#5-decompose-star-velocity-if-enough-days-exist" class="nav-link">5. Decompose star velocity if enough days exist</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-decompose-star-velocity-if-enough-days-exist" class="nav-link">5. Decompose star velocity if enough days exist</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -652,7 +652,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#6-publication-language" class="nav-link">6. Publication language</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-publication-language" class="nav-link">6. Publication language</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -720,7 +720,7 @@ def save_table(df, name):
 
 </div>
 
-<h2 id="1-select-repositories">1. Select repositories</h2>
+<h2 id="section-1-select-repositories"><span id="1-select-repositories">1. Select repositories</span></h2>
 <p>Use a small basket for unauthenticated runs. Set <code>GITHUB_TOKEN</code> for higher rate limits and record the repository list because basket selection changes the result.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -790,7 +790,7 @@ pd.DataFrame({&quot;repo&quot;: repos})
 </div>
 </div>
 
-<h2 id="2-fetch-repository-metadata">2. Fetch repository metadata</h2>
+<h2 id="section-2-fetch-repository-metadata"><span id="2-fetch-repository-metadata">2. Fetch repository metadata</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
 
@@ -900,7 +900,7 @@ metadata
 </div>
 </div>
 
-<h2 id="3-fetch-sampled-stargazer-timestamps">3. Fetch sampled stargazer timestamps</h2>
+<h2 id="section-3-fetch-sampled-stargazer-timestamps"><span id="3-fetch-sampled-stargazer-timestamps">3. Fetch sampled stargazer timestamps</span></h2>
 <p>This notebook fetches a bounded number of stargazer pages for each repository. The result is a sampled history window, not complete production adoption. Increase pages or run a scheduled collection for deeper coverage.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [4]</div>
@@ -1167,7 +1167,7 @@ stars.head(20)
 </div>
 </div>
 
-<h2 id="4-convert-stargazer-timestamps-to-daily-velocity">4. Convert stargazer timestamps to daily velocity</h2>
+<h2 id="section-4-convert-stargazer-timestamps-to-daily-velocity"><span id="4-convert-stargazer-timestamps-to-daily-velocity">4. Convert stargazer timestamps to daily velocity</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
 
@@ -1364,7 +1364,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="5-decompose-star-velocity-if-enough-days-exist">5. Decompose star velocity if enough days exist</h2>
+<h2 id="section-5-decompose-star-velocity-if-enough-days-exist"><span id="5-decompose-star-velocity-if-enough-days-exist">5. Decompose star velocity if enough days exist</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [7]</div>
 
@@ -1638,7 +1638,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="6-publication-language">6. Publication language</h2>
+<h2 id="section-6-publication-language"><span id="6-publication-language">6. Publication language</span></h2>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [10]</div>
 

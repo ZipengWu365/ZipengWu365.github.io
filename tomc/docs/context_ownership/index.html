@@ -86,10 +86,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="../desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -106,23 +102,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="../workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="../workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="../deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="../deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -139,23 +123,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="./" class="dropdown-item active" aria-current="page">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="../context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="../prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="../prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -197,10 +169,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="../paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -226,23 +194,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="../platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="../windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="../windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="../codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="../codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -284,12 +240,12 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                             </a>
                         </li>
                             <li class="nav-item">
-                                <a rel="prev" href="../usage_tips_zh/" class="nav-link">
+                                <a rel="prev" href="../usage_tips/" class="nav-link">
                                     <i class="fa fa-arrow-left"></i> Previous
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" href="../context_ownership_zh/" class="nav-link">
+                                <a rel="next" href="../prompt_cache_20261017/" class="nav-link">
                                     Next <i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -340,7 +296,7 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
                     <div class="col-md-9" role="main">
 
 <h1 id="api-request-optimization-and-native-compaction">API request optimization and native compaction</h1>
-<p><a href="../context_ownership_zh/">中文</a> · <a href="../model_context_limits_20261012/">Model limits</a> · <a href="../api_reference/">API guide</a></p>
+<p><a href="../model_context_limits_20261012/">Model limits</a> · <a href="../api_reference/">API guide</a></p>
 <p>Use <strong>logical model API requests</strong>, not user dialogue turns, as the clock. An agent can make several model requests while handling one user message. <code>AutomaticChatSession</code> provides opt-in preprocessing for a caller-controlled synchronous Chat Completions loop; installing an MCP plugin does not intercept those requests.</p>
 <h2 id="simple-request-policy">Simple request policy</h2>
 <ul>
@@ -367,11 +323,11 @@ response = session.create(
 )
 </code></pre>
 <p>The same client, credentials, model, tools and request options are forwarded. The raw response or stream is returned unchanged, without extra model calls or consuming the stream. The wrapper changes only <code>messages</code>. Preserve the original history in your application; do not feed an earlier TOMC request view back as the original.</p>
-<p>Old history gets the existing default memory budget (about 80% of its lexical estimate, at least 1,024), constrained by the model/deployment budget after protected contents and reservations. System/developer instructions, the latest user task, recent messages and pending tool protocol remain unchanged. Complete earlier tool groups are treated together. Unsupported/multimodal/opaque reasoning histories and nonshrinking output pass through. Lexical and string-length estimates are not provider billing counts or a guarantee that every request fits.</p>
+<p>Old history gets the existing default memory budget (80% of its lexical estimate up to about 10,000 tokens, sliding to 60% at a million; at least 1,024), constrained by the model/deployment budget after protected contents and reservations. System/developer instructions, the latest user task, recent messages and pending tool protocol remain unchanged. Complete earlier tool groups are treated together. Unsupported/multimodal/opaque reasoning histories and nonshrinking output pass through. Lexical and string-length estimates are not provider billing counts or a guarantee that every request fits.</p>
 <p>Specify the desired output limit in the normal SDK request. If it is omitted, <code>output_reserve</code> is a planning hint (8,192 by default), not a change to the provider's actual output limit; provider defaults can be larger, such as Kimi K3's documented 131,072. The wrapper does not silently rewrite output settings.</p>
 <h2 id="native-events-and-client-scope">Native events and client scope</h2>
 <p><code>session.on_native_event("codex", event)</code> recognizes real app-server <code>contextCompaction</code> item start/completion notifications. <code>session.on_native_event("claude", event)</code> recognizes <code>PreCompact</code>/<code>PostCompact</code> hook payloads. A trusted outer integration must route the correct conversation's events. Supported/enabled flags and token-usage updates alone are not compaction events. There is no continuous log polling.</p>
-<p>This release does not install those listeners, reconfigure Claude Code/Codex/WorkBuddy, or proxy their built-in models. MCP continues to provide explicit external-history preparation and optional notebooks. Its assistant policy leaves the active chat with the host; it is not the request interceptor described above.</p>
+<p>This SDK wrapper does not install those listeners, reconfigure Claude Code/Codex/WorkBuddy, or proxy their built-in models. The separate, optional Windows request gateway (beta, part of the <a href="../desktop_companion/">desktop companion</a>) does: once activated, it points Codex and Claude Code at <code>127.0.0.1</code> and compresses eligible old history in their requests. <code>tomc restore-direct</code> undoes that. MCP continues to provide explicit external-history preparation and optional notebooks. Its assistant policy leaves the active chat with the host; it is not a request interceptor.</p>
 <p>The initial SDK wrapper supports synchronous, text Chat Completions requests. Anthropic Messages and OpenAI Responses require their own transport adapters; signed/opaque native compaction items must not be flattened into text. GPT-6.1 Sol tool calling specifically requires Responses according to <a href="https://developers.openai.com/api/docs/models/gpt-6.1-sol">its model page</a>.</p>
 <h2 id="cpu-scope">CPU scope</h2>
 <p>Decision gating uses counters and cached metadata, with no separate LLM or neural service. The default lexical packing implementation now counts each row once instead of rescanning the growing packed prefix. In one local synthetic state/log fixture, 20K history tokens took 0.026 seconds and 100K took 0.293 seconds for compilation at an 80% memory budget. The earlier implementation took about 1.58 seconds at 20K and 38–47 seconds at 100K. Short randomized counter comparisons and the full 20K fixture preserved text, records and estimates. These are CPU/compiler timings, not real provider latency, billing or answer-quality measurements; they do not establish performance for every history, tokenizer or a 1M input.</p>

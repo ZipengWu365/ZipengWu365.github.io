@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="TOMC Memory provides open-source context compression and task memory for Claude Code, Codex and LLM APIs.">
+        <meta name="description" content="TOMC Memory keeps the latest version of facts that changed, and prepares smaller task context for Claude Code, Codex, other MCP clients and LLM APIs.">
         <meta name="author" content="Zipeng Wu">
         <link rel="canonical" href="https://zipengwu.me/tomc/docs/">
         <link rel="shortcut icon" href="img/favicon.ico">
@@ -85,10 +85,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="assistant_plugin_zh/" class="dropdown-item">Assistant plugins (中文)</a>
-</li>
-                                    
-<li>
     <a href="desktop_companion/" class="dropdown-item">Desktop companion</a>
 </li>
                                     
@@ -105,23 +101,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="cursor_trae_zh/" class="dropdown-item">Cursor and TRAE (中文)</a>
-</li>
-                                    
-<li>
     <a href="workbuddy/" class="dropdown-item">WorkBuddy</a>
 </li>
                                     
 <li>
-    <a href="workbuddy_zh/" class="dropdown-item">WorkBuddy (中文)</a>
-</li>
-                                    
-<li>
     <a href="deepseek_harness/" class="dropdown-item">DeepSeek Harness</a>
-</li>
-                                    
-<li>
-    <a href="deepseek_harness_zh/" class="dropdown-item">DeepSeek Harness (中文)</a>
 </li>
                                 </ul>
                             </li>
@@ -138,23 +122,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="usage_tips_zh/" class="dropdown-item">Usage tips (中文)</a>
-</li>
-                                    
-<li>
     <a href="context_ownership/" class="dropdown-item">Context ownership</a>
 </li>
                                     
 <li>
-    <a href="context_ownership_zh/" class="dropdown-item">Context ownership (中文)</a>
-</li>
-                                    
-<li>
     <a href="prompt_cache_20261017/" class="dropdown-item">Prompt caching</a>
-</li>
-                                    
-<li>
-    <a href="prompt_cache_20261017_zh/" class="dropdown-item">Prompt caching (中文)</a>
 </li>
                                     
 <li>
@@ -196,10 +168,6 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="readers_and_agents_zh/" class="dropdown-item">Readers and agent hosts (中文)</a>
-</li>
-                                    
-<li>
     <a href="paper_results/" class="dropdown-item">Paper results</a>
 </li>
                                     
@@ -225,23 +193,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 </li>
                                     
 <li>
-    <a href="platform_checks_zh/" class="dropdown-item">Platform checks (中文)</a>
-</li>
-                                    
-<li>
     <a href="windows_installation_feedback/" class="dropdown-item">Windows installation</a>
 </li>
                                     
 <li>
-    <a href="windows_installation_feedback_zh/" class="dropdown-item">Windows installation (中文)</a>
-</li>
-                                    
-<li>
     <a href="codex_retention_20261005/" class="dropdown-item">Codex input comparison</a>
-</li>
-                                    
-<li>
-    <a href="codex_retention_20261005_zh/" class="dropdown-item">Codex input comparison (中文)</a>
 </li>
                                     
 <li>
@@ -319,19 +275,11 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#what-it-stores" class="nav-link">What it stores</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#understand-the-method" class="nav-link">Understand the method</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#optional-history-storage" class="nav-link">Optional history storage</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#developer-api" class="nav-link">Developer API</a>
-              <ul class="nav flex-column">
-              </ul>
-            </li>
-            <li class="nav-item" data-bs-level="2"><a href="#measured-windows-codex-input" class="nav-link">Measured Windows Codex input</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -348,47 +296,26 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 
 <p><img src="assets/tomc_logo_20261002.png" alt="TOMC Memory" width="380"></p>
 <h1 id="tomc-memory">TOMC Memory</h1>
-<p><strong>English</strong> | <a href="https://github.com/ZipengWu365/TOMC/blob/main/README_zh.md">简体中文</a></p>
-<p><strong>TOMC Memory</strong> is an open-source context compression and task-memory tool based on Task-Oriented Memory Compilation (TOMC). It prepares context before your next LLM API call. Give it a history, a task and a memory budget. It selects source text and computes supported state, relation or count records. Send the result in place of the full history to reduce the input your model receives. Preparation runs on CPU without training or an extra model service.</p>
-<p>Use the Python API in your application, install the plugin in Codex or Claude Code, or connect Cursor, TRAE, Tencent WorkBuddy and Claude Desktop through local MCP. It processes only supplied content. Savings depend on the input and task; short histories can stay unchanged, and records plus prompt overhead can increase a request.</p>
-<p>You can also save notes in Codex and continue in Claude Code. Both TOMC servers must use the same database on the same computer. <a href="usage_tips/#reuse-notebooks">Shared-notebook setup and prompts</a>.</p>
-<p><a href="assets/plugin_usage_api_20261003.png">
-  <img src="assets/plugin_usage_api_20261003.png" alt="Install TOMC in Codex, Cursor, Claude Desktop or Claude Code. Supply history, task and budget; TOMC prepares context for the same assistant." width="1280">
-</a></p>
-<p><a href="https://zipengwu.me/tomc/">TOMC Memory project homepage</a> · <a href="https://github.com/ZipengWu365/TOMC">Source code on GitHub</a> · <a href="https://github.com/ZipengWu365/TOMC/blob/main/README_zh.md">Chinese installation guide</a></p>
+<p>v0.3.1 research preview · MIT</p>
+<p><strong>When a fact changes, only the latest version comes back.</strong> TOMC Memory prepares a smaller, task-specific context from a long history or from notes you saved, on CPU, with each kept value linked to its source line. It works as an MCP server for Codex, Claude Code and other MCP clients, and as a Python API before your own LLM call.</p>
+<p>After installing, say <strong>"Try TOMC Memory"</strong> to your assistant, or run <code>tomc try</code>.</p>
 <h2 id="start-here">Start here</h2>
 <ul>
-<li><a href="context_ownership/">Context ownership</a>: let the host compact its active chat; use TOMC for external task evidence. <a href="context_ownership_zh/">Chinese explanation</a>.</li>
-<li><a href="assistant_plugin/">Install TOMC</a>: choose Codex, Cursor, TRAE, Tencent WorkBuddy, Claude Desktop or Claude Code.</li>
-<li><a href="cursor_trae/">Cursor / TRAE MCP setup</a>: copy a local server configuration; client tool calls remain unverified. <a href="cursor_trae_zh/">Chinese guide</a>.</li>
-<li><a href="workbuddy/">Tencent WorkBuddy MCP setup</a>: configure the local server; client tool calls remain unverified. <a href="workbuddy_zh/">Chinese guide</a>.</li>
-<li><a href="usage_tips/#reuse-notebooks">Switch assistants</a>: save project notes in one client and recall them for the next task in another.</li>
-<li><a href="assistant_plugin/#prepare-context">Prepare context</a>: supply history, task and budget through the installed tool.</li>
-<li><a href="api_reference/#prepare-context-before-your-api-call">Use before an API call</a>: replace the original history with prepared messages using your existing client.</li>
-<li><a href="assistant_setup/">Manual MCP setup</a>: register an installed environment in your client.</li>
-<li><a href="usage_tips/">Usage tips (English)</a>: choose a task, check sources and use the prepared context in your next request. <a href="usage_tips_zh/">Chinese usage tips</a>.</li>
-<li><a href="windows_installation_feedback/">Windows installation feedback</a>: preview.4 native Codex installation, real model calls and earlier client checks.</li>
-<li><a href="codex_retention_20261005/">Windows Codex input comparison</a>: full history versus 40%, 60% and default 80% history budgets. <a href="codex_retention_20261005_zh/">Chinese report</a>.</li>
-<li><a href="quickstart/">See the demo</a>: inspect how TOMC prepares context for an assistant.</li>
-<li><a href="api_reference/">Python API</a>: add context preparation to an existing application.</li>
+<li><a href="assistant_plugin/">Install TOMC Memory</a>: Claude Code, Codex, Claude Desktop, Cursor, TRAE, WorkBuddy; <code>tomc setup --write</code> and <code>tomc doctor</code>.</li>
+<li><a href="https://github.com/ZipengWu365/TOMC#before-you-use-it">Before you use it</a>: what it does not do, what it stores, which clients are checked.</li>
+<li><a href="release_notes_0.3.1/">What changed in 0.3.1</a> · <a href="release_notes_0.3.0/">0.3.0</a></li>
+<li><a href="evidence/">Evidence and claims ledger</a>: every number with its source, model, sample size and version, plus the negative results. </li>
+<li><a href="usage_tips/#reuse-notebooks">Switch assistants</a>: save project notes in one client, recall them in another on the same computer.</li>
+<li><a href="api_reference/#prepare-context-before-your-api-call">Use before an API call</a>: send prepared messages in place of the original history.</li>
+<li><a href="quickstart/">Local demo</a>: see how TOMC prepares context, no model or API key needed.</li>
+<li><a href="usage_tips/">Usage tips</a></li>
 </ul>
-<p>The demo illustrates context preparation and does not create persistent notebooks across chats. It needs no model or API key. Short histories stay intact. Longer histories use rule-based routing to combine compiled records with source text, or retrieve relevant lines. The parser supports defined operations; it does not extract reliable state from arbitrary prose.</p>
+<h2 id="what-it-stores">What it stores</h2>
+<p>The Python <code>prepare_context</code> helper is stateless. The MCP tools save notebooks only when you call <code>remember_memory</code>, and save prepared results only if you turn that on (<code>tomc settings --save-mcp-results on</code>). Everything stays in a local SQLite file. <a href="https://github.com/ZipengWu365/TOMC/blob/main/SECURITY.md">Security and privacy</a></p>
 <h2 id="understand-the-method">Understand the method</h2>
-<p><a href="method/">Method semantics</a> explains state replay, relation joins, counts and budget handling. <a href="architecture/">Architecture</a> shows where the compiler fits between your history and reader. <a href="comparison_with_llmlingua/">Comparison with other tools</a> describes how compilation differs from token selection and persistent memory systems.</p>
-<p>The paper studies task-oriented memory representations. The local notebook store supplies histories to the compiler through MCP. <a href="paper_scope/">Paper scope</a> explains how the demo and benchmark implementations relate to the manuscript.</p>
-<h2 id="optional-history-storage">Optional history storage</h2>
-<p>The compiler is stateless. The local notebook tools can save supplied notes in their original form and prepare them again on recall. The current MCP runtime saves successful prepared contexts and their tasks locally by default. Context recording can be disabled in the TOMC panel; existing snapshots remain until deleted. <a href="assistant_plugin/#try-two-chats">Try two chats</a> when you want that persistence.</p>
-<h2 id="developer-api">Developer API</h2>
-<p>Prepare the history, inspect the result, then send it to your existing model. <code>prepare_context</code> returns a ready prompt, messages and compilation details with records and sources.</p>
-<p>The output is ordinary text. Use your own SDK for a text-based LLM API without changing model weights. Replace the original history for that request rather than appending the result. The included HTTP connector supports chat-completions-compatible endpoints; other providers use your own client and message format.</p>
-<p>The MCP plugin exposes tools; it does not intercept every request or remove an active chat's existing messages. Using prepared context in a new chat can avoid resending the original history. Count the full request with the provider's tokenizer to assess savings; the default memory budget uses a lexical estimate and excludes prompt overhead.</p>
-<h2 id="measured-windows-codex-input">Measured Windows Codex input</h2>
-<p>With the original <code>gpt-6.1-sol</code> model and <code>ultra</code> effort in Windows Codex 0.160.0, all four conditions answered 45/45 latest-state questions across nine synthetic histories. Mean reported request input was 42,191 tokens for full history, 28,713 at a 40% history budget, 33,344 at 60%, and 38,035 at the unchanged 80% default. Mean paired input reductions were 29.7%, 19.5% and 9.2%.</p>
-<p>These are single answering turns in new chats after preparation through the installed MCP tool. Input includes cached tokens, host instructions and tool definitions. All prepared contexts used source selection, without compiled operation records. Budget shares describe lexical history estimates; they are not percentages of the whole request or billed cost. <a href="codex_retention_20261005/">English report</a> · <a href="codex_retention_20261005_zh/">Chinese report</a> · <a href="validation_data/windows_codex_retention_20261005.json">Recorded data</a></p>
+<p><a href="method/">Method semantics</a> explains state replay, relation joins, counts and budget handling. <a href="architecture/">Architecture</a> shows where the compiler sits between your history and your model. <a href="comparison_with_llmlingua/">Comparison with other tools</a> describes how compilation differs from token selection and persistent memory systems. <a href="context_ownership/">Context ownership</a> explains why TOMC leaves the active chat to the host.</p>
 <h2 id="read-the-evidence">Read the evidence</h2>
-<p>The <a href="https://github.com/ZipengWu365/TOMC#paper-explained">README paper explanation</a> retains the manuscript title and figures. <a href="readers_and_agents/">Reader models and agent hosts</a> explains how the paper's API readers relate to Codex and Claude Code, and what the assistant tests measure. <a href="readers_and_agents_zh/">Chinese explanation</a>.</p>
-<p><a href="paper_results/">Paper results</a> reports the frozen three-reader BEAM comparisons, RULER diagnostics and construction measurements. The current snapshot comes from manuscript commit <code>7399657</code>. These are archived experiments, not scores produced by the interactive demo.</p>
-<p>Use <a href="claims_and_limitations/">claims and limitations</a> to interpret the comparisons, and <a href="reproducibility/">reproducibility</a> to verify the exported arithmetic. Historical four-reader Hybrid-RAG results remain separate.</p></div>
+<p><a href="evidence/">Evidence</a> collects the assistant trials, the v0.3.0 stale-value benchmark and the BEAM and RULER results with their conditions. <a href="paper_results/">Paper results</a> holds the paper snapshot tables (manuscript commit <code>7399657</code>). <a href="claims_and_limitations/">Claims and limitations</a> explains how to read them, and <a href="reproducibility/">Reproducibility</a> shows how to recheck the arithmetic offline with <code>make reproduce</code>. The paper is not public yet.</p></div>
             </div>
         </div>
 
@@ -470,5 +397,5 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-03 23:05:42.151489+00:00
+Build Date UTC : 2026-12-22 20:40:40.854024+00:00
 -->

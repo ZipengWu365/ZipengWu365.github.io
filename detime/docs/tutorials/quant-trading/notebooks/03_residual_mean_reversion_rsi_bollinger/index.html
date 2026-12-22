@@ -628,19 +628,19 @@ display:flex!important;min-width:0;max-width:100%;flex:0 1 auto;flex-wrap:wrap}
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#1-real-ohlcv-input" class="nav-link">1. Real OHLCV input</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-real-ohlcv-input" class="nav-link">1. Real OHLCV input</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#2-classical-baselines" class="nav-link">2. Classical baselines</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-classical-baselines" class="nav-link">2. Classical baselines</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#3-detime-residual-cycle-trend-and-volume-features" class="nav-link">3. DeTime residual, cycle, trend and volume features</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-detime-residual-cycle-trend-and-volume-features" class="nav-link">3. DeTime residual, cycle, trend and volume features</a>
               <ul class="nav flex-column">
               </ul>
             </li>
-            <li class="nav-item" data-bs-level="2"><a href="#4-residual-reversion-strategies" class="nav-link">4. Residual reversion strategies</a>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-residual-reversion-strategies" class="nav-link">4. Residual reversion strategies</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -752,7 +752,7 @@ report_dir.mkdir(parents=True, exist_ok=True)
 
 </div>
 
-<h2 id="1-real-ohlcv-input">1. Real OHLCV input</h2>
+<h2 id="section-1-real-ohlcv-input"><span id="1-real-ohlcv-input">1. Real OHLCV input</span></h2>
 <p>The notebook is executable without network access by using the bundled historical GOOG OHLCV export from the Learn Algorithmic Trading material. The live scripts use Yahoo Finance through <code>yfinance</code> when a network is available.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [2]</div>
@@ -828,7 +828,7 @@ display(audit)
 </div>
 </div>
 
-<h2 id="2-classical-baselines">2. Classical baselines</h2>
+<h2 id="section-2-classical-baselines"><span id="2-classical-baselines">2. Classical baselines</span></h2>
 <p>These are intentionally simple. They show what the original tutorial style would usually teach before introducing decomposition.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [3]</div>
@@ -951,7 +951,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="3-detime-residual-cycle-trend-and-volume-features">3. DeTime residual, cycle, trend and volume features</h2>
+<h2 id="section-3-detime-residual-cycle-trend-and-volume-features"><span id="3-detime-residual-cycle-trend-and-volume-features">3. DeTime residual, cycle, trend and volume features</span></h2>
 <p>The feature factory uses walk-forward decomposition. The latest feature at each step is carried forward until the next training window closes, avoiding full-sample decomposition leakage.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [5]</div>
@@ -1326,7 +1326,7 @@ plt.show()
 </div>
 </div>
 
-<h2 id="4-residual-reversion-strategies">4. Residual reversion strategies</h2>
+<h2 id="section-4-residual-reversion-strategies"><span id="4-residual-reversion-strategies">4. Residual reversion strategies</span></h2>
 <p>The DeTime variants do not directly buy a lower band break. They require a negative residual, a non-broken trend state, a turning cycle and non-weak volume participation.</p>
 <div class="notebook-cell">
 <div class="notebook-input-label">In [7]</div>
