@@ -197,6 +197,38 @@ button, summary, select { cursor: pointer; }
 .hero-stats a { color: inherit; text-decoration: none; }
 .hero-stats a:hover, .hero-stats a:focus-visible { color: var(--accent-dark); text-decoration: underline; }
 .hero-author { color: var(--muted); font-size: .85rem; }
+#cloudrift-grant {
+  scroll-margin-top: 8rem;
+  background: linear-gradient(105deg, #201a3c, #151b34 52%, #1b2246);
+  color: #e4e6f5;
+  font-size: .94rem;
+  line-height: 1.45;
+  text-align: center;
+}
+#cloudrift-grant p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: .85rem;
+  padding: .24rem 1rem;
+  text-wrap: balance;
+}
+#cloudrift-grant .sponsor-name, #cloudrift-grant a {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+}
+#cloudrift-grant a { min-height: 44px; color: white; }
+#cloudrift-grant img { width: 9.5rem; height: auto; }
+#cloudrift-grant a:hover img { filter: brightness(1.18); }
+#cloudrift-grant a:focus-visible { outline-color: #aec7ff; outline-offset: 0; }
+#cloudrift-grant strong { font-weight: 650; color: white; }
+@media (max-width: 46rem) {
+  #cloudrift-grant { font-size: .86rem; }
+  #cloudrift-grant p { flex-direction: column; padding: 0 1rem .68rem; }
+  #cloudrift-grant img { width: 8.4rem; }
+}
 .action { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); background: white; padding: .63rem .94rem; border: 1px solid #dcd9ee; border-radius: 8px; font-size: .9rem; font-weight: 700; text-decoration: none; }
 .action:hover { background: var(--wash); color: var(--accent-dark); }
 
@@ -643,6 +675,12 @@ main { flex:1; }
     <div class="header-actions"><a class="github-link" href="https://github.com/ZipengWu365/ZipTime">GitHub</a><a class="hire-link" href="/ziptime/contact/">Work with me</a></div>
   </div>
 </header>
+<aside id="cloudrift-grant" aria-label="Compute sponsor">
+  <p>
+    <span class="sponsor-name">Thanks to <a href="https://cloudrift.ai/" rel="sponsored"><img src="/ziptime/cloudrift.webp" width="529" height="84" alt="CloudRift"></a></span>
+    <span>for supporting ZipTime with <strong>US$1,000 in GPU credits</strong>.</span>
+  </p>
+</aside>
 <main class="wrap" id="main">
 <section class="hero" id="news" aria-labelledby="title">
 <div class="hero-copy">
@@ -669,7 +707,6 @@ main { flex:1; }
       <p class="hero-matchup-source">Two CPU threads · 512 inputs · 64 forecast steps · <a href="/ziptime/report/#latency">Test details →</a></p>
     </div>
     <p class="hero-author">By <a href="/ziptime/contact/">Zipeng Wu</a> · University of Birmingham · <button type="button" data-usage-open class="zt-privacy">Usage stats &amp; opt-out</button></p>
-    <p class="hero-author" id="cloudrift-grant" style="scroll-margin-top: 8rem">I thank <a href="https://cloudrift.ai/">CloudRift</a> for supporting ZipTime with US$1,000 in GPU credits.</p>
     <div class="opportunity">
       <a class="opportunity-note" href="/ziptime/contact/">
         <span class="note-tape" aria-hidden="true"></span>
