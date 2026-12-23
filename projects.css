@@ -1,9 +1,20 @@
-.project-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.15rem; margin: 0 0 1.8rem; padding: .85rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
-.project-nav a[aria-current="page"] { color: var(--text); font-weight: 500; }
-.article-jump { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: 1.2rem 0 2rem; }
-.article-group { margin: 2.5rem 0; scroll-margin-top: 7rem; }
-.article-list { padding-left: 1.2rem; }
-.article-list li { margin: 0 0 .8rem; }
-.article-list small { display: block; color: var(--muted); line-height: 1.45; }
-.article-group h3 { margin-top: 1.5rem; }
-.article-intro { color: var(--muted); max-width: 44rem; }
+.project-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0 0 2.4rem; font-size: .95rem; }
+.project-nav a { border-radius: 8px; background: var(--soft); padding: .5rem .85rem; color: var(--text); font-weight: 600; }
+.project-nav a:hover { background: #ebe8fa; color: var(--link); text-decoration: none; }
+.project-nav a[aria-current="page"] { background: var(--text); color: #fff; }
+.article-jump { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.2rem 0 2.4rem; font-weight: 600; }
+.article-group { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-auto-flow: dense; align-items: start; column-gap: var(--gap); border-top: 1px solid var(--line); padding: 1.8rem 0 1.2rem; }
+.article-group > * { grid-column: 2; }
+.article-group > h2, .article-group > .article-intro { grid-column: 1; margin: 0; }
+.article-group h2 a { color: var(--text); }
+.article-group h3 { margin: 0 0 .8rem; }
+.article-intro { color: var(--muted); font-size: .97rem; }
+.article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin: 0 0 1.8rem; padding: 0; list-style: none; line-height: 1.4; }
+.article-list a { font-weight: 500; }
+.article-list small { display: block; margin-top: .15rem; color: var(--muted); font-size: .88rem; }
+@media (max-width: 760px) {
+  .article-group { display: block; }
+  .article-group h2 { margin-bottom: .3rem; }
+  .article-group .article-intro { margin-bottom: 1.2rem; }
+  .article-list { grid-template-columns: minmax(0, 1fr); }
+}

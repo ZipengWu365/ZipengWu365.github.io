@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1) pure-synthetic foundation model, DeTime, EchoTime, and TOMC Memory.">
   <link rel="canonical" href="https://zipengwu.me/software.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261010-tomc">
+  <link rel="stylesheet" href="styles.css?v=20261223-compact">
   <meta property="og:title" content="ZipTime (Zip-5M-v0.1) &amp; Time-Series Research Software | Zipeng Wu">
   <meta property="og:description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1), DeTime, EchoTime, and TOMC Memory.">
   <meta property="og:type" content="website">
@@ -20,13 +20,13 @@
   <meta name="twitter:description" content="Explore Zipeng Wu&#x27;s open-source time-series models and research software: ZipTime (Zip-5M-v0.1), DeTime, EchoTime, and TOMC Memory.">
   <meta name="twitter:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta name="twitter:image:alt" content="Portrait of Zipeng Wu.">
-  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/projects.css?v=20261223-compact">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
   <header class="site-header" aria-label="Primary navigation">
     <div class="nav-inner">
-      <a class="brand" href="/" aria-label="Zipeng Wu homepage">Zipeng Wu</a>
+      <a class="brand" href="/" aria-label="Zipeng Wu homepage"><img src="/assets/img/sphere.svg" width="36" height="36" alt="">Zipeng Wu</a>
       <nav>
         <a href="/">About</a>
         <a href="research.html">Research</a>
@@ -53,7 +53,7 @@
         <article id="ziptime">
           <h2><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a> <span class="software-date">December 2026</span></h2>
           <p>Compact 5.2M-parameter zero-shot probabilistic time-series foundation model trained with 100% pure-synthetic pretraining (zero real-world training series). Currently served via a hosted preview inference API during zero-leakage benchmark verification, with open weights (<code>CC-BY-NC-4.0</code>) planned upon preprint release.</p>
-          <p><a href="/ziptime/">ZipTime (Zip-5M-v0.1) overview &amp; benchmarks</a> · <a href="https://github.com/ZipengWu365/ZipTime">Repository on GitHub</a></p>
+          <p><a href="/ziptime/">ZipTime (Zip-5M-v0.1) overview &amp; benchmarks</a> · <a href="https://github.com/ZipengWu365/ZipTime">Repository on GitHub</a> · <a href="https://timeinfra.tech/explore.html#forecast">Try it on TimeInfra</a></p>
         </article>
         <article id="tomc">
           <h2><a href="/tomc/">TOMC Memory</a> <span class="software-date">October 2026</span></h2>
@@ -62,22 +62,27 @@
           <p><a href="/tomc/guides/">Context compression and task-memory guides</a> · <a href="/tomc/examples/">Recorded context compression examples</a></p>
         </article>
         <article id="detime">
-          <h2><a href="/detime/">DeTime: Time-Series Decomposition in Python</a></h2>
+          <h2><a href="/detime/">DeTime: Time-Series Decomposition in Python</a> <span class="software-count"><a href="https://pepy.tech/projects/detime-toolkit">15k PyPI downloads</a></span></h2>
           <p>DeTime (also written De-Time) is an open-source Python toolkit and CLI for extracting trend, seasonal or oscillatory components, and residuals from univariate and multichannel time series. It provides a shared interface for SSA, MSSA, STL, VMD, EMD, wavelets, and other decomposition methods. Install the package as <code>detime-toolkit</code> and import it as <code>detime</code>.</p>
           <p><a href="https://zipengwu.me/detime/docs/">DeTime documentation and examples</a> · <a href="https://github.com/systems-mechanobiology/DeTime">Source code on GitHub</a> · <a href="https://pypi.org/project/detime-toolkit/">Install from PyPI</a></p>
           <p>Start with the <a href="https://zipengwu.me/detime/docs/quickstart/">Python decomposition quickstart</a>, <a href="https://zipengwu.me/detime/docs/methods/">choose a decomposition method</a>, or explore the <a href="https://zipengwu.me/detime/docs/tutorials/quant-trading/">decomposition-based quant research tutorials</a>.</p>
         </article>
-        <article>
-          <h2><a href="/EchoTime/">EchoTime</a></h2>
+        <article id="echotime">
+          <h2><a href="/EchoTime/">EchoTime</a> <span class="software-count"><a href="https://pepy.tech/projects/echotime">1.9k PyPI downloads</a></span></h2>
           <p>Explainable time-series similarity for humans and agents. Compares time series and datasets, explains structural matches or differences, and emits compact JSON plus shareable HTML reports.</p>
-          <p><a href="/EchoTime/">EchoTime project page</a> · <a href="/EchoTime/articles/">Articles</a> · <a href="/EchoTime/guide/">Documentation</a> · <a href="https://github.com/ZipengWu365/EchoTime">Source code on GitHub</a></p>
+          <p><a href="/EchoTime/">EchoTime project page</a> · <a href="/EchoTime/articles/">Articles</a> · <a href="/EchoTime/guide/">Documentation</a> · <a href="https://github.com/ZipengWu365/EchoTime">Source code on GitHub</a> · <a href="https://timeinfra.tech/echotime/">EchoTime on TimeInfra</a></p>
         </article>
+      <article id="benchmarks">
+          <h2>Benchmarks and paper code</h2>
+          <ul class="code-list"><li><a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench</a> <span class="count">3.3k downloads</span><br>Harmonised wrist-worn activity recognition tasks with repeated participant-held-out evaluation splits. <a href="https://timeinfra.tech/atlas.html#wristharbench">Protocol on TimeInfra</a></li><li><a href="https://huggingface.co/Zipeng365/WISP">WISP</a> <span class="count"></span><br>Code for composable wrist-worn activity recognition on CPUs.</li><li><a href="https://github.com/ZipengWu365/TSDecompose-Benchmark">TSDecompose-Benchmark</a> <span class="count">1.2k downloads</span><br>Benchmark code and data for the ICML 2026 decomposition paper. <a href="https://timeinfra.tech/atlas.html#tsdecompose-benchmark">Protocol on TimeInfra</a></li><li><a href="https://github.com/WuzipengYL/iTARGET-Interpretable-Tailored-Age-Regression-for-Grouped-Epigenetic-Traits">iTARGET</a> <span class="count"></span><br>Code for the BIBM 2024 paper on interpretable epigenetic age regression.</li></ul>
+        </article>
+      <p class="count-note" id="counts">Counts checked on 23 December 2026. PyPI downloads are all-time totals from pepy.tech for <a href="https://pepy.tech/projects/detime-toolkit">DeTime</a> and <a href="https://pepy.tech/projects/echotime">EchoTime</a>, including automated downloads.</p>
       </div>
       <p><a href="/articles/">Read articles and tutorials across all three projects →</a></p>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">Copyright 2026 Zipeng Wu.</div>
+    <div class="footer-inner">Copyright 2026 Zipeng Wu. I also lead <a href="https://timeinfra.tech/">TimeInfra</a>, a public guide to time series tools, datasets and benchmarks.</div>
   </footer>
 </body>
 </html>

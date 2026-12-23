@@ -7,7 +7,7 @@
   <meta name="description" content="Explore Zipeng Wu&#x27;s research on time-series representation, decomposition, similarity and retrieval, forecasting, and interpretable regression.">
   <link rel="canonical" href="https://zipengwu.me/research.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261001-publications">
+  <link rel="stylesheet" href="styles.css?v=20261223-compact">
   <meta property="og:title" content="Time-Series &amp; Temporal Representation Research | Zipeng Wu">
   <meta property="og:description" content="Explore Zipeng Wu&#x27;s research on time-series representation, decomposition, similarity and retrieval, forecasting, and interpretable regression.">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
   <a class="skip-link" href="#content">Skip to main content</a>
   <header class="site-header" aria-label="Primary navigation">
     <div class="nav-inner">
-      <a class="brand" href="/" aria-label="Zipeng Wu homepage">Zipeng Wu</a>
+      <a class="brand" href="/" aria-label="Zipeng Wu homepage"><img src="/assets/img/sphere.svg" width="36" height="36" alt="">Zipeng Wu</a>
       <nav>
         <a href="/">About</a>
         <a class="active" href="research.html">Research</a>
@@ -44,15 +44,36 @@
     </section>
     <section class="section research-overview" id="research-map" aria-labelledby="map-heading">
       <h2 id="map-heading">Temporal Representation: A Map of My Research</h2>
-      <p>My research connects three themes through <strong>temporal representation</strong>: decomposition, similarity and retrieval, and prediction and regression. Current directions extend these themes. <a href="/tomc/">TOMC Memory</a> belongs within the representation and compression direction.</p>
-      <figure class="research-map">
-        <picture>
-          <source media="(max-width: 600px)" srcset="assets/img/temporal-representation-black-mobile-20261015-v5.png">
-          <img src="assets/img/temporal-representation-black-20261015-v5.png" alt="Research map in three columns: Decomposition, Similarity and Retrieval, and Prediction and Regression, under the higher-level theme Temporal Representation. Current directions appear below. Accepted semantics-enhanced forecasting work belongs to Similarity and Retrieval. TOMC Memory is research software within Symbolic Representation and Compression, for context compression and task memory." width="3200" height="2440">
-        </picture>
-        <figcaption>Decomposition, retrieval and prediction sit under the broader theme of temporal representation. Publications, accepted workshop work and software appear within each theme; current directions appear below. <a href="assets/img/temporal-representation-black-20261015-v5.png">Full-size image</a> · <a href="assets/slides/temporal-representation-black-20261015-v5.pptx">Editable PowerPoint</a></figcaption>
-      </figure>
+      <p>My research connects its themes through <strong>temporal representation</strong>. I am now building time series foundation models, both general-purpose and for physiological signals. The general direction covers forecasting, classification and clustering. These extend my published work on decomposition, similarity and retrieval, and prediction and regression.</p>
+      <table class="rmap"><thead><tr><th scope="col">Theme</th><th scope="col">Papers and projects</th><th scope="col">Software and data</th></tr></thead>
+<tbody><tr class="map-group"><th colspan="3" scope="rowgroup">Working on now</th></tr>
+<tr><th scope="row"><a href="#foundation-models">General time series foundation models</a></th><td><ul class="papers"><li><span class="venue">Preview</span> <span><a href="/ziptime/">ZipTime (Zip-5M-v0.1): zero-shot probabilistic forecasting</a></span></li><li><span class="venue">In progress</span> <span>Time series classification</span></li><li><span class="venue">In progress</span> <span>Time series clustering</span></li></ul></td><td><ul><li><a href="/ziptime/">ZipTime results and API</a></li><li><a href="https://timeinfra.tech/explore.html#forecast">Forecast playground</a></li></ul></td></tr>
+<tr><th scope="row"><a href="#physiological-signals">Physiological signal foundation models</a></th><td><ul class="papers"><li><span class="venue">In progress</span> <span>EEG foundation model</span></li><li><span class="venue">Preprint 2026</span> <span><a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/">WISP: wrist-worn activity recognition</a></span></li></ul></td><td><ul><li><a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench</a> <span class="count">3.3k downloads</span></li><li><a href="https://huggingface.co/Zipeng365/WISP">WISP code</a></li></ul></td></tr>
+</tbody>
+<tbody><tr class="map-group"><th colspan="3" scope="rowgroup">Published work and tools</th></tr>
+<tr><th scope="row"><a href="#component-representations">Decomposition</a></th><td><ul class="papers"><li><span class="venue">ICML 2026</span> <span><a href="https://proceedings.mlr.press/v306/wu26bh.html">Time-Series Decomposition as a Standalone Task</a></span></li><li><span class="venue">MIIR 2025</span> <span><a href="https://doi.org/10.33774/miir-2025-btsjk">Non-contact ultrasound testing of batteries</a></span></li></ul></td><td><ul><li><a href="/detime/">DeTime</a> <span class="count">15k downloads</span></li><li><a href="https://github.com/ZipengWu365/TSDecompose-Benchmark">TSDecompose-Benchmark</a> <span class="count">1.2k downloads</span></li></ul></td></tr>
+<tr><th scope="row"><a href="#similarity">Similarity and retrieval</a></th><td><ul class="papers"><li><span class="venue">AAAI 2027</span> <span><a href="publications.html#timeecho-aaai2027">TimeEcho: training-free retrieval for forecasting</a></span></li><li><span class="venue">KDD 2026</span> <span><a href="https://arxiv.org/abs/2606.04135">Stationarity-aware retrieval-augmented forecasting</a></span></li><li><span class="venue">ICML 2026 workshop</span> <span><a href="https://research.birmingham.ac.uk/en/publications/semantics-enhanced-retrieval-augmented-time-series-forecasting/">Semantics-enhanced retrieval-augmented forecasting</a></span></li></ul></td><td><ul><li><a href="/EchoTime/">EchoTime</a> <span class="count">1.9k downloads</span></li></ul></td></tr>
+<tr><th scope="row"><a href="#forecasting">Prediction and regression</a></th><td><ul class="papers"><li><span class="venue">BIBM 2024</span> <span><a href="https://doi.org/10.1109/BIBM62325.2024.10821890">iTARGET: interpretable epigenetic age regression</a></span></li><li><span class="venue">Heliyon 2023</span> <span><a href="https://doi.org/10.1016/j.heliyon.2023.e18771">Online multi-task learning for COVID-19 prediction</a></span></li><li><span class="venue">ICONIP 2023</span> <span><a href="https://doi.org/10.1007/978-981-99-8067-3_3">Correlated online kNN regressor chains</a></span></li><li><span class="venue">ICONIP 2022</span> <span><a href="https://doi.org/10.1007/978-981-99-1648-1_1">Interpretable hierarchical load forecasting</a></span></li><li><span class="venue">IJCNN 2020</span> <span><a href="https://doi.org/10.1109/IJCNN48605.2020.9207160">Dynamic regressor chains for taxi demand</a></span></li></ul></td><td><ul><li><a href="https://github.com/WuzipengYL/iTARGET-Interpretable-Tailored-Age-Regression-for-Grouped-Epigenetic-Traits">iTARGET code</a></li></ul></td></tr>
+<tr><th scope="row"><a href="software.html">Tools and infrastructure</a></th><td><ul class="papers"><li><span class="venue">Website</span> <span><a href="https://timeinfra.tech/">TimeInfra: time series tools, datasets and benchmarks</a></span></li><li><span class="venue">Software</span> <span><a href="/tomc/">TOMC Memory: context and task memory for AI assistants</a></span></li></ul></td><td><ul><li><a href="https://github.com/ZipengWu365/TOMC">TOMC on GitHub</a></li></ul></td></tr>
+</tbody>
+</table>
+      <p class="map-note"><a href="assets/slides/temporal-representation-20261223-v7.pptx">Editable PowerPoint of this map</a></p>
       <div class="research-directions">
+        <article class="full-width" id="current-research">
+          <h3>Current Research</h3>
+          <p>These directions extend the published work below.</p>
+        </article>
+        <article id="foundation-models">
+<h3>General time series foundation models</h3>
+<p><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a> is an ongoing 5.2M-parameter zero-shot probabilistic time-series foundation model trained with 100% pure-synthetic pretraining (zero real-world training series). <a href="https://github.com/ZipengWu365/ZipTime">GitHub</a>.</p>
+<p id="classification">I am also working on time series classification, which distinguishes classes from temporal structure, and time series clustering, which groups series without labels.</p>
+</article>
+<article id="physiological-signals">
+<h3>Physiological signal foundation models</h3>
+<p>I am working on a foundation model for EEG.</p>
+<p><a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/">WISP: Composable Representations for Wrist-Worn Activity Recognition</a> is a first-author preprint. <a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench</a> provides harmonised wrist-worn activity recognition tasks with explicit stream-selection rules and repeated participant-held-out evaluation splits.</p>
+<p>The UKRI/AIRR project <em>From Minutes to Decades: Learning World Models of Human Ageing from the Wrist</em> is listed under <a href="awards.html">awards and grants</a>.</p>
+</article>
         <article id="representation-core">
           <h3>Common basis: representation theory</h3>
           <p>My research studies representation operators <strong>Φ: T → R</strong>, their composition, and five properties: information preservation, distance preservation, invariance, reconstructability, and commutativity. This framework connects questions about temporal structure with my earlier work on output dependence and interpretable prediction; each task requires different information to be retained.</p>
@@ -68,6 +89,7 @@
         <article id="similarity">
           <h3>2. Similarity &amp; Retrieval</h3>
           <p><a href="https://arxiv.org/abs/2606.04135">Stationarity-Aware Retrieval-Augmented Time Series Forecasting</a> (SARAF, KDD 2026) selects and aggregates historical segments using temporal similarity, diversity, and stationarity. This connects retrieval directly to forecasting.</p>
+          <p><a href="publications.html#timeecho-aaai2027">TimeEcho: A Training-Free Retrieval Framework for Time Series Forecasting</a> is accepted to AAAI 2027.</p>
           <p><strong>Software:</strong> <a href="/EchoTime/">EchoTime</a> provides explainable structural comparison of time series and datasets.</p>
           <h4 id="current-retrieval">Semantics-enhanced retrieval</h4>
           <p><a href="https://research.birmingham.ac.uk/en/publications/semantics-enhanced-retrieval-augmented-time-series-forecasting/">Semantics-Enhanced Retrieval-Augmented Time Series Forecasting</a> is accepted / in press for an ICML 2026 workshop. It extends the retrieval research theme.</p>
@@ -86,27 +108,18 @@
             <li><a href="https://doi.org/10.1109/BIBM62325.2024.10821890">iTARGET: Interpretable Tailored Age Regression for Grouped Epigenetic Traits</a> (BIBM 2024). Uses age-specific CpG features and group-specific regression for interpretable age prediction. This is an adjacent application to epigenetic feature vectors.</li>
           </ul>
         </article>
-        <article class="full-width" id="current-research">
-          <h3>Current Research</h3>
-          <p>These directions extend the published work above.</p>
-        </article>
-        <article id="compression">
-          <h3>Symbolic representation, compression &amp; tokenization</h3>
-          <p>Current work studies temporal tokens and pure-synthetic pretraining for foundation and world models, including <em>Time Series Language and Foundation Model</em> and <em>Language-Action Time-Series Tokenization for Efficient VLA Policies</em>. See the <a href="awards.html">associated compute allocations</a> and the ongoing <a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a> zero-shot time-series foundation model (<a href="https://github.com/ZipengWu365/ZipTime">GitHub</a>).</p>
+<article class="full-width" id="compression">
+          <h3>4. Symbolic representation, compression &amp; tokenization</h3>
+          <p>This work studies temporal tokens and pure-synthetic pretraining for foundation and world models, including <em>Time Series Language and Foundation Model</em> and <em>Language-Action Time-Series Tokenization for Efficient VLA Policies</em>. See the <a href="awards.html">associated compute allocations</a>.</p>
           <p><strong>Literature examples:</strong> PAA stores segment means; <a href="https://www.cs.ucr.edu/~stelo/papers/DMKD03.pdf">SAX</a> adds symbolic encoding, while <a href="https://doi.org/10.1109/SSCI50451.2021.9660130">SAA-SAX</a> encodes slope-based aggregates.</p>
           <p><strong>Recent work &mdash; October 2026:</strong> <a href="/tomc/">TOMC Memory</a> is research software within this direction. It extends compact sequence representations to conversational histories, constructing task-oriented records and combining them with selected source text under a memory budget. It also saves and recalls explicit task notes for reuse across assistants.</p>
-        </article>
-
-        <article id="classification">
-          <h3>Time-series classification</h3>
-          <p>Time-series classification extends the representation question to distinguishing classes from temporal structure.</p>
         </article>
       </div>
       <p>See the <a href="publications.html">publication list</a> for full bibliographic details and the <a href="software.html">software page</a> for tools.</p>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">Copyright 2026 Zipeng Wu.</div>
+    <div class="footer-inner">Copyright 2026 Zipeng Wu. I also lead <a href="https://timeinfra.tech/">TimeInfra</a>, a public guide to time series tools, datasets and benchmarks.</div>
   </footer>
 </body>
 </html>

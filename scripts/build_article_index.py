@@ -113,12 +113,12 @@ def build(sources, echo_catalog=None):
 <title>Articles and Tutorials: EchoTime, DeTime and TOMC Memory | Zipeng Wu</title>
 <meta name="description" content="Read Zipeng Wu's articles and tutorials on time-series similarity, decomposition, quant research, context compression and AI task memory.">
 <link rel="canonical" href="{BASE}/articles/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=20261010-tomc"><link rel="stylesheet" href="/projects.css">
+<link rel="stylesheet" href="/styles.css?v=20261223-compact"><link rel="stylesheet" href="/projects.css?v=20261223-compact">
 <meta property="og:type" content="website"><meta property="og:title" content="Articles and Tutorials | Zipeng Wu"><meta property="og:url" content="{BASE}/articles/">
 <meta property="og:description" content="Research articles and practical guides from EchoTime, DeTime and TOMC Memory."><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script></head>
 <body><a class="skip-link" href="#content">Skip to main content</a>
-<header class="site-header"><div class="nav-inner"><a class="brand" href="/">Zipeng Wu</a><nav aria-label="Primary navigation"><a href="/research.html">Research</a><a href="/software.html">Projects</a><a class="active" aria-current="page" href="/articles/">Articles</a><a href="/publications.html">Publications</a></nav></div></header>
+<header class="site-header"><div class="nav-inner"><a class="brand" href="/"><img src="/assets/img/sphere.svg" width="36" height="36" alt="">Zipeng Wu</a><nav aria-label="Primary navigation"><a href="/">About</a><a href="/research.html">Research</a><a href="/news.html">News</a><a href="/publications.html">Publications</a><a href="/awards.html">Awards</a><a href="/software.html">Software</a><a class="active" aria-current="page" href="/articles/">Articles</a></nav></div></header>
 <main id="content" class="page"><nav class="project-nav" aria-label="Research projects"><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a></nav>
 <h1>Articles and tutorials</h1><p>Research explanations, method comparisons and worked examples by Zipeng Wu, across three open-source projects.</p>
 <nav class="article-jump" aria-label="Article collections"><a href="#echotime">Time-series similarity</a><a href="#detime">Decomposition and workflows</a><a href="#tomc">AI context and memory</a></nav>

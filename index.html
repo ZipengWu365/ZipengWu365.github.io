@@ -20,8 +20,8 @@
   <meta name="twitter:description" content="Zipeng Wu is a PhD researcher at the University of Birmingham studying time-series representation, decomposition, retrieval, forecasting, and foundation models including ZipTime (Zip-5M-v0.1).">
   <meta name="twitter:image" content="https://zipengwu.me/assets/img/zipeng-wu-profile.jpg">
   <meta name="twitter:image:alt" content="Portrait of Zipeng Wu.">
-  <meta name="theme-color" content="#17324d">
-  <link rel="stylesheet" href="styles.css?v=20261010-tomc">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="styles.css?v=20261223-compact">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,13 +45,14 @@
   }
   </script>
   <meta property="og:site_name" content="Zipeng Wu">
-  <link rel="stylesheet" href="/projects.css">
+  <link rel="stylesheet" href="/projects.css?v=20261223-compact">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://timeinfra.tech/#website", "name": "TimeInfra", "url": "https://timeinfra.tech/", "creator": {"@id": "https://zipengwu.me/#person"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
   <header class="site-header" aria-label="Primary navigation">
     <div class="nav-inner">
-      <a class="brand" href="/" aria-label="Zipeng Wu homepage">Zipeng Wu</a>
+      <a class="brand" href="/" aria-label="Zipeng Wu homepage"><img src="/assets/img/sphere-live.svg" width="36" height="36" alt="">Zipeng Wu</a>
       <nav>
         <a class="active" href="/">About</a>
         <a href="research.html">Research</a>
@@ -64,126 +65,92 @@
     </div>
   </header>
 
-  <main id="content" class="page">
-    <nav class="project-nav" aria-label="Research projects"><a href="/software.html">All projects</a><a href="https://timeinfra.tech/">TimeInfra</a><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a><a href="/EchoTime/">EchoTime</a><a href="/detime/">DeTime</a><a href="/tomc/">TOMC Memory</a><a href="/articles/">All articles</a></nav>
+  <main id="content" class="page home">
     <article class="post">
-      <header class="post-header">
-        <h1>Zipeng Wu</h1>
-        <p class="desc">Temporal representation for time series and sequential data.</p>
-        <div class="link-row" aria-label="Profile links">
+      <div class="hero">
+        <header class="post-header">
+          <h1>Zipeng Wu</h1>
+          <p class="desc">I build time series foundation models and study temporal representation, from general forecasting to EEG and wearable signals.</p>
+          <p class="address">PhD Researcher in Applied Mathematics, University of Birmingham</p>
+          <div class="link-row" aria-label="Profile links">
           <a href="https://www.linkedin.com/in/zipeng-wu-a98944189/">LinkedIn</a>
           <a href="mailto:zxw365@student.bham.ac.uk">Email</a>
           <a href="https://scholar.google.com/citations?hl=en&user=CROGdXYAAAAJ">Google Scholar</a>
           <a href="https://github.com/ZipengWu365">GitHub</a>
-        </div>
-      </header>
-
-      <div class="profile float-right">
-        <img src="assets/img/zipeng-wu-profile.jpg" alt="Portrait of Zipeng Wu" width="900" height="900">
-        <div class="address">PhD Researcher in Applied Mathematics<br>University of Birmingham</div>
+        <a href="https://timeinfra.tech/">TimeInfra</a></div>
+        </header>
+        <img class="portrait" src="assets/img/zipeng-wu-profile.jpg" alt="Portrait of Zipeng Wu" width="900" height="900">
       </div>
 
-      <section class="section">
-        <h2>About me</h2>
-        <p>I am a PhD researcher in Applied Mathematics at the <a href="https://www.birmingham.ac.uk/">University of Birmingham</a>. My research focuses on <strong>temporal representation</strong>: how to represent temporal structure and use it to compare time series, predict future values, and classify sequences.</p>
-        <p>I study time series under non-stationarity, with work on decomposition, similarity, and retrieval-augmented forecasting. My current interests also include compact pure-synthetic time series foundation models (<a href="/ziptime/"><strong>ZipTime / Zip-5M-v0.1</strong></a>, <a href="https://github.com/ZipengWu365/ZipTime">GitHub</a>), symbolic representation, and temporal tokenization for foundation and world models.</p>
-        <p>I develop <a href="/detime/"><strong>DeTime: time-series decomposition in Python</strong></a>, an open-source toolkit for extracting trend, seasonal or oscillatory components, and residuals through a shared Python and command-line interface. The package is available as <a href="https://pypi.org/project/detime-toolkit/">detime-toolkit on PyPI</a>.</p>
-        <p>I also lead the development of <a href="https://timeinfra.tech/"><strong>TimeInfra</strong></a>, a public website that brings together time-series tools, datasets, benchmarks and runnable Python examples, with checks for common evaluation mistakes such as data leakage.</p>
-        <p>I am also interested in <strong>sequence compression and symbolic representation</strong>: how compact representations retain information needed for a task. My recent work on <a href="/tomc/">TOMC Memory</a> explores this question for long conversational histories, drawing inspiration from time-series representations.</p>
+      <ul class="stats" aria-label="Research at a glance, December 2026"><li><a href="publications.html"><b>ICML, KDD, AAAI</b> <span>A* conference papers</span> <small>2026 to 2027</small></a></li><li><a href="https://ts-arena.live/models/6798"><b>#3</b> <span>overall on TS-Arena, live</span> <small>Of 66 models, 23 Dec 2026, provisional</small></a></li><li><a href="software.html#counts"><b>21k+</b> <span>package and dataset downloads</span> <small>PyPI 16.8k, Hugging Face 4.5k</small></a></li><li><a href="awards.html"><b>40,000</b> <span>GPU-hours awarded</span> <small>Four UKRI/AIRR projects</small></a></li></ul>
+
+      <section class="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <div class="work-lead">
+          <h3><a href="/ziptime/">ZipTime (Zip-5M-v0.1)</a></h3>
+          <p>A forecasting model with 5.2 million parameters, pretrained only on synthetic time series. On fev-bench it ranks above TimesFM-2.5 from Google, which has 231 million. In our tests it forecasts one series on a CPU in a median of 66 ms. Its online version is third by score on the live TS-Arena leaderboard (23 Dec 2026) and <a href="/ziptime/live/">led the FINGRID 72-hour challenge</a> on 10 Dec, both provisional.</p>
+          <figure><svg class="fev" viewBox="0 0 560 254" role="img" aria-labelledby="fev-t"><title id="fev-t">fev-bench win rate against model size for the 19 models with a published size. Zip-5M has 5.2 million parameters and a 48.67% win rate, above TiRex, TimesFM-2.5 and TabPFN-TS-3.</title><line class="grid" x1="40" x2="548" y1="214.0" y2="214.0"/><text class="tick" x="32" y="218.0" text-anchor="end">0%</text><line class="grid" x1="40" x2="548" y1="114.0" y2="114.0"/><text class="tick" x="32" y="118.0" text-anchor="end">50%</text><line class="grid" x1="40" x2="548" y1="14.0" y2="14.0"/><text class="tick" x="32" y="18.0" text-anchor="end">100%</text><text class="tick" x="110.3" y="231" text-anchor="middle">10M</text><text class="tick" x="287.0" y="231" text-anchor="middle">100M</text><text class="tick" x="463.7" y="231" text-anchor="middle">1B</text><text class="tick" x="294.0" y="250" text-anchor="middle">Parameters (log scale)</text><g class="dot"><circle class="hit" cx="494.8" cy="28.6" r="13"/><circle cx="494.8" cy="28.6" r="4.5"/><title>Chronos-3 Large: 1.5B parameters, 92.71% win rate, #1 of 50</title></g><text class="lab" x="494.8" y="46.6" text-anchor="middle">Chronos-3 Large</text><g class="dot"><circle class="hit" cx="406.2" cy="32.9" r="13"/><circle cx="406.2" cy="32.9" r="4.5"/><title>Chronos-3 Base: 473M parameters, 90.53% win rate, #2 of 50</title></g><g class="dot"><circle class="hit" cx="293.6" cy="55.2" r="13"/><circle cx="293.6" cy="55.2" r="4.5"/><title>TimeH2O-v1: 109M parameters, 79.41% win rate, #8 of 50</title></g><g class="dot"><circle class="hit" cx="326.4" cy="55.5" r="13"/><circle cx="326.4" cy="55.5" r="4.5"/><title>ci-proto: 167M parameters, 79.24% win rate, #9 of 50</title></g><g class="dot"><circle class="hit" cx="343.6" cy="62.3" r="13"/><circle cx="343.6" cy="62.3" r="4.5"/><title>Timestral-209M: 209M parameters, 75.84% win rate, #10 of 50</title></g><g class="dot"><circle class="hit" cx="114.8" cy="68.7" r="13"/><circle cx="114.8" cy="68.7" r="4.5"/><title>ChakraTS-OS-10M: 10.6M parameters, 72.67% win rate, #14 of 50</title></g><g class="dot"><circle class="hit" cx="359.1" cy="70.2" r="13"/><circle cx="359.1" cy="70.2" r="4.5"/><title>t0-gamma: 256M parameters, 71.92% win rate, #15 of 50</title></g><g class="dot"><circle class="hit" cx="370.5" cy="76.6" r="13"/><circle cx="370.5" cy="76.6" r="4.5"/><title>Simons-297M: 297M parameters, 68.71% win rate, #16 of 50</title></g><g class="dot"><circle class="hit" cx="378.9" cy="81.4" r="13"/><circle cx="378.9" cy="81.4" r="4.5"/><title>TimesFM-3: 331M parameters, 66.29% win rate, #17 of 50</title></g><text class="lab" x="387.9" y="86.4" text-anchor="start">TimesFM-3</text><g class="dot"><circle class="hit" cx="301.0" cy="98.7" r="13"/><circle cx="301.0" cy="98.7" r="4.5"/><title>Chronos-2: 120M parameters, 57.63% win rate, #21 of 50</title></g><text class="lab" x="292.0" y="102.7" text-anchor="end">Chronos-2</text><g class="dot"><circle class="hit" cx="532.5" cy="100.9" r="13"/><circle cx="532.5" cy="100.9" r="4.5"/><title>Toto-2.0-2.5B: 2.45B parameters, 56.57% win rate, #22 of 50</title></g><g class="dot"><circle class="hit" cx="206.4" cy="119.2" r="13"/><circle cx="206.4" cy="119.2" r="4.5"/><title>TiRex: 35M parameters, 47.39% win rate, #28 of 50</title></g><text class="lab" x="214.4" y="120.2" text-anchor="start">TiRex</text><g class="dot"><circle class="hit" cx="351.3" cy="125.0" r="13"/><circle cx="351.3" cy="125.0" r="4.5"/><title>TimesFM-2.5: 231M parameters, 44.51% win rate, #29 of 50</title></g><text class="lab" x="360.3" y="130.0" text-anchor="start">TimesFM-2.5</text><g class="dot"><circle class="hit" cx="245.2" cy="128.5" r="13"/><circle cx="245.2" cy="128.5" r="4.5"/><title>TabPFN-TS-3: 58M parameters, 42.73% win rate, #30 of 50</title></g><text class="lab" x="245.2" y="145.5" text-anchor="middle">TabPFN-TS-3</text><g class="dot"><circle class="hit" cx="186.5" cy="130.6" r="13"/><circle cx="186.5" cy="130.6" r="4.5"/><title>TS-ICL: 27M parameters, 41.69% win rate, #31 of 50</title></g><g class="dot"><circle class="hit" cx="318.6" cy="136.1" r="13"/><circle cx="318.6" cy="136.1" r="4.5"/><title>Toto-1.0: 151M parameters, 38.96% win rate, #34 of 50</title></g><g class="dot"><circle class="hit" cx="342.1" cy="147.3" r="13"/><circle cx="342.1" cy="147.3" r="4.5"/><title>Chronos-Bolt: 205M parameters, 33.37% win rate, #37 of 50</title></g><text class="lab" x="351.1" y="152.3" text-anchor="start">Chronos-Bolt</text><g class="dot"><circle class="hit" cx="305.9" cy="169.6" r="13"/><circle cx="305.9" cy="169.6" r="4.5"/><title>Sundial-Base: 128M parameters, 22.18% win rate, #40 of 50</title></g><g class="dot me"><circle class="hit" cx="60.1" cy="116.7" r="13"/><circle cx="60.1" cy="116.7" r="7"/><title>Zip-5M: 5.2M parameters, 48.67% win rate, #26 of 50</title></g><text class="lab me" x="54.1" y="102.7">Zip-5M, 5.2M</text></svg>
+            <figcaption>Win rate on fev-bench against model size, for the 19 models with a published size. Zip-5M is the smallest and ranks 26th of all 50 entries. <a href="/ziptime/fev-bench/">Full table</a></figcaption></figure>
+        </div>
+        <div class="work-more">
+          <article>
+            <h3><a href="https://proceedings.mlr.press/v306/wu26bh.html">Time-Series Decomposition as a Standalone Task</a></h3>
+            <p><b>ICML 2026, first author.</b> A benchmark that tests whether decomposition methods recover the real trend, oscillations and mechanisms in a signal. <a href="https://github.com/ZipengWu365/TSDecompose-Benchmark">Code</a> · <a href="/detime/">DeTime toolkit</a></p>
+          </article>
+          <article>
+            <h3><a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/">WISP</a> and <a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench</a></h3>
+            <p><b>Preprint 2026, first author.</b> Wrist-worn activity recognition on CPUs. WISP scored higher than all 15 baselines we tested across nine datasets, and its final model needs at least 50 times less compute than tuned MiniRocket, MultiRocket, RDST and MR-Hydra. <a href="https://huggingface.co/Zipeng365/WISP">Code</a></p>
+          </article>
+          <article>
+            <h3><a href="https://arxiv.org/abs/2606.04135">Stationarity-aware retrieval</a> and <a href="publications.html#timeecho-aaai2027">TimeEcho</a></h3>
+            <p><b>KDD 2026 and AAAI 2027, co-author.</b> Forecasting with retrieved history. The KDD paper selects and combines past segments by similarity, diversity and stationarity. TimeEcho is a retrieval framework that needs no training.</p>
+          </article>
+        </div>
       </section>
 
-      <section class="section">
-        <h2>Research directions</h2>
-        <ul class="plain-list">
-          <li><strong>Decomposition:</strong> temporal component recovery, decomposition evaluation, and signal feature extraction.</li>
-          <li><strong>Similarity and retrieval:</strong> structural comparison and stationarity-aware retrieval for forecasting.</li>
-          <li><strong>Prediction and regression:</strong> output dependencies, online learning, hierarchical forecasting, and interpretable grouped regression.</li>
-          <li><strong>Current directions:</strong> time-series classification, sequence compression and symbolic representation, and temporal tokenization for foundation and world models. <a href="/tomc/">TOMC Memory</a> is a recent exploration of compact representations for conversational histories.</li>
-        </ul>
+      <section class="sister" aria-labelledby="timeinfra-title">
+        <img src="/assets/img/sphere.svg" width="64" height="64" alt="">
+        <div>
+          <h2 id="timeinfra-title"><a href="https://timeinfra.tech/">TimeInfra</a></h2>
+          <p>The public website I lead for finding time series tools, datasets, models and benchmarks. My time series projects are listed there beside other people's work and carry an Affiliated label.</p>
+          <p class="sister-links"><a href="https://timeinfra.tech/tasks.html">Browse by task</a> <a href="https://timeinfra.tech/atlas.html">Compare benchmarks</a> <a href="https://timeinfra.tech/explore.html#forecast">Try ZipTime in the playground</a> <a href="https://timeinfra.tech/lab.html">Check an experiment</a></p>
+        </div>
       </section>
 
-      <section class="section research-overview" id="research-map" aria-labelledby="research-map-title">
-        <h2 id="research-map-title">Temporal Representation</h2>
-        <p>The map groups my work under three research themes, under the higher-level theme of temporal representation. Current directions appear below. Accepted semantics-enhanced forecasting work belongs to Similarity and Retrieval. TOMC Memory belongs within symbolic representation and compression.</p>
-        <figure class="research-map">
-          <a href="research.html#research-map" aria-label="Explore the research map and related work">
-            <picture>
-              <source media="(max-width: 600px)" srcset="assets/img/temporal-representation-black-mobile-20261015-v5.png">
-              <img src="assets/img/temporal-representation-black-20261015-v5.png" alt="Research map in three columns: Decomposition, Similarity and Retrieval, and Prediction and Regression, under the higher-level theme Temporal Representation. Current directions appear below. Accepted semantics-enhanced forecasting work belongs to Similarity and Retrieval. TOMC Memory is research software within Symbolic Representation and Compression, for context compression and task memory." width="3200" height="2440">
-            </picture>
-          </a>
-          <figcaption><a href="research.html#research-map">Paper summaries and research connections</a> · <a href="assets/slides/temporal-representation-black-20261015-v5.pptx">Editable PowerPoint</a></figcaption>
-        </figure>
+      <section class="overview" id="research-map" aria-labelledby="research-map-title">
+        <h2 id="research-map-title">Research map</h2>
+        <table class="rmap"><thead><tr><th scope="col">Theme</th><th scope="col">Papers and projects</th><th scope="col">Software and data</th></tr></thead>
+<tbody><tr class="map-group"><th colspan="3" scope="rowgroup">Working on now</th></tr>
+<tr><th scope="row"><a href="research.html#foundation-models">General time series foundation models</a></th><td><ul class="papers"><li><span class="venue">Preview</span> <span><a href="/ziptime/">ZipTime (Zip-5M-v0.1): zero-shot probabilistic forecasting</a></span></li><li><span class="venue">In progress</span> <span>Time series classification</span></li><li><span class="venue">In progress</span> <span>Time series clustering</span></li></ul></td><td><ul><li><a href="/ziptime/">ZipTime results and API</a></li><li><a href="https://timeinfra.tech/explore.html#forecast">Forecast playground</a></li></ul></td></tr>
+<tr><th scope="row"><a href="research.html#physiological-signals">Physiological signal foundation models</a></th><td><ul class="papers"><li><span class="venue">In progress</span> <span>EEG foundation model</span></li><li><span class="venue">Preprint 2026</span> <span><a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/">WISP: wrist-worn activity recognition</a></span></li></ul></td><td><ul><li><a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench</a> <span class="count">3.3k downloads</span></li><li><a href="https://huggingface.co/Zipeng365/WISP">WISP code</a></li></ul></td></tr>
+</tbody>
+<tbody><tr class="map-group"><th colspan="3" scope="rowgroup">Published work and tools</th></tr>
+<tr><th scope="row"><a href="research.html#component-representations">Decomposition</a></th><td><ul class="papers"><li><span class="venue">ICML 2026</span> <span><a href="https://proceedings.mlr.press/v306/wu26bh.html">Time-Series Decomposition as a Standalone Task</a></span></li><li><span class="venue">MIIR 2025</span> <span><a href="https://doi.org/10.33774/miir-2025-btsjk">Non-contact ultrasound testing of batteries</a></span></li></ul></td><td><ul><li><a href="/detime/">DeTime</a> <span class="count">15k downloads</span></li><li><a href="https://github.com/ZipengWu365/TSDecompose-Benchmark">TSDecompose-Benchmark</a> <span class="count">1.2k downloads</span></li></ul></td></tr>
+<tr><th scope="row"><a href="research.html#similarity">Similarity and retrieval</a></th><td><ul class="papers"><li><span class="venue">AAAI 2027</span> <span><a href="publications.html#timeecho-aaai2027">TimeEcho: training-free retrieval for forecasting</a></span></li><li><span class="venue">KDD 2026</span> <span><a href="https://arxiv.org/abs/2606.04135">Stationarity-aware retrieval-augmented forecasting</a></span></li><li><span class="venue">ICML 2026 workshop</span> <span><a href="https://research.birmingham.ac.uk/en/publications/semantics-enhanced-retrieval-augmented-time-series-forecasting/">Semantics-enhanced retrieval-augmented forecasting</a></span></li></ul></td><td><ul><li><a href="/EchoTime/">EchoTime</a> <span class="count">1.9k downloads</span></li></ul></td></tr>
+<tr><th scope="row"><a href="research.html#forecasting">Prediction and regression</a></th><td><ul class="papers"><li><span class="venue">BIBM 2024</span> <span><a href="https://doi.org/10.1109/BIBM62325.2024.10821890">iTARGET: interpretable epigenetic age regression</a></span></li><li><span class="venue">Heliyon 2023</span> <span><a href="https://doi.org/10.1016/j.heliyon.2023.e18771">Online multi-task learning for COVID-19 prediction</a></span></li><li><span class="venue">ICONIP 2023</span> <span><a href="https://doi.org/10.1007/978-981-99-8067-3_3">Correlated online kNN regressor chains</a></span></li><li><span class="venue">ICONIP 2022</span> <span><a href="https://doi.org/10.1007/978-981-99-1648-1_1">Interpretable hierarchical load forecasting</a></span></li><li><span class="venue">IJCNN 2020</span> <span><a href="https://doi.org/10.1109/IJCNN48605.2020.9207160">Dynamic regressor chains for taxi demand</a></span></li></ul></td><td><ul><li><a href="https://github.com/WuzipengYL/iTARGET-Interpretable-Tailored-Age-Regression-for-Grouped-Epigenetic-Traits">iTARGET code</a></li></ul></td></tr>
+<tr><th scope="row"><a href="software.html">Tools and infrastructure</a></th><td><ul class="papers"><li><span class="venue">Website</span> <span><a href="https://timeinfra.tech/">TimeInfra: time series tools, datasets and benchmarks</a></span></li><li><span class="venue">Software</span> <span><a href="/tomc/">TOMC Memory: context and task memory for AI assistants</a></span></li></ul></td><td><ul><li><a href="https://github.com/ZipengWu365/TOMC">TOMC on GitHub</a></li></ul></td></tr>
+</tbody>
+</table>
       </section>
 
-      <section class="section">
-        <h2>Recent work &amp; news</h2>
-        <table class="news-table">
-          <tbody>
-            <tr id="cloudrift-grant" style="scroll-margin-top: 8rem">
-              <th scope="row"><time datetime="2026-12-22">Dec 2026</time></th>
-              <td><a href="https://cloudrift.ai/"><strong>CloudRift</strong></a> awarded me <strong>US$1,000 in GPU credits</strong> to train and evaluate compact time series forecasting models for <a href="/ziptime/">ZipTime</a>.</td>
-            </tr>
-            <tr id="timeinfra-launch">
-              <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
-              <td>Launched <a href="https://timeinfra.tech/"><strong>TimeInfra</strong></a>, a public website for learning and building with time series. It covers 7 core tasks and 5 application areas, with a catalog of more than 240 models, software packages, benchmarks and datasets. The site includes a Benchmark Atlas that shows what each benchmark actually asks a model to predict, an Experiment Checker that flags data leakage, runnable Python starter recipes, and TimeInfra Weekly, which tracks upstream changes that can affect existing experiments. I lead the project and develop the platform, with interface design by Jiajun Chen. <a href="https://timeinfra.tech/">Visit timeinfra.tech</a> · <a href="https://timeinfra.tech/CONTRIBUTING.md">How to contribute</a>.</td>
-            </tr>
-            <tr id="ziptime-v01">
-              <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
-              <td>Released benchmark verification hub for <a href="/ziptime/"><strong>ZipTime (Zip-5M-v0.1)</strong></a>, an ongoing 5.2M-parameter zero-shot probabilistic time-series foundation model trained with 100% pure-synthetic pretraining (zero real-world training series). Live-verified across Chronos Benchmark II (MASE 0.7511 #1), GIFT-Eval, fev-bench, CREF, TS-Arena, EPF, and live Energy-Arena. <a href="https://github.com/ZipengWu365/ZipTime">Official GitHub</a> · <a href="/ziptime/">Project overview</a>.</td>
-            </tr>
-            <tr id="aaai-2027-timeecho">
-              <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
-              <td>Co-authored paper <strong>TimeEcho: A Training-Free Retrieval Framework for Time Series Forecasting</strong> accepted to <strong>AAAI 2027</strong> (The 41st Annual AAAI Conference on Artificial Intelligence), CORE/ICORE A*. <a href="publications.html#timeecho-aaai2027">Publication entry</a>.</td>
-            </tr>
-            <tr id="wristharbench-2k">
-              <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
-              <td><a href="https://huggingface.co/datasets/Zipeng365/WristHARBench"><strong>WristHARBench</strong></a> surpassed 2,000 downloads on Hugging Face. Released alongside the first-author <a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/">WISP</a> preprint, the benchmark provides harmonised wrist-worn activity recognition tasks with explicit stream-selection rules and repeated participant-held-out evaluation splits. <a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">Hugging Face dataset</a> · <a href="https://huggingface.co/Zipeng365/WISP">WISP code</a>.</td>
-            </tr>
-            <tr>
-              <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
-              <td>UKRI/AIRR Gateway Project <strong>From Minutes to Decades: Learning World Models of Human Ageing from the Wrist</strong> allocated 10,000 GPUHR on Isambard-AI, with nominal compute-resource value GBP 45,000; compute resources only, not direct cash funding.</td>
-            </tr>
-            <tr id="wisp-news">
-              <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
-              <td><a href="https://research.birmingham.ac.uk/en/publications/wisp-composable-representations-for-wrist-worn-activity-recogniti/"><strong>WISP: Composable Representations for Wrist-Worn Activity Recognition</strong></a>. First-author preprint. <a href="https://huggingface.co/Zipeng365/WISP">WISP code</a> · <a href="https://huggingface.co/datasets/Zipeng365/WristHARBench">WristHARBench benchmark</a> · <a href="https://huggingface.co/Zipeng365/WISP/resolve/main/videos/WISP_en_system_voice.mp4">English video</a> · <a href="https://huggingface.co/Zipeng365/WISP/resolve/main/videos/WISP_zh_system_voice.mp4" hreflang="zh">Chinese video</a>.</td>
-            </tr>
-            <tr>
-              <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
-              <td><a href="/tomc/"><strong>TOMC Memory: Task-Oriented Memory Compilation</strong></a>. Recent work on compact representations of conversational histories, with CPU-based context preparation and explicitly saved task notes. <a href="https://github.com/ZipengWu365/TOMC">Official GitHub</a>.</td>
-            </tr>
-            <tr>
-              <th scope="row">Jul 2026</th>
-              <td>UKRI/AIRR Gateway Project <strong>Language-Action Time-Series Tokenization for Efficient VLA Policies</strong> allocated 10,000 GPUHR on Isambard-AI, with nominal compute-resource value GBP 45,000; compute resources only, not direct cash funding.</td>
-            </tr>
-            <tr>
-              <th scope="row">Jun 2026</th>
-              <td>UKRI/AIRR Gateway Project <strong>Time Series Language and Foundation Model</strong> allocated 10,000 GPUHR on Isambard-AI, with nominal compute-resource value GBP 45,000; compute resources only, not direct cash funding.</td>
-            </tr>
-            <tr>
-              <th scope="row">Jun 2026</th>
-              <td>Co-authored paper accepted to <strong>KDD 2026</strong>, CORE/ICORE A*.</td>
-            </tr>
-            <tr>
-              <th scope="row">May 2026</th>
-              <td>First-author paper accepted to <strong>ICML 2026</strong>, CORE/ICORE A*.</td>
-            </tr>
-            <tr id="detime-release">
-              <th scope="row"><time datetime="2026-04">Apr 2026</time></th>
-              <td>Released <a href="/detime/"><strong>DeTime</strong></a> v0.1.0, an open-source Python toolkit and command-line tool for decomposing time series into trend, seasonal or oscillatory components, and residuals. Available on PyPI as <code>detime-toolkit</code> since July 2026. <a href="https://github.com/systems-mechanobiology/DeTime">Source code on GitHub</a> · <a href="https://pypi.org/project/detime-toolkit/">PyPI</a> · <a href="/detime/">Project page</a>.</td>
-            </tr>
-            <tr id="echotime-release">
-              <th scope="row"><time datetime="2026-03">Mar 2026</time></th>
-              <td>Released the first version of <a href="/EchoTime/"><strong>EchoTime</strong></a>, then named EchoWave (v0.16.0), a Python package for explainable time-series similarity. It compares time series and datasets, explains structural matches or differences, and produces compact JSON and shareable HTML reports. Renamed EchoTime and published on PyPI as <code>echotime</code> in May 2026 (v0.17). <a href="https://github.com/ZipengWu365/EchoTime">Source code on GitHub</a> · <a href="https://pypi.org/project/echotime/">PyPI</a> · <a href="/EchoTime/">Project page</a>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+      <div class="home-end">
+        <section>
+          <h2>About me</h2>
+          <p>I am a PhD researcher in Applied Mathematics at the <a href="https://www.birmingham.ac.uk/">University of Birmingham</a>. My research focuses on <strong>temporal representation</strong>: how to represent temporal structure and use it to compare time series, predict future values, and classify or cluster sequences.</p>
+          <p>I am building time series foundation models in two directions. <a href="/ziptime/">ZipTime</a> is a compact general-purpose forecaster, and I am extending this direction to classification and clustering. For physiological signals, I am working on an EEG foundation model alongside my work on wrist-worn sensors.</p>
+          <p>I develop <a href="/detime/">DeTime</a>, <a href="/EchoTime/">EchoTime</a> and <a href="/tomc/">TOMC Memory</a>. I also lead the development of <a href="https://timeinfra.tech/">TimeInfra</a>, a public website that brings together time-series tools, datasets, benchmarks and runnable Python examples.</p>
+        </section>
+        <section>
+          <h2>News</h2>
+          <ul class="news-brief"><li id="aaai-2027-timeecho"><time>Dec 2026</time> <a href="news.html#aaai-2027-timeecho">TimeEcho accepted to AAAI 2027</a></li><li id="ziptime-v01"><time>Dec 2026</time> <a href="news.html#ziptime-v01">Released Zip-5M-v0.1 benchmark results</a></li><li id="timeinfra-launch"><time>Dec 2026</time> <a href="news.html#timeinfra-launch">Launched TimeInfra</a></li><li id="cloudrift-grant"><time>Dec 2026</time> <a href="news.html#cloudrift-grant">US$1,000 in GPU credits from CloudRift</a></li><li id="wristharbench-2k"><time>Nov 2026</time> <a href="news.html#wristharbench-2k">WristHARBench passed 2,000 downloads</a></li><li id="wisp-news"><time>Oct 2026</time> <a href="news.html#wisp-news">WISP preprint, code and videos</a></li><li><time>Jun 2026</time> <a href="publications.html">Co-authored paper accepted to KDD 2026</a></li><li><time>May 2026</time> <a href="publications.html">First-author paper accepted to ICML 2026</a></li></ul>
+          <p><a class="more-link" href="news.html">All news</a></p>
+        </section>
+      </div>
     </article>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">Copyright 2026 Zipeng Wu.</div>
+    <div class="footer-inner">Copyright 2026 Zipeng Wu. I also lead <a href="https://timeinfra.tech/">TimeInfra</a>, a public guide to time series tools, datasets and benchmarks.</div>
   </footer>
 </body>
 </html>
