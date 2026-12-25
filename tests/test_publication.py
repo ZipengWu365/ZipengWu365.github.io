@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from urllib.parse import urljoin, urlsplit
 from unittest.mock import patch
 
 
@@ -25,6 +26,23 @@ with patch.dict(sys.modules, {"english_docs": english}):
 
 
 class PublicationTests(unittest.TestCase):
+    def test_contact_and_recovery_pages_link_to_current_public_urls(self):
+        root = publication.ROOT
+        for name in ("icml/index.html", "connect/index.html", "404.html"):
+            page = publication.page(root / name)
+            urls = {urljoin(publication.BASE + "/" + name, link)
+                    for link in page.links}
+            self.assertIn(publication.BASE + "/", urls, name)
+            for url in urls:
+                self.assertNotEqual(urlsplit(url).hostname, "zipengwu365.github.io", name)
+                self.assertNotIn(urlsplit(url).path, ("/index.html", "/cv.html"), name)
+                self.assertFalse(urlsplit(url).path.startswith("/assets/cv/"), name)
+        recovery = publication.page(root / "404.html")
+        self.assertTrue(recovery.noindex)
+        self.assertFalse(recovery.refresh)
+        card = (root / "assets/contact/zipeng-wu.vcf").read_text().splitlines()
+        self.assertIn("URL:" + publication.BASE + "/", card)
+
     def test_a_later_real_article_change_date_survives_an_unchanged_rebuild(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

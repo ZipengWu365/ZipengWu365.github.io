@@ -24,8 +24,18 @@
   <main class="page">
     <section class="section not-found">
       <h1>Page not found</h1>
-      <p>The page you requested is not available. The main homepage has the current research profile, publications, software, and CV.</p>
-      <a class="cv-button" href="/">Return to homepage</a>
+      <p id="missing-page">This link is out of date or the address is incorrect.</p>
+      <script>
+        if (location.pathname.startsWith('/assets/cv/')) {
+          document.getElementById('missing-page').textContent =
+            'This CV is no longer available for download. You can find my current work and contact details below.';
+        }
+      </script>
+      <div class="link-row">
+        <a href="/">Homepage and contact details</a>
+        <a href="/research.html">Research</a>
+        <a href="/publications.html">Publications</a>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
