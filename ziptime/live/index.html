@@ -630,6 +630,25 @@ main { flex:1; }
 <main class="wrap" id="main">
 <article class="report" id="report"><section id="live" class="live-opening" aria-labelledby="live-title">
 <h1 id="live-title">Live evaluations</h1>
+<div class="arena-records" id="december-results">
+  <h3>TS-Arena · December 2026</h3>
+  <p class="arena-intro"><a href="https://ts-arena.live/models/6798">Zip-5M-v0.1-Online</a> led the FINGRID 72-hour challenge on both point and probabilistic Arena Scores for <strong>10 consecutive daily snapshots</strong> from 17 to 26 December.</p>
+  <p class="arena-method">The table orders all scored models by Arena Score across both tracks. Zip-5M’s positions were provisional, pending an official rank. Each score links to the standings on that date.</p>
+  <table class="arena-compact" aria-label="December 2026 provisional TS-Arena scores and positions across all tracks">
+    <thead><tr><th scope="col">Challenge</th><th scope="col">Point</th><th scope="col">Probabilistic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">FINGRID 72h<small>26 Dec · 19 rounds</small></th><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=14&amp;calculation_date=2026-12-26&amp;metric=point&amp;limit=1000">53.9</a><small>1st of 83</small></td><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=14&amp;calculation_date=2026-12-26&amp;metric=probabilistic&amp;limit=1000">77.1</a><small>1st of 69</small></td></tr>
+      <tr><th scope="row">SMARD Generation 24h<small>21 Dec · 15 rounds</small></th><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&amp;calculation_date=2026-12-21&amp;metric=point&amp;limit=1000">108.9</a><small>1st of 83</small></td><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&amp;calculation_date=2026-12-21&amp;metric=probabilistic&amp;limit=1000">131.5</a><small>1st of 67</small></td></tr>
+      <tr><th scope="row">SMARD Day-Ahead Market Price 72h<small>10 Dec · 5 rounds</small></th><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&amp;calculation_date=2026-12-10&amp;metric=point&amp;limit=1000">60.9</a><small>1st of 76</small></td><td><a href="https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&amp;calculation_date=2026-12-10&amp;metric=probabilistic&amp;limit=1000">72.9</a><small>5th of 61</small></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="arena-records">
+  <h3>Energy-Arena · Solar generation</h3>
+  <p class="arena-intro">For 19–25 December 2026, <strong>ZipengWu placed first</strong> in all three Germany–Luxembourg solar forecasting formats on <a href="https://energy-arena.org/leaderboard">Energy-Arena</a>. The results cover <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=4&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">point</a> (RMSE 464.52, 14 entrants), <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=10&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">quantile</a> (WIS 131.63, 12 entrants), and <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=16&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">ensemble</a> (CRPS 162.68, 9 entrants).</p>
+  <p class="arena-method">ZipengWu submitted valid forecasts on all seven days. The rolling leaderboard uses NaiveBenchmark to fill missing forecasts. Entrant counts exclude benchmarks. The linked leaderboards update as new forecasts settle. <a href="https://ieeexplore.ieee.org/document/11589800">Platform paper</a></p>
+</div>
+<h3>Earlier snapshots</h3>
 <p class="live-deck">On 10 December 2026, Zip-5M v0.1 earned the <strong>highest scores across all tracks</strong> in TS-Arena’s FINGRID 72-hour challenge for both <a href="https://ts-arena.live/api/v1/models/6798/arena-scores?metric=probabilistic">probabilistic forecasts (83.0)</a> and <a href="https://ts-arena.live/api/v1/models/6798/arena-scores?metric=point">point forecasts (62.0)</a>. TS-Arena marked both scores provisional after three rounds.</p>
 <div class="arena-records">
   <h3>TS-Arena Top 3 history</h3>
