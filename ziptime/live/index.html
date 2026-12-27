@@ -631,7 +631,20 @@ main { flex:1; }
 <article class="report" id="report"><section id="live" class="live-opening" aria-labelledby="live-title">
 <h1 id="live-title">Live evaluations</h1>
 <div class="arena-records" id="december-results">
-  <h3>TS-Arena · December 2026</h3>
+  <h3>TS-Arena · 27 December 2026</h3>
+  <p class="arena-intro"><a href="https://ts-arena.live/models/6798">Zip-5M-v0.1-Online</a> finished <strong>first</strong> and <a href="https://ts-arena.live/models/6797">Zip-5M-v0.1</a> finished <strong>second</strong> across both tracks in three 72-hour rounds that ended on 27 December 2026 (UTC).</p>
+  <p class="arena-method">Avg Rank is the mean of a model’s MASE ranks across the series in one round. A lower value is better.</p>
+  <table class="arena-compact" aria-label="TS-Arena single-round results by average MASE rank across all tracks on 27 December 2026">
+    <thead><tr><th scope="col">72-hour round</th><th scope="col">#1 Online</th><th scope="col">#2 Standard</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="https://ts-arena.live/challenges/4/13991">SMARD day-ahead prices</a><small>22:00 UTC · 75 models · 15 series</small></th><td><strong>9.20</strong></td><td>9.27</td></tr>
+      <tr><th scope="row"><a href="https://ts-arena.live/challenges/12/14012">Gridstatus generation</a><small>21:00 UTC · 76 models · 14 series</small></th><td><strong>25.00</strong></td><td>25.21</td></tr>
+      <tr><th scope="row"><a href="https://ts-arena.live/challenges/10/14009">Gridstatus hub zone prices</a><small>18:00 UTC · 76 models · 18 series</small></th><td><strong>6.17</strong></td><td>6.50</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="arena-records">
+  <h3>TS-Arena · Earlier multi-round scores</h3>
   <p class="arena-intro"><a href="https://ts-arena.live/models/6798">Zip-5M-v0.1-Online</a> led the FINGRID 72-hour challenge on both point and probabilistic Arena Scores for <strong>10 consecutive daily snapshots</strong> from 17 to 26 December.</p>
   <p class="arena-method">The table orders all scored models by Arena Score across both tracks. Zip-5M’s positions were provisional, pending an official rank. Each score links to the standings on that date.</p>
   <table class="arena-compact" aria-label="December 2026 provisional TS-Arena scores and positions across all tracks">
@@ -644,7 +657,8 @@ main { flex:1; }
   </table>
 </div>
 <div class="arena-records">
-  <h3>Energy-Arena · Solar generation</h3>
+  <h3>Energy-Arena · Day-ahead prices and solar generation</h3>
+  <p class="arena-intro">In the 22–28 December 2026 window shown on 27 December, ZipengWu ranked <strong>first</strong> in day-ahead price forecasts for <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=61&amp;area=IT-North&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">Italy North</a> (RMSE 17.19, 12 entrants) and <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=330&amp;area=ES&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">Spain</a> (RMSE 22.49, 9 entrants) with default imputation. Without imputation, ZipengWu ranked <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=61&amp;area=IT-North&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=false">first in Italy North</a> and <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=330&amp;area=ES&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=false">second in Spain</a>.</p>
   <p class="arena-intro">For 19–25 December 2026, <strong>ZipengWu placed first</strong> in all three Germany–Luxembourg solar forecasting formats on <a href="https://energy-arena.org/leaderboard">Energy-Arena</a>. The results cover <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=4&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">point</a> (RMSE 464.52, 14 entrants), <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=10&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">quantile</a> (WIS 131.63, 12 entrants), and <a href="https://api.energy-arena.org/api/v1/leaderboard?challenge_id=16&amp;area=DE_LU&amp;rolling_window_targets=7&amp;information_cutoff_offset_minutes_before_deadline=0&amp;impute_missing_with_naive=true">ensemble</a> (CRPS 162.68, 9 entrants).</p>
   <p class="arena-method">ZipengWu submitted valid forecasts on all seven days. The rolling leaderboard uses NaiveBenchmark to fill missing forecasts. Entrant counts exclude benchmarks. The linked leaderboards update as new forecasts settle. <a href="https://ieeexplore.ieee.org/document/11589800">Platform paper</a></p>
 </div>
