@@ -179,11 +179,11 @@ button, summary, select { cursor: pointer; }
 .version::before { content: ""; width: .58rem; height: .58rem; border-radius: 3px; background: var(--mint); border: 1px solid #86c6ac; transform: rotate(-12deg); }
 .lead { color: var(--muted); font-size: clamp(.94rem, 1.35vw, 1.1rem); max-width: 52ch; margin-top: .9rem; line-height: 1.5; }
 .hero-matchup { margin-top: .85rem; padding: .68rem .85rem .62rem; color: #f3eeff; background: #282047; border-radius: 10px; }
-.hero-matchup dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hero-matchup dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .16rem; min-width: 0; padding-right: .42rem; }
-.hero-matchup dl > div + div { border-left: 1px solid #61527e; padding-left: .62rem; }
-.hero-matchup dt { font-size: .74rem; line-height: 1.25; }
-.hero-matchup dd { margin: 0; font: 750 clamp(1.18rem, 2.2vw, 1.92rem)/1 var(--display); letter-spacing: -.055em; white-space: nowrap; }
+.hero-matchup dl { display: grid; grid-template-columns: 1fr 1fr; }
+.hero-matchup dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .16rem; min-width: 0; }
+.hero-matchup dl > div + div { border-left: 1px solid #61527e; padding-left: .78rem; }
+.hero-matchup dt { font-size: .77rem; line-height: 1.25; }
+.hero-matchup dd { margin: 0; font: 750 clamp(1.67rem, 3vw, 2.55rem)/1 var(--display); letter-spacing: -.06em; white-space: nowrap; }
 .hero-matchup dl > div:first-child dd { color: #d9cbff; }
 .hero-matchup-label, .hero-matchup-source { color: #ded5ef; font-size: .75rem; line-height: 1.4; }
 .hero-matchup-label { margin-bottom: .3rem; font-weight: 650; }
@@ -700,12 +700,11 @@ main { flex:1; }
       <p class="schedule">Weights and technical report<br>planned for <a href="/ziptime/report/#release">January 2027</a>.</p>
     </div>
     <div class="hero-matchup">
-      <dl aria-label="Zip-5M model and inference speed">
+      <dl aria-label="Zip-5M model and GPU inference speed">
         <div><dt>Parameters</dt><dd>5.2M</dd></div>
-        <div><dt>CPU (2 threads)</dt><dd>66 ms</dd></div>
-        <div><dt>GPU (B=1, next-gen)</dt><dd>1.20 ms</dd></div>
+        <div><dt>RTX PRO 6000 GPU (B=1, next-gen)</dt><dd>1.20 ms</dd></div>
       </dl>
-      <p class="hero-matchup-source">CPU: Zip-5M-v0.1 (512→64) · GPU: next-gen 5.2M engine on RTX PRO 6000 (1.20 ms FP8 / 2.14 ms FP32, 100.5k–274.6k QPS) &amp; A100 (1.96 ms BF16 / 2.88 ms FP32, 62.5k QPS) · <a href="/ziptime/report/#latency">Test details →</a></p>
+      <p class="hero-matchup-source">Next-gen 5.2M GPU engine: 1.20 ms FP8 / 2.14 ms FP32 (100.5k–274.6k QPS) · A100 1.96 ms BF16 (62.5k QPS) · Zip-5M-v0.1 CPU preview (2 threads, 512→64): 66 ms · <a href="/ziptime/report/#latency">Test details →</a></p>
     </div>
     <p class="hero-author">By <a href="/ziptime/contact/">Zipeng Wu</a> · University of Birmingham · <button type="button" data-usage-open class="zt-privacy">Usage stats &amp; opt-out</button></p>
     <div class="opportunity">
