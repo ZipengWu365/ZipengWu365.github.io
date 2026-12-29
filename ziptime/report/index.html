@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zip-5M v0.1 inputs, probabilistic outputs, CPU inference latency, benchmark submissions and release plans.">
+<meta name="description" content="Zip-5M v0.1 inputs, probabilistic outputs, CPU and GPU inference latency, benchmark submissions and release plans.">
 <title>Model report | ZipTime</title>
 <!--
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
@@ -614,7 +614,7 @@ main { flex:1; }
 <link rel="icon" href="/ziptime/Sphere-Small.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Model report | ZipTime">
-<meta property="og:description" content="Zip-5M v0.1 inputs, probabilistic outputs, CPU inference latency, benchmark submissions and release plans.">
+<meta property="og:description" content="Zip-5M v0.1 inputs, probabilistic outputs, CPU and GPU inference latency, benchmark submissions and release plans.">
 <meta property="og:url" content="https://zipengwu.me/ziptime/report/">
 <style>.ti-symbol,.ti-symbol img{display:block}.contact-mark .ti-symbol img{width:128px;height:128px}</style>
 </head>
@@ -629,13 +629,27 @@ main { flex:1; }
 </header>
 <main class="wrap" id="main">
 <article class="report" id="report"><section id="model"><h1>Model and outputs</h1><p>Zip-5M-v0.1 is a lightweight time series foundation model with 5.2 million parameters. It was pretrained entirely on synthetic time series. It supports zero-shot forecasting with univariate and multivariate targets, past covariates, and known-future covariates.</p><p>Use the <a href="/ziptime/access/">Python client</a> to forecast hourly data with optional calendar features. The <a href="/ziptime/access/#api">API</a> returns P10, the median P50 and P90 by default. You can also request all 21 quantiles. The model can calibrate predictions using earlier errors within the supplied history. Its weights stay fixed and each request starts fresh.</p></section>
-<section id="latency"><h3>Local inference latency</h3>
-<p><strong>Single series · 66 ms median on CPU.</strong> On 12 December 2026, we measured 50 consecutive forecasts after warm-up on an x86-64 CPU with two threads. Each call used 512 hourly observations from one series to predict the next 64 hours. The median was 65.98 ms and the 95th percentile was 67.06 ms. These measurements exclude network and HTTP time. The first forecast took 1.75 seconds.</p>
-<h4>Local HTTP tests with covariates</h4>
+<section id="latency"><h3>Inference latency and throughput</h3>
+<p><strong>CPU preview (Zip-5M-v0.1) · 66 ms median on two threads.</strong> On 12 December 2026, we measured 50 consecutive forecasts after warm-up on an x86-64 CPU with two threads. Each call used 512 hourly observations from one series to predict the next 64 hours. The median was 65.98 ms and the 95th percentile was 67.06 ms. These measurements exclude network and HTTP time. The first forecast took 1.75 seconds.</p>
+<h4>GPU inference engine (next-generation 5.2M architecture)</h4>
+<p>On 25 December 2026, we benchmarked our next-generation 5.2M inference engine with custom fused CUDA/PTX kernels and full CUDA Graph execution (zero graph evictions, zero fallbacks) on single-channel 512-step series across NVIDIA RTX PRO 6000 Blackwell and A100-SXM4-80GB GPUs. At batch size 1, single-series GPU latency drops to <strong>1.20 ms</strong> in FP8 (<strong>2.14 ms</strong> strict zero-drift FP32; <strong>37.3×</strong> faster than native eager FP32 at 44.90 ms) on RTX PRO 6000 Blackwell, and <strong>1.96 ms</strong> in BF16 (<strong>2.88 ms</strong> FP32; <strong>42.1×</strong> faster than native eager at 82.60 ms) on A100. Throughput scales to <strong>100.5k QPS</strong> on a single RTX PRO 6000 (<strong>274.6k QPS</strong> on 2× RTX PRO 6000) and <strong>62.5k QPS</strong> on a single A100.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Next-generation 5.2M GPU inference latency and throughput"><table><thead><tr><th scope="col">Hardware &amp; precision</th><th scope="col">Batch = 1</th><th scope="col">Batch = 64</th><th scope="col">Peak batched throughput</th><th scope="col">B = 1 speedup vs eager</th></tr></thead>
+<tbody>
+<tr class="rank-lead"><th scope="row">1× RTX PRO 6000 Blackwell · FP8 (hardware TC)</th><td>1.20 ms (831 QPS)</td><td>1.58 ms (40.5k QPS)</td><td>B=256: 2.55 ms (100.5k QPS)</td><td>37.3×</td></tr>
+<tr><th scope="row">1× RTX PRO 6000 Blackwell · BF16</th><td>1.35 ms (741 QPS)</td><td>1.56 ms (40.9k QPS)</td><td>B=256: 2.56 ms (100.0k QPS)</td><td>33.3×</td></tr>
+<tr><th scope="row">1× RTX PRO 6000 Blackwell · FP32 (strict parity)</th><td>2.14 ms (467 QPS)</td><td>3.96 ms (16.2k QPS)</td><td>B=256: 7.98 ms (32.1k QPS)</td><td>21.0×</td></tr>
+<tr><th scope="row">2× RTX PRO 6000 Blackwell · FP8 (multi-GPU)</th><td>—</td><td>B=256: 1.74 ms (147.1k QPS)</td><td>B=1024: 3.73 ms (274.6k QPS)</td><td>—</td></tr>
+<tr><th scope="row">1× RTX PRO 6000 Blackwell · Native eager FP32 (baseline)</th><td>44.90 ms (22 QPS)</td><td>39.62 ms (1.6k QPS)</td><td>B=256: 38.56 ms (6.6k QPS)</td><td>1.0×</td></tr>
+<tr class="rank-lead"><th scope="row">1× NVIDIA A100-SXM4-80GB · BF16</th><td>1.96 ms (509 QPS)</td><td>2.55 ms (25.1k QPS)</td><td>B=512: 8.20 ms (62.5k QPS)</td><td>42.1×</td></tr>
+<tr><th scope="row">1× NVIDIA A100-SXM4-80GB · FP32 (strict parity)</th><td>2.88 ms (347 QPS)</td><td>5.97 ms (10.7k QPS)</td><td>B=512: 29.20 ms (17.5k QPS)</td><td>28.7×</td></tr>
+<tr><th scope="row">1× NVIDIA A100-SXM4-80GB · Native eager FP32 (baseline)</th><td>82.60 ms (12 QPS)</td><td>84.40 ms (0.8k QPS)</td><td>B=512: 84.49 ms (6.1k QPS)</td><td>1.0×</td></tr>
+</tbody></table></div>
+<p class="method-note">Project measurements on 25 December 2026 for our next-generation 5.2M architecture and GPU inference engine (distinct from the earlier hosted Zip-5M-v0.1 CPU preview weights). Workload: univariate series (L = 512, C = 1), 10 fused CUDA/PTX kernels with full CUDA Graph capture (0 graph evictions, 0 fallbacks), measuring device inference excluding HTTP and network overhead. Strict FP32 numerical parity passed all 20 verification scenarios (single-pass and prequential modes, context lengths up to 8,192, ragged batches, missing values, and covariates) with max absolute error ≤ 1.53 × 10<sup>−5</sup> on standard-scale suites (relative error ≤ 2.35 × 10<sup>−7</sup> across all 20 suites including 10<sup>6</sup> high-offset stress tests), 0 quantile crossings, 0 non-finite outputs, and 0.0 causal leakage.</p>
+<h4>Local HTTP tests with covariates (Zip-5M-v0.1)</h4>
 <div class="table-wrap"><table><thead><tr><th scope="col">Forecast request</th><th scope="col">Median response time</th></tr></thead>
 <tbody><tr><th scope="row">One series with past and known-future covariates</th><td>159.92 ms</td></tr>
 <tr><th scope="row">Eight series with covariates in one request</th><td>229.55 ms</td></tr></tbody><tr><td>One series on CPU · 4 threads</td><td>281.42 ms</td></tr><tr><td>Eight series on CPU · 4 threads</td><td>1,719.51 ms</td></tr></table></div>
-<p class="method-note">Project measurements on 10 December 2026, using an RTX 3080 Ti. Each series had 512 historical observations and a 24-step horizon. Medians use three timed HTTP round trips over local loopback after one warm-up per workload.</p>
+<p class="method-note">Project measurements on 10 December 2026 for Zip-5M-v0.1, using an RTX 3080 Ti. Each series had 512 historical observations and a 24-step horizon. Medians use three timed HTTP round trips over local loopback after one warm-up per workload.</p>
 <p class="method-note">CPU measurements use an Intel Core i7-14700KF, Windows, FP32 and four threads. Median of nine local HTTP requests after one warm-up. Native CPU acceleration extensions were not loaded.</p></section>
 <section id="benchmark-submissions">
 <h3>Benchmark submissions and project results</h3>
