@@ -197,38 +197,6 @@ button, summary, select { cursor: pointer; }
 .hero-stats a { color: inherit; text-decoration: none; }
 .hero-stats a:hover, .hero-stats a:focus-visible { color: var(--accent-dark); text-decoration: underline; }
 .hero-author { color: var(--muted); font-size: .85rem; }
-#cloudrift-grant {
-  scroll-margin-top: 8rem;
-  background: linear-gradient(105deg, #201a3c, #151b34 52%, #1b2246);
-  color: #e4e6f5;
-  font-size: .94rem;
-  line-height: 1.45;
-  text-align: center;
-}
-#cloudrift-grant p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  column-gap: .85rem;
-  padding: .24rem 1rem;
-  text-wrap: balance;
-}
-#cloudrift-grant .sponsor-name, #cloudrift-grant a {
-  display: inline-flex;
-  align-items: center;
-  gap: .85rem;
-}
-#cloudrift-grant a { min-height: 44px; color: white; }
-#cloudrift-grant img { width: 9.5rem; height: auto; }
-#cloudrift-grant a:hover img { filter: brightness(1.18); }
-#cloudrift-grant a:focus-visible { outline-color: #aec7ff; outline-offset: 0; }
-#cloudrift-grant strong { font-weight: 650; color: white; }
-@media (max-width: 46rem) {
-  #cloudrift-grant { font-size: .86rem; }
-  #cloudrift-grant p { flex-direction: column; padding: 0 1rem .68rem; }
-  #cloudrift-grant img { width: 8.4rem; }
-}
 .action { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); background: white; padding: .63rem .94rem; border: 1px solid #dcd9ee; border-radius: 8px; font-size: .9rem; font-weight: 700; text-decoration: none; }
 .action:hover { background: var(--wash); color: var(--accent-dark); }
 
@@ -286,7 +254,39 @@ table a { text-decoration-thickness: 1px; }
 .evidence-grid img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 5px; }
 .evidence-grid figcaption { font-size: .79rem; color: var(--muted); margin-top: .27rem; }
 #contact .action { margin-top: .9rem; }
-.site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 1.25rem 0 2rem; }
+.compute-support { border-top: 1px solid var(--line); }
+.compute-support .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 3.5rem auto auto;
+  max-width: 60rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+.compute-support a {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  padding-inline: .4rem;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.45;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.compute-support img, .airr-mark { align-self: center; }
+.airr-mark { font: 800 2.55rem/1 var(--display); letter-spacing: -.06em; color: #29295c; }
+.compute-support strong { align-self: center; margin: .7rem 0 .18rem; font-size: .95rem; color: var(--ink); }
+.compute-support a:is(:hover, :focus-visible) strong { color: var(--accent-dark); text-decoration: underline; }
+@media (max-width: 42rem) {
+  .compute-support .wrap { grid-template-rows: 2.7rem auto auto; }
+  .compute-support a { font-size: .77rem; padding-inline: .2rem; }
+  .compute-support strong { font-size: .84rem; }
+  .compute-support img { max-height: 2.25rem; width: auto; }
+  .airr-mark { font-size: 2rem; }
+}
+.site-footer { border-top: 1px solid var(--line); padding: 1.25rem 0 2rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .74rem 1.4rem; justify-content: space-between; }
 .site-footer p, .site-footer a:not(.brand) { color: var(--muted); font-size: .84rem; }
 
@@ -675,12 +675,6 @@ main { flex:1; }
     <div class="header-actions"><a class="github-link" href="https://github.com/ZipengWu365/ZipTime">GitHub</a><a class="hire-link" href="/ziptime/contact/">Work with me</a></div>
   </div>
 </header>
-<aside id="cloudrift-grant" aria-label="Compute sponsor">
-  <p>
-    <span class="sponsor-name">Thanks to <a href="https://cloudrift.ai/" rel="sponsored"><img src="/ziptime/cloudrift.webp" width="529" height="84" alt="CloudRift"></a></span>
-    <span>for supporting ZipTime with <strong>US$1,000 in GPU credits</strong>.</span>
-  </p>
-</aside>
 <main class="wrap" id="main">
 <section class="hero" id="news" aria-labelledby="title">
 <div class="hero-copy">
@@ -750,6 +744,25 @@ main { flex:1; }
   <p id="zt-storage" hidden>This browser blocks storage. Your choice only applies to the current page.</p>
   <form method="dialog"><button type="button" class="action" id="zt-toggle"></button><button class="action contact-primary">Close</button></form>
 </dialog>
+<aside class="compute-support" id="compute-support" aria-label="Compute support for ZipTime">
+  <div class="wrap">
+    <a href="https://cloudrift.ai/" rel="sponsored">
+      <img id="cloudrift-grant" src="/ziptime/cloudrift.svg" width="46" height="44" alt="">
+      <strong>CloudRift AI Grant</strong>
+      <span>US$1,000 in GPU credits</span>
+    </a>
+    <a href="https://docs.bear.bham.ac.uk/bluebear/">
+      <img src="/ziptime/university-of-birmingham.svg" width="182" height="53" alt="">
+      <strong>University of Birmingham</strong>
+      <span>BlueBEAR HPC service</span>
+    </a>
+    <a href="https://www.gov.uk/government/publications/ai-research-resource">
+      <span class="airr-mark">AIRR</span>
+      <strong>AI Research Resource</strong>
+      <span>GPU time on Isambard-AI</span>
+    </a>
+  </div>
+</aside>
 <footer class="site-footer"><div class="wrap footer-inner">
   <a class="brand" href="/ziptime/"><picture class="ti-symbol"><source media="screen and (prefers-reduced-motion: no-preference)" srcset="/ziptime/Sphere-Live.svg"><img src="/ziptime/Sphere.svg" alt="" width="34" height="34"></picture>ZipTime</a>
   <p>Zipeng Wu · University of Birmingham</p>
