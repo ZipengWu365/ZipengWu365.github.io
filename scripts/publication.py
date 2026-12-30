@@ -292,6 +292,29 @@ def move_detime_home():
             path.write_text(updated, encoding="utf-8")
 
 
+def verified_echo_redirect(old, new):
+    def read_page(url):
+        result = Page()
+        result.feed(download(url).decode("utf-8"))
+        return result
+
+    alias = read_page(old)
+    if alias.canonical == new and alias.noindex and alias.refresh_target:
+        return urljoin(old, alias.refresh_target) == new
+
+    # Both editions of this guide now point directly to the same TimeInfra article.
+    # Keep the configured redirect local and verify both legacy URLs and the final page.
+    guide = BASE + "/EchoTime/articles/time-series-similarity-guide"
+    if (old, new) != (guide + ".zh-CN.html", guide + ".en.html"):
+        return False
+    article = "https://timeinfra.tech/echotime/articles/time-series-similarity-guide.en.html"
+    for page_info in (alias, read_page(new)):
+        if page_info.canonical != article or page_info.refresh_target != article:
+            return False
+    final = read_page(article)
+    return final.canonical == article and not final.noindex and not final.refresh
+
+
 def preserve_urls(previous, canonical, redirects):
     missing = set(previous) - set(canonical)
     # Do not relax the same-origin policy for configurable redirects.
@@ -312,12 +335,8 @@ def preserve_urls(previous, canonical, redirects):
         if urlsplit(old).path.startswith("/EchoTime/"):
             # EchoTime owns this route. Never shadow its files in the root artifact.
             # During migration it may still serve its previous canonical edition.
-            if old not in canonical:
-                remote = Page()
-                remote.feed(download(old).decode("utf-8"))
-                if (remote.canonical != new or not remote.refresh_target or
-                        urljoin(old, remote.refresh_target) != new or not remote.noindex):
-                    raise ValueError(f"EchoTime has not published the expected redirect: {old} -> {new}")
+            if old not in canonical and not verified_echo_redirect(old, new):
+                raise ValueError(f"EchoTime has not published the expected redirect: {old} -> {new}")
             continue
         path = local_file(old)
         if path.exists():

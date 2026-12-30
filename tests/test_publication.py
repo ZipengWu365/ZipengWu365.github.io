@@ -197,6 +197,20 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Untranslated"):
                 publication.validate_site(set(), root)
 
+    def test_migrated_echo_guide_checks_both_editions_and_final_article(self):
+        guide = publication.BASE + "/EchoTime/articles/time-series-similarity-guide"
+        old, new = guide + ".zh-CN.html", guide + ".en.html"
+        article = "https://timeinfra.tech/echotime/articles/time-series-similarity-guide.en.html"
+        canonical = f'<link rel="canonical" href="{article}">'.encode()
+        alias = canonical + f'<meta http-equiv="refresh" content="0; url={article}">'.encode()
+        pages = {old: alias, new: alias, article: canonical}
+        with patch.object(publication, "download", side_effect=pages.__getitem__):
+            self.assertTrue(publication.verified_echo_redirect(old, new))
+            for url, broken in [(old, canonical), (new, alias.replace(b"timeinfra.tech", b"example.org")),
+                                (article, alias), (article, b"missing"), (article, canonical + b'<meta name="robots" content="noindex">')]:
+                with self.subTest(url=url), patch.dict(pages, {url: broken}):
+                    self.assertFalse(publication.verified_echo_redirect(old, new))
+
     def test_echo_redirect_must_be_verified_at_its_own_origin(self):
         old = "/EchoTime/articles/old.html"
         new = "/EchoTime/articles/new.html"
