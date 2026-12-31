@@ -672,6 +672,137 @@ main { flex:1; }
  .top-nav {grid-row:2;grid-column:1/-1;flex-wrap:wrap;}
  .header-actions {grid-column:2;grid-row:1;}
 }
+/* Multi-benchmark showcase below hero */
+.front-benchmarks {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.9rem, 3.1vw, 3.1rem) clamp(2.1rem, 3.5vw, 3.4rem);
+}
+.bench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .65rem 1.4rem;
+  margin-bottom: 1.15rem;
+}
+.bench-head h2 { font-size: clamp(1.58rem, 2.75vw, 2.32rem); letter-spacing: -.04em; }
+.bench-deck { margin-top: .4rem; max-width: 78ch; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.bench-legend { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.bench-status {
+  display: inline-block;
+  padding: .14rem .46rem;
+  border-radius: 5px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.bench-status.official-live { background: #e1f6ed; color: #155c3f; }
+.bench-status.official-pr { background: #e9e2ff; color: var(--accent-dark); }
+.bench-status.project-eval { background: #f1f2f7; color: #4b4f66; }
+.bench-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  margin-bottom: 1.15rem;
+}
+.bench-card {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  padding: .92rem 1rem;
+  border: 1px solid #e3def2;
+  border-radius: 12px;
+  background: var(--wash);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.bench-card:hover { border-color: #c5b8f0; background: var(--lavender); color: inherit; }
+.bench-card-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.bench-card-name { font: 720 .92rem/1.2 var(--display); color: var(--ink); letter-spacing: -.015em; }
+.bench-card-metric { font: 760 clamp(1.55rem, 2.3vw, 2.15rem)/1.02 var(--display); color: var(--accent-dark); letter-spacing: -.05em; margin-top: .16rem; }
+.bench-card-sub { font-size: .8rem; color: var(--ink); font-weight: 600; line-height: 1.35; }
+.bench-card-meta { font-size: .75rem; color: var(--muted); line-height: 1.38; margin-top: auto; padding-top: .18rem; }
+.bench-table-wrap {
+  border: 1px solid #ded8ee;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px #3022630b;
+}
+.bench-table { font-size: .87rem; }
+.bench-table th, .bench-table td { padding: .56rem .75rem; vertical-align: top; }
+.bench-table tbody th { white-space: nowrap; }
+.bench-table tbody th a { text-decoration: none; color: var(--ink); }
+.bench-table tbody th a:hover { color: var(--accent-dark); text-decoration: underline; }
+.bench-table tbody th small { display: block; font-size: .73rem; color: var(--muted); font-weight: 500; margin-top: .08rem; }
+.bench-table td.bench-score { font-weight: 650; color: var(--ink); white-space: nowrap; }
+.bench-table td.bench-score strong { color: var(--accent-dark); }
+.bench-table tbody td:last-child { white-space: normal; color: var(--muted); font-size: .82rem; line-height: 1.44; min-width: 17rem; }
+.bench-table tbody td:last-child strong { color: var(--ink); }
+.bench-table tbody tr.bench-official > * { background: #fbfaff; }
+.bench-subgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 1rem;
+  margin-top: 1.15rem;
+  align-items: stretch;
+}
+.bench-panel {
+  border: 1px solid #e3def2;
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+.bench-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .7rem; margin-bottom: .45rem; }
+.bench-panel h3 { font-size: 1.14rem; letter-spacing: -.03em; }
+.bench-panel p { color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.bench-panel .table-wrap { margin: .65rem 0 .4rem; border-radius: 9px; }
+.bench-panel table { font-size: .83rem; }
+.bench-panel :is(th, td) { padding: .4rem .6rem; }
+.bench-panel td:nth-child(3), .bench-panel td:nth-child(4), .bench-panel th:nth-child(3), .bench-panel th:nth-child(4) { text-align: right; white-space: nowrap; }
+.bench-kumo-box {
+  margin-top: .7rem;
+  padding: .82rem .92rem;
+  border: 1px solid #e5dff5;
+  border-radius: 10px;
+  background: var(--wash);
+}
+.bench-kumo-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; margin-bottom: .28rem; }
+.bench-kumo-stat strong { font: 760 1.45rem/1 var(--display); color: var(--accent-dark); letter-spacing: -.04em; }
+.bench-kumo-stat span { font-size: .8rem; font-weight: 700; color: var(--ink); }
+.bench-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: auto;
+  padding-top: .95rem;
+}
+.bench-panel-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .38rem .68rem;
+  border: 1px solid #dcd7ef;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--accent-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bench-panel-links a:hover { background: var(--lavender); }
+@media (max-width: 1020px) {
+  .bench-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bench-subgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bench-highlights { grid-template-columns: 1fr; }
+  .bench-table { font-size: .8rem; }
+  .bench-table th, .bench-table td { padding: .45rem .5rem; }
+  .bench-table td.bench-score { white-space: normal; }
+}
 </style>
 <link rel="canonical" href="https://zipengwu.me/ziptime/">
 <link rel="icon" href="/ziptime/Sphere-Small.svg" type="image/svg+xml">
@@ -744,9 +875,183 @@ main { flex:1; }
     </div>
     <footer class="front-arena-foot">
       <p>Official Top 20 of 54 ranked probabilistic models across all 16 challenges (both Zip-5M models also rank Official #2 and #3 of 68 on Point; #4 and #10 among 69/83 eligible models incl. provisional entries). Parameter counts from TS-Arena metadata (Zip-5M is 5.2M; — denotes undisclosed).</p>
-      <div><a href="https://ts-arena.live/">Official TS-Arena leaderboard <span aria-hidden="true">↗</span></a><a href="https://ts-arena.live/api/v1/models/arena-scores?calculation_date=2026-12-29&amp;metric=probabilistic&amp;limit=1000">29 Dec scores <span aria-hidden="true">↗</span></a><a href="/ziptime/live/">Full live results &amp; Pareto charts <span aria-hidden="true">→</span></a></div>
+      <div><a href="https://ts-arena.live/">Official TS-Arena leaderboard <span aria-hidden="true">↗</span></a><a href="https://ts-arena.live/api/v1/models/arena-scores?calculation_date=2026-12-29&amp;metric=probabilistic&amp;limit=1000">29 Dec scores <span aria-hidden="true">↗</span></a><a href="/ziptime/live/">Full live results &amp; Pareto charts <span aria-hidden="true">→</span></a><a href="#benchmarks">All 10 benchmarks <span aria-hidden="true">↓</span></a></div>
     </footer>
 </section>
+</section>
+
+<section class="front-benchmarks" id="benchmarks" aria-labelledby="front-benchmarks-title">
+  <header class="bench-head">
+    <div>
+      <p class="arena-platform">Multi-benchmark evaluation · 5.2M parameters · 100% pure-synthetic pretraining (0 real training data)</p>
+      <h2 id="front-benchmarks-title">Results across 10 forecasting benchmarks</h2>
+      <p class="bench-deck">A consolidated view across live prospective arenas, official leaderboard submissions, and project evaluations on published zero-shot benchmark suites—with external leaderboard status clearly separated from self-reported runs.</p>
+    </div>
+    <div class="bench-legend" aria-label="Result status legend">
+      <span class="bench-status official-live">Official / Live leaderboard</span>
+      <span class="bench-status official-pr">Official merged PR</span>
+      <span class="bench-status project-eval">Project evaluation</span>
+    </div>
+  </header>
+
+  <div class="bench-highlights">
+    <a class="bench-card" href="/ziptime/live/#december-results">
+      <div class="bench-card-top"><span class="bench-card-name">TS-Arena</span><span class="bench-status official-live">Official · Live</span></div>
+      <strong class="bench-card-metric">#2 &amp; #3</strong>
+      <span class="bench-card-sub">97.4 / 84.2 Prob · 78.3 / 65.8 Point</span>
+      <span class="bench-card-meta">Official Size vs. Score Pareto front · 16 live tracks (361–365 rounds, 29 Dec 2026)</span>
+    </a>
+    <a class="bench-card" href="/ziptime/live/#energy-arena">
+      <div class="bench-card-top"><span class="bench-card-name">Energy-Arena</span><span class="bench-status official-live">Live</span></div>
+      <strong class="bench-card-metric">32× #1</strong>
+      <span class="bench-card-sub">8 Triple Crowns · 107/165 Top-3 (7d)</span>
+      <span class="bench-card-meta">156/165 (94.5%) beat Naive on 30d unimputed · 51/51 Day-Ahead Prices</span>
+    </a>
+    <a class="bench-card" href="/ziptime/fev-bench/">
+      <div class="bench-card-top"><span class="bench-card-name">fev-bench</span><span class="bench-status official-pr">Official · Merged</span></div>
+      <strong class="bench-card-metric">+44.86%</strong>
+      <span class="bench-card-sub">SQL skill · #26/50 (#1 synthetic-only)</span>
+      <span class="bench-card-meta">Merged autogluon/fev#234 (100 tasks) · ahead of TabPFN-TS-3, TiRex 35M, TimesFM-2.5</span>
+    </a>
+    <a class="bench-card" href="#chronos-ii-h2h">
+      <div class="bench-card-top"><span class="bench-card-name">Chronos Benchmark II</span><span class="bench-status project-eval">Project eval</span></div>
+      <strong class="bench-card-metric">#1 / 7</strong>
+      <span class="bench-card-sub">0.7511 MASE · 0.5772 WQL</span>
+      <span class="bench-card-meta">27/27 zero-shot datasets · ahead of TabPFN-TS, TiRex 35M, Moirai-1.1-L, TimesFM-2.0</span>
+    </a>
+  </div>
+
+  <div class="table-wrap bench-table-wrap" tabindex="0" role="region" aria-label="Zip-5M-v0.1 multi-benchmark summary">
+    <table class="bench-table">
+      <thead>
+        <tr>
+          <th scope="col">Benchmark</th>
+          <th scope="col">Status</th>
+          <th scope="col">Scope</th>
+          <th scope="col">Zip-5M-v0.1 Result</th>
+          <th scope="col">Standing &amp; Key Comparisons</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="bench-official">
+          <th scope="row"><a href="/ziptime/live/#december-results">TS-Arena</a><small>Live prospective · 29 Dec 2026</small></th>
+          <td><span class="bench-status official-live">Official · Live</span></td>
+          <td>16 tracks · 361–365 rounds<br>(4,454–4,494 tasks)</td>
+          <td class="bench-score">Online: <strong>97.4</strong> Prob / <strong>78.3</strong> Point<br>Base: <strong>84.2</strong> Prob / <strong>65.8</strong> Point</td>
+          <td><strong>Official #2/54 &amp; #3/54</strong> Prob, <strong>#2/68 &amp; #3/68</strong> Point; Online on <strong>official Size vs. Score Pareto front</strong>; 8 first-place rounds (27–29 Dec). (#4 &amp; #10 incl. provisionals.)</td>
+        </tr>
+        <tr class="bench-official">
+          <th scope="row"><a href="/ziptime/live/#energy-arena">Energy-Arena</a><small>Live prospective · 29 Dec 2026</small></th>
+          <td><span class="bench-status official-live">Live</span></td>
+          <td>165 settled European power tracks</td>
+          <td class="bench-score"><strong>32× #1</strong> (19.4%) · <strong>8</strong> Triple Crowns<br><strong>156/165</strong> (94.5%) &gt; Naive (30d)</td>
+          <td>7d imputed: <strong>107/165</strong> Top-3 (64.8%), <strong>15/30</strong> Solar #1, <strong>152/165</strong> &gt; Naive. 30d unimputed: <strong>51/51</strong> Day-Ahead Prices &amp; <strong>15/15</strong> Offshore Wind &gt; Naive.</td>
+        </tr>
+        <tr class="bench-official">
+          <th scope="row"><a href="/ziptime/fev-bench/">fev-bench</a><small>autogluon/fev#234</small></th>
+          <td><span class="bench-status official-pr">Official · Merged</span></td>
+          <td>100 / 100 tasks</td>
+          <td class="bench-score"><strong>+44.86%</strong> SQL skill<br>48.67% SQL win rate</td>
+          <td><strong>#26/50 overall · #1 synthetic-only</strong> (+32.97% MASE skill). Outperforms <strong>TabPFN-TS-3</strong> (58M, +43.15%), <strong>Toto-2.0-22m</strong>, <strong>TiRex</strong> (35M), <strong>TimesFM-2.5</strong> (231M), and <strong>Toto-2.0-2.5B</strong> (+44.42% SQL skill).</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#chronos-ii-h2h">Chronos Benchmark II</a><small>Zero-shot suite</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>27 / 27 datasets<br>(norm. geomean vs. SN)</td>
+          <td class="bench-score"><strong>0.7511</strong> MASE ↓<br><strong>0.5772</strong> WQL ↓</td>
+          <td><strong>#1 of 7</strong> on both MASE and WQL ahead of TabPFN-TS (0.7667 / 0.6234), TiRex 35M (0.7766 / 0.5916), Moirai-1.1-Large 311M, TimesFM-2.0 500M, and Chronos-Bolt/T5.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/ziptime/report/#benchmark-submissions">GIFT-Eval</a><small>Zero-shot · no-leakage</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>97 / 97 configs<br>(norm. vs. SN)</td>
+          <td class="bench-score"><strong>0.5045</strong> CRPS ↓<br><strong>0.7299</strong> MASE ↓</td>
+          <td>Outperforms published scores for <strong>TempoPFN</strong>, <strong>TabPFN-TS</strong>, <strong>Sundial-128M</strong>, <strong>YingLong-300M</strong>, and <strong>TimesFM-2.0-500M</strong>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/ziptime/report/#more-benchmarks">CREF (NeurIPS 2026)</a><small>Contextual forecasting</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>45 / 45 tasks</td>
+          <td class="bench-score"><strong>+48.99%</strong> SQL skill<br><strong>+28.84%</strong> MASE skill</td>
+          <td><strong>#10 / 27</strong> against published leaderboard entries; ahead of all LLM and agentic forecasting baselines on SQL skill.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/ziptime/report/#more-benchmarks">EPF</a><small>European day-ahead prices</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>5 markets × 728 days</td>
+          <td class="bench-score"><strong>0.477</strong> rMAE ↓<br><strong>0.382</strong> rCRPS ↓</td>
+          <td>Zero-shot probabilistic day-ahead electricity price forecasting with known-future covariates, normalized against Seasonal Naive (168).</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/ziptime/report/#benchmark-submissions">BOOM</a><small>Cloud &amp; observability</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>500 series<br>(norm. vs. SN)</td>
+          <td class="bench-score"><strong>0.4889</strong> CRPS ↓<br><strong>0.5688</strong> MASE ↓</td>
+          <td>Zero-shot probabilistic forecasting across Datadog’s observability and infrastructure telemetry benchmark.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://huggingface.co/datasets/Real-TSF/TIME-Output/discussions/69">TIME-98</a><small>Open PR #69 (earlier ckpt)</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>98 configs<br>(norm. vs. SN)</td>
+          <td class="bench-score"><strong>0.577</strong> CRPS ↓<br><strong>0.675</strong> MASE ↓</td>
+          <td>Latest Dec 2026 checkpoint; an earlier checkpoint (0.603 CRPS / 0.703 MASE) is under review as <a href="https://huggingface.co/datasets/Real-TSF/TIME-Output/discussions/69">TIME-Output #69</a>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/ziptime/report/#more-benchmarks">TS-Arena Archive</a><small>2026-03 snapshot</small></th>
+          <td><span class="bench-status project-eval">Project eval</span></td>
+          <td>28 rounds (372 series)</td>
+          <td class="bench-score"><strong>69.22%</strong> SQL win rate<br><strong>60.42%</strong> MASE win rate</td>
+          <td><strong>#12 / 33</strong> overall against the archived March 2026 benchmark; <strong>#1 pure-synthetic</strong> model.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bench-subgrid">
+    <div class="bench-panel" id="chronos-ii-h2h">
+      <div class="bench-panel-head">
+        <h3>Chronos Benchmark II · Head-to-Head (27 / 27 Zero-Shot Datasets)</h3>
+        <span class="bench-status project-eval">Project eval</span>
+      </div>
+      <p>Normalized geometric mean vs. Seasonal Naive (lower is better). Baseline numbers are from official Amazon Chronos CSVs and <em>TiRex</em> (arXiv:2505.23719, Tables 26–27) on the same 27 datasets.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Chronos Benchmark II 7-model comparison">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Params &amp; Training</th><th scope="col">MASE ↓</th><th scope="col">WQL ↓</th></tr></thead>
+          <tbody>
+            <tr class="rank-lead"><th scope="row">Zip-5M-v0.1</th><td>5.2M · 100% synthetic</td><td>0.7511</td><td>0.5772</td></tr>
+            <tr><th scope="row">TabPFN-TS (Prior Labs)</th><td>≈11M · synthetic</td><td>0.7667</td><td>0.6234</td></tr>
+            <tr><th scope="row">TiRex (NXAI)</th><td>35M · real + synthetic</td><td>0.7766</td><td>0.5916</td></tr>
+            <tr><th scope="row">Moirai-1.1-Large (Salesforce)</th><td>311M · real</td><td>0.7825</td><td>0.6193</td></tr>
+            <tr><th scope="row">TimesFM-2.0 (Google)</th><td>500M · real</td><td>0.7890</td><td>0.7010</td></tr>
+            <tr><th scope="row">Chronos-Bolt-Base (Amazon)</th><td>205M · real</td><td>0.7915</td><td>0.6241</td></tr>
+            <tr><th scope="row">Chronos-T5-Large (Amazon)</th><td>710M · real</td><td>0.8214</td><td>0.6505</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bench-panel">
+      <div class="bench-panel-head">
+        <h3>Controlled Head-to-Head &amp; Verification Notes</h3>
+        <span class="bench-status project-eval">Project eval</span>
+      </div>
+      <p>To test parameter efficiency directly against large foundation forecasters under identical task splits, we also ran a controlled head-to-head using released public weights:</p>
+      <div class="bench-kumo-box">
+        <div class="bench-kumo-stat">
+          <strong>97.0%–98.5%</strong>
+          <span>MASE win rate vs. NVIDIA Kumo-Forecast (350M / 341M)</span>
+        </div>
+        <p>Evaluated across <strong>198 identical tasks</strong> (TIME-98 + FEV-100) using NVIDIA’s released v1.2 (350M) and v1.0 (341M) weights against our v0.1 release checkpoint. Because Kumo-Forecast is a deterministic point forecaster, MASE win rate is the like-for-like comparison (probabilistic win rate: 198 / 198).</p>
+      </div>
+      <p class="method-note"><strong>Why separate official vs. project evaluations?</strong> TS-Arena (Global Overall, 29 Dec 2026) and fev-bench (<a href="https://github.com/autogluon/fev/pull/234">autogluon/fev#234</a>) are official external leaderboards, and Energy-Arena is a live public prospective leaderboard. Rows labeled <strong>Project eval</strong> evaluate the latest Dec 2026 Zip-5M-v0.1 checkpoint on each benchmark’s published tasks in our own runs rather than external leaderboard PRs, so numbers may differ slightly from official scoring scripts. Pretraining uses 0 real-world time series, eliminating train/test overlap by construction.</p>
+      <div class="bench-panel-links">
+        <a href="/ziptime/live/">Live arenas &amp; Pareto charts →</a>
+        <a href="/ziptime/fev-bench/">fev-bench 50-model board →</a>
+        <a href="/ziptime/report/#latency">Latency &amp; full report →</a>
+        <a href="https://github.com/ZipengWu365/ZipTime#readme">GitHub evidence ↗</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
